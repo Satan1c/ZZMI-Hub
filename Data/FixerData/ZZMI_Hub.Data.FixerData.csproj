@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Schema, storage and lookups for generated fixer data.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Buffers\ZZMI_Hub.Core.Buffers.csproj" />
+		<ProjectReference Include="..\..\Core\Files\ZZMI_Hub.Core.Files.csproj" />
+	</ItemGroup>
+
+</Project>
