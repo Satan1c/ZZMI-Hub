@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:updates="using:ZZMI_Hub.Gui.ViewModels.Updates"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Shared.UpdateBar"
+             x:DataType="updates:AppUpdateViewModel">
+
+	<Border Classes="sticker" Margin="20,16,20,0" Padding="16,10">
+		<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+			<Border Classes="badge" VerticalAlignment="Center">
+				<TextBlock Text="UPDATE" />
+			</Border>
+
+			<StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+				<TextBlock Text="{Binding OfferText}" TextWrapping="Wrap" />
+				<TextBlock Name="UpdateNote" Text="{Binding Note}" TextWrapping="Wrap"
+				           IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+				<ProgressBar Value="{Binding DownloadedPercent}" IsVisible="{Binding IsDownloading}" AutomationProperties.Name="Download progress" />
+			</StackPanel>
+
+			<WrapPanel Grid.Column="2" ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+				<Button Classes="small" Content="What's new" Command="{Binding OpenPageCommand}" IsVisible="{Binding CanInstall}"
+				        ToolTip.Tip="Open the page of the new version in your browser" />
+				<Button Classes="primary small" Content="Update" Command="{Binding UpdateCommand}" IsVisible="{Binding CanInstall}"
+				        ToolTip.Tip="Download the new version, put it in the place of this one and restart" />
+				<Button Classes="primary small" Content="Open download page" Command="{Binding OpenPageCommand}" IsVisible="{Binding !CanInstall}"
+				        ToolTip.Tip="Open the page of the new version in your browser" />
+				<Button Classes="small" Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding IsDownloading}"
+				        ToolTip.Tip="Stop the download and keep this version" />
+				<Button Classes="small" Content="Later" Command="{Binding LaterCommand}" IsVisible="{Binding !IsInstalling}"
+				        ToolTip.Tip="Hide this until the next start" />
+			</WrapPanel>
+		</Grid>
+	</Border>
+
+</UserControl>
