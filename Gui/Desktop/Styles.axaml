@@ -1,0 +1,795 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls">
+
+	<Styles.Resources>
+		<ControlTheme x:Key="{x:Type Expander}" TargetType="Expander">
+			<Setter Property="Template">
+				<ControlTemplate>
+					<StackPanel>
+						<ToggleButton Name="ExpanderHeader" IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}"
+						              HorizontalAlignment="Stretch" Padding="14,0" MinHeight="44">
+							<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+								<ContentPresenter Content="{TemplateBinding Header}"
+								                  ContentTemplate="{TemplateBinding HeaderTemplate}" VerticalAlignment="Center" />
+								<PathIcon Name="Chevron" Grid.Column="1" Data="{StaticResource ChevronIcon}" Width="14" Height="14" />
+							</Grid>
+						</ToggleButton>
+						<Border Name="ExpanderContent" IsVisible="{TemplateBinding IsExpanded}" Padding="14,10"
+						        Background="{DynamicResource Hub.Raised}" BorderBrush="{DynamicResource Hub.Ink}">
+							<ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+						</Border>
+					</StackPanel>
+				</ControlTemplate>
+			</Setter>
+		</ControlTheme>
+	</Styles.Resources>
+
+
+	<Style Selector=":is(Control)">
+		<Setter Property="ToolTip.ShowDelay" Value="{DynamicResource Hub.Motion.TooltipDelay}" />
+		<Setter Property="ToolTip.BetweenShowDelay" Value="0" />
+	</Style>
+
+	<Style Selector="Window">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Body}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Body}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Body}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Body}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Body}" />
+		<Setter Property="Background" Value="{DynamicResource Hub.GroundBrush}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Text}" />
+	</Style>
+
+
+	<Style Selector="TextBlock.display">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Wordmark}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Wordmark}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Wordmark}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Wordmark}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Wordmark}" />
+	</Style>
+
+	<Style Selector="TextBlock.title">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.SectionTitle}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.SectionTitle}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.SectionTitle}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.SectionTitle}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.SectionTitle}" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+	</Style>
+
+	<Style Selector="TextBlock.page">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.PageTitle}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.PageTitle}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.PageTitle}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.PageTitle}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.PageTitle}" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+	</Style>
+
+	<Style Selector="TextBlock.number">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.SectionNumber}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.SectionNumber}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.SectionNumber}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.SectionNumber}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.SectionNumber}" />
+	</Style>
+
+	<Style Selector="TextBlock.heading">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Heading}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Heading}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Heading}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Heading}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Heading}" />
+		<Setter Property="Margin" Value="0,4,0,2" />
+	</Style>
+
+	<Style Selector="TextBlock.label">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Label}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Label}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Label}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Label}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Label}" />
+		<Setter Property="LetterSpacing" Value="1.2" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.TextDim}" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+	</Style>
+
+	<Style Selector="TextBlock.mono, SelectableTextBlock.mono">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Code}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Code}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Code}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Code}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Code}" />
+	</Style>
+
+	<Style Selector="TextBlock.dim, SelectableTextBlock.dim, Run.dim">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.TextDim}" />
+	</Style>
+
+	<Style Selector="TextBox.path">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Path}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Path}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Path}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Path}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Path}" />
+	</Style>
+
+	<Style Selector="TextBlock.hint">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Hint}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Hint}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Hint}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Hint}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Hint}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.TextFaint}" />
+	</Style>
+
+	<Style Selector="TextBlock.status, SelectableTextBlock.status">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Status}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Status}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Status}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Status}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Status}" />
+	</Style>
+
+	<Style Selector="TextBlock.faint">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.TextFaint}" />
+	</Style>
+
+	<Style Selector="TextBlock.change">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Act}" />
+	</Style>
+
+	<Style Selector="TextBlock.warning, SelectableTextBlock.warning">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Select}" />
+	</Style>
+
+	<Style Selector="TextBlock.error, SelectableTextBlock.error">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Alert}" />
+	</Style>
+
+	<Style Selector="Run.code-section">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeSection}" />
+	</Style>
+
+	<Style Selector="Run.code-prefix">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodePrefix}" />
+	</Style>
+
+	<Style Selector="Run.code-key">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeKey}" />
+	</Style>
+
+	<Style Selector="Run.code-value">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeValue}" />
+	</Style>
+
+	<Style Selector="Run.code-reference">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeReference}" />
+	</Style>
+
+	<Style Selector="Run.code-variable">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeVariable}" />
+	</Style>
+
+	<Style Selector="Run.code-number">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeNumber}" />
+	</Style>
+
+	<Style Selector="Run.code-comment">
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeComment}" />
+	</Style>
+
+	<Style Selector="Ellipse.busy">
+		<Setter Property="Fill" Value="{DynamicResource Hub.Select}" />
+	</Style>
+
+
+	<Style Selector="Border.bar">
+		<Setter Property="Background" Value="{DynamicResource Hub.Surface}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="Padding" Value="20,14" />
+	</Style>
+
+	<Style Selector="c|NotchBorder">
+		<Setter Property="Background" Value="{DynamicResource Hub.Surface}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="Outline" Value="{DynamicResource Hub.OutlineWidth}" />
+		<Setter Property="Radius" Value="{DynamicResource Hub.RadiusSize}" />
+		<Setter Property="Notch" Value="{DynamicResource Hub.Notch}" />
+		<Setter Property="Padding" Value="{DynamicResource Hub.Metrics.PanelPadding}" />
+	</Style>
+
+	<Style Selector="Border.card">
+		<Setter Property="Background" Value="{DynamicResource Hub.Surface}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.Radius}" />
+		<Setter Property="Padding" Value="{DynamicResource Hub.Metrics.PanelPadding}" />
+	</Style>
+
+	<Style Selector="Border.card.dotted">
+		<Setter Property="Background" Value="{DynamicResource Hub.PanelBrush}" />
+	</Style>
+
+	<Style Selector="Border.well">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ground}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="Padding" Value="12,8" />
+	</Style>
+
+	<Style Selector="Border.chip">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ground}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.ControlRadius}" />
+		<Setter Property="Padding" Value="14,4" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+	</Style>
+
+	<Style Selector="Border.wordmark">
+		<Setter Property="Background" Value="{DynamicResource Hub.Act}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="BoxShadow" Value="{DynamicResource Hub.Shadow}" />
+		<Setter Property="Padding" Value="12,2,12,0" />
+		<Setter Property="RenderTransform" Value="{DynamicResource Hub.Motion.WordmarkTilt}" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector="Border.sticker">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Sticker}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Sticker}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Sticker}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Sticker}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Sticker}" />
+		<Setter Property="Background" Value="{DynamicResource Hub.Paper}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="BoxShadow" Value="{DynamicResource Hub.Shadow}" />
+		<Setter Property="Padding" Value="14,6" />
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector="Border.sticker.tilted">
+		<Setter Property="RenderTransform" Value="{DynamicResource Hub.Motion.StickerTilt}" />
+		<Setter Property="HorizontalAlignment" Value="Center" />
+	</Style>
+
+	<Style Selector="Border.badge">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Badge}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Badge}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Badge}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Badge}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Badge}" />
+		<Setter Property="Background" Value="{DynamicResource Hub.Paper}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="2" />
+		<Setter Property="CornerRadius" Value="6" />
+		<Setter Property="Padding" Value="{DynamicResource Hub.Padding.Badge}" />
+		<Setter Property="HorizontalAlignment" Value="Left" />
+		<Setter Property="VerticalAlignment" Value="Top" />
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector="Border.badge.change">
+		<Setter Property="Background" Value="{DynamicResource Hub.Act}" />
+	</Style>
+
+	<Style Selector="Border.badge.warning">
+		<Setter Property="Background" Value="{DynamicResource Hub.Select}" />
+	</Style>
+
+	<Style Selector="Border.badge.error">
+		<Setter Property="Background" Value="{DynamicResource Hub.Alert}" />
+	</Style>
+
+	<Style Selector="Border.badge.detail">
+		<Setter Property="Background" Value="{DynamicResource Hub.Off}" />
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.Text}" />
+	</Style>
+
+	<Style Selector="Border.badge.info">
+		<Setter Property="Background" Value="Transparent" />
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.Text}" />
+	</Style>
+
+	<Style Selector="Border.message">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ground}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="ClipToBounds" Value="True" />
+		<Setter Property="Margin" Value="0,0,0,8" />
+	</Style>
+
+	<Style Selector="Border.message > Border.severity">
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.TextFaint}" />
+		<Setter Property="BorderThickness" Value="4,0,0,0" />
+		<Setter Property="Padding" Value="10,8" />
+	</Style>
+
+	<Style Selector="Border.message > Border.severity.info">
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.TextDim}" />
+	</Style>
+
+	<Style Selector="Run.inline-code">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Code}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Code}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Code}" />
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.CodeKey}" />
+	</Style>
+
+	<Style Selector="Border.message > Border.severity.warning">
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Select}" />
+	</Style>
+
+	<Style Selector="Border.message > Border.severity.error">
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Alert}" />
+	</Style>
+
+	<Style Selector="Border.message > Border.severity.change">
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Act}" />
+	</Style>
+
+	<Style Selector="Border.code">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ground}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="Padding" Value="0,6" />
+	</Style>
+
+	<Style Selector="Border.tint">
+		<Setter Property="Opacity" Value="0.2" />
+		<Setter Property="IsVisible" Value="False" />
+	</Style>
+
+	<Style Selector="Border.tint.warning">
+		<Setter Property="Background" Value="{DynamicResource Hub.Select}" />
+		<Setter Property="IsVisible" Value="True" />
+	</Style>
+
+	<Style Selector="Border.tint.error">
+		<Setter Property="Background" Value="{DynamicResource Hub.Alert}" />
+		<Setter Property="IsVisible" Value="True" />
+	</Style>
+
+	<Style Selector="Border.tag">
+		<Setter Property="Background" Value="{DynamicResource Hub.Select}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="Padding" Value="{DynamicResource Hub.Padding.Tag}" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+		<Setter Property="TextElement.Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector="Rectangle.perforation">
+		<Setter Property="IsVisible" Value="False" />
+	</Style>
+
+	<Style Selector="Window.strip Border.strip">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="Padding" Value="8" />
+	</Style>
+
+	<Style Selector="Window.strip Rectangle.perforation">
+		<Setter Property="IsVisible" Value="True" />
+		<Setter Property="Height" Value="{DynamicResource Hub.PresetEdgeHeight}" />
+		<Setter Property="Fill" Value="{DynamicResource Hub.PresetEdgeBrush}" />
+	</Style>
+
+	<Style Selector="Button, ToggleButton">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Button}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Button}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Button}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Button}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Button}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.ControlRadius}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="MinHeight" Value="{DynamicResource Hub.Metrics.ControlHeight}" />
+		<Setter Property="Padding" Value="16,0" />
+		<Setter Property="HorizontalContentAlignment" Value="Center" />
+		<Setter Property="VerticalContentAlignment" Value="Center" />
+	</Style>
+
+	<Style Selector="Button:not(.buffer):not(.cog) /template/ ContentPresenter#PART_ContentPresenter, ToggleButton:not(#ExpanderHeader):not(.segment) /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="BoxShadow" Value="{DynamicResource Hub.Shadow}" />
+	</Style>
+
+	<Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter, ToggleButton:disabled /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="BoxShadow" Value="0 0 Transparent" />
+	</Style>
+
+	<Style Selector="ToggleButton:not(#ExpanderHeader):not(.segment):checked /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource Hub.Select}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.OnAccent}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+	</Style>
+
+	<Style Selector="Button.primary /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource Hub.Act}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector="Button.danger /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource Hub.Alert}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.danger:disabled /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource Hub.Off}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.TextFaint}" />
+	</Style>
+
+	<Style Selector="Button.big">
+		<Setter Property="MinHeight" Value="{DynamicResource Hub.Metrics.BigControlHeight}" />
+	</Style>
+
+	<Style Selector="Button.small">
+		<Setter Property="MinHeight" Value="{DynamicResource Hub.Metrics.SmallControlHeight}" />
+		<Setter Property="Padding" Value="12,0" />
+	</Style>
+
+	<Style Selector="Button.icon">
+		<Setter Property="Width" Value="44" />
+		<Setter Property="Height" Value="44" />
+		<Setter Property="Padding" Value="0" />
+		<Setter Property="CornerRadius" Value="999" />
+	</Style>
+
+	<Style Selector="PathIcon">
+		<Setter Property="Width" Value="18" />
+		<Setter Property="Height" Value="18" />
+	</Style>
+
+	<Style Selector="ToggleButton.tool">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Tool}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Tool}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Tool}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Tool}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Tool}" />
+		<Setter Property="HorizontalAlignment" Value="Stretch" />
+		<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+		<Setter Property="MinHeight" Value="{DynamicResource Hub.Metrics.ToolHeight}" />
+		<Setter Property="Padding" Value="10,0" />
+		<Setter Property="ToolTip.Placement" Value="Top" />
+		<Setter Property="ToolTip.VerticalOffset" Value="-6" />
+	</Style>
+
+	<Style Selector="ToggleButton.tool Border.box">
+		<Setter Property="Width" Value="22" />
+		<Setter Property="Height" Value="22" />
+		<Setter Property="Background" Value="{DynamicResource Hub.Surface}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="6" />
+	</Style>
+
+	<Style Selector="ToggleButton.tool Border.box PathIcon">
+		<Setter Property="Width" Value="12" />
+		<Setter Property="Height" Value="12" />
+		<Setter Property="IsVisible" Value="False" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Select}" />
+	</Style>
+
+	<Style Selector="Button.cog">
+		<Setter Property="Width" Value="28" />
+		<Setter Property="Height" Value="28" />
+		<Setter Property="MinHeight" Value="0" />
+		<Setter Property="Padding" Value="0" />
+		<Setter Property="CornerRadius" Value="999" />
+		<Setter Property="BorderThickness" Value="0" />
+		<Setter Property="Background" Value="Transparent" />
+	</Style>
+
+	<Style Selector="Button.cog /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="BoxShadow" Value="0 0 Transparent" />
+		<Setter Property="Background" Value="Transparent" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Text}" />
+	</Style>
+
+	<Style Selector="ToggleButton.tool:checked Button.cog /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector="Button.cog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Select}" />
+	</Style>
+
+	<Style Selector="Button.cog PathIcon">
+		<Setter Property="Width" Value="15" />
+		<Setter Property="Height" Value="15" />
+	</Style>
+
+	<Style Selector="ToggleButton.tool:checked Border.box">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ink}" />
+	</Style>
+
+	<Style Selector="ToggleButton.tool:checked Border.box PathIcon">
+		<Setter Property="IsVisible" Value="True" />
+	</Style>
+
+	<Style Selector="Border.track">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ground}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.ControlRadius}" />
+		<Setter Property="Padding" Value="4" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Tab}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Tab}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Tab}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Tab}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Tab}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.TextDim}" />
+		<Setter Property="Template">
+			<ControlTemplate>
+				<Border Name="Pill" Height="38" Padding="{TemplateBinding Padding}" Background="Transparent"
+				        BorderBrush="Transparent" BorderThickness="{DynamicResource Hub.Outline}"
+				        CornerRadius="{DynamicResource Hub.ControlRadius}">
+					<ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+					                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+				</Border>
+			</ControlTemplate>
+		</Setter>
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment">
+		<Setter Property="Padding" Value="18,0" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment.compact">
+		<Setter Property="HorizontalAlignment" Value="Stretch" />
+		<Setter Property="Padding" Value="4,0" />
+		<Setter Property="TextElement.FontSize" Value="13" />
+	</Style>
+
+	<Style Selector="UniformGrid > :is(ToggleButton).segment">
+		<Setter Property="HorizontalAlignment" Value="Stretch" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment:pointerover">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Text}" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment:checked">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.OnAccent}" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment:checked /template/ Border#Pill">
+		<Setter Property="Background" Value="{DynamicResource Hub.Select}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment:focus-visible /template/ Border#Pill">
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Focus}" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment:disabled">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.TextDim}" />
+		<Setter Property="Opacity" Value="0.45" />
+	</Style>
+
+	<Style Selector=":is(ToggleButton).segment:disabled /template/ Border#Pill">
+		<Setter Property="Background" Value="Transparent" />
+		<Setter Property="BorderBrush" Value="Transparent" />
+	</Style>
+
+	<Style Selector="Button.theme">
+		<Setter Property="Width" Value="210" />
+		<Setter Property="Padding" Value="0" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.Radius}" />
+		<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+		<Setter Property="VerticalContentAlignment" Value="Stretch" />
+		<Setter Property="ClipToBounds" Value="True" />
+	</Style>
+
+	<Style Selector="Button.theme.on /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Select}" />
+	</Style>
+
+
+	<Style Selector="TextBox, ComboBox, AutoCompleteBox">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Field}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Field}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Field}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Field}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Field}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="MinHeight" Value="{DynamicResource Hub.Metrics.ControlHeight}" />
+	</Style>
+
+	<Style Selector="ScrollBar /template/ RepeatButton">
+		<Setter Property="IsVisible" Value="False" />
+	</Style>
+
+	<Style Selector="ScrollBar:vertical">
+		<Setter Property="Width" Value="10" />
+	</Style>
+
+	<Style Selector="ScrollBar:horizontal">
+		<Setter Property="Height" Value="10" />
+	</Style>
+
+	<Style Selector="CheckBox">
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+	</Style>
+
+	<Style Selector="ToolTip">
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Tooltip}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Tooltip}" />
+		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Tooltip}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Tooltip}" />
+		<Setter Property="c:Caption.Upper" Value="{DynamicResource Hub.Upper.Tooltip}" />
+		<Setter Property="Background" Value="{DynamicResource Hub.Paper}" />
+		<Setter Property="Foreground" Value="{DynamicResource Hub.OnAccent}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="Padding" Value="12,8" />
+		<Setter Property="MaxWidth" Value="260" />
+		<Setter Property="IsHitTestVisible" Value="False" />
+	</Style>
+
+	<Style Selector="ToolTip TextBlock">
+		<Setter Property="TextWrapping" Value="Wrap" />
+	</Style>
+
+	<Style Selector="Expander">
+		<Setter Property="HorizontalAlignment" Value="Stretch" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.Radius}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="Margin" Value="0,0,0,10" />
+	</Style>
+
+	<Style Selector="Expander /template/ ToggleButton#ExpanderHeader">
+		<Setter Property="HorizontalContentAlignment" Value="Stretch" />
+	</Style>
+
+	<Style Selector="Expander:expanded /template/ ToggleButton#ExpanderHeader">
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.RadiusTop}" />
+	</Style>
+
+	<Style Selector="Expander /template/ ToggleButton#ExpanderHeader:checked">
+		<Setter Property="Foreground" Value="{DynamicResource Hub.Text}" />
+	</Style>
+
+	<Style Selector="Expander /template/ ToggleButton#ExpanderHeader:checked /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource Hub.Raised}" />
+	</Style>
+
+	<Style Selector="Expander:expanded /template/ PathIcon#Chevron">
+		<Setter Property="RenderTransform" Value="rotate(180deg)" />
+	</Style>
+
+	<Style Selector="Expander /template/ Border#ExpanderContent">
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.RadiusBottom}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.OutlineSides}" />
+	</Style>
+
+	<Style Selector="Expander.open">
+		<Setter Property="Margin" Value="0" />
+	</Style>
+
+	<Style Selector="Expander.open /template/ Border#ExpanderContent">
+		<Setter Property="CornerRadius" Value="0" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.OutlineLeftRight}" />
+		<Setter Property="Padding" Value="14,10,14,0" />
+	</Style>
+
+	<Style Selector="Border.mod-entry">
+		<Setter Property="Background" Value="{DynamicResource Hub.Raised}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.OutlineLeftRight}" />
+		<Setter Property="Padding" Value="14,0" />
+	</Style>
+
+	<Style Selector="Border.mod-entry.last">
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.RadiusBottom}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.OutlineSides}" />
+		<Setter Property="Padding" Value="14,0,14,10" />
+		<Setter Property="Margin" Value="0,0,0,10" />
+	</Style>
+
+	<Style Selector="Button.buffer">
+		<Setter Property="MinHeight" Value="30" />
+		<Setter Property="Padding" Value="10,0" />
+		<Setter Property="BorderThickness" Value="0" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Code}" />
+		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Code}" />
+		<Setter Property="TextElement.FontSize" Value="{DynamicResource Hub.Size.Code}" />
+	</Style>
+
+	<Style Selector="Button.buffer /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="BoxShadow" Value="0 0 Transparent" />
+		<Setter Property="Background" Value="Transparent" />
+	</Style>
+
+	<Style Selector="Button.buffer:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="Background" Value="{DynamicResource Hub.Raised}" />
+	</Style>
+
+	<Style Selector="Border.list">
+		<Setter Property="Background" Value="{DynamicResource Hub.Ground}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="ClipToBounds" Value="True" />
+	</Style>
+
+	<!-- The template of TreeView gives the padding to its items presenter, where a Margin has no effect. -->
+	<Style Selector="TreeView.inner-list">
+		<Setter Property="Padding" Value="0,0,14,16" />
+	</Style>
+
+	<Style Selector="Expander.group">
+		<Setter Property="Margin" Value="0,0,0,4" />
+	</Style>
+
+	<Style Selector="Border.entry">
+		<Setter Property="Background" Value="{DynamicResource Hub.Surface}" />
+		<Setter Property="CornerRadius" Value="{DynamicResource Hub.SmallRadius}" />
+		<Setter Property="Padding" Value="10,8" />
+		<Setter Property="Margin" Value="0,0,0,6" />
+	</Style>
+
+	<Style Selector="Border.hazard">
+		<Setter Property="Height" Value="18" />
+		<Setter Property="ClipToBounds" Value="True" />
+		<Setter Property="Background" Value="{DynamicResource Hub.Surface}" />
+		<Setter Property="BorderBrush" Value="{DynamicResource Hub.Ink}" />
+		<Setter Property="BorderThickness" Value="{DynamicResource Hub.Outline}" />
+		<Setter Property="CornerRadius" Value="999" />
+	</Style>
+
+
+	<Style Selector="Window:not(.still) Button:not(.buffer):not(.cog), Window:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment)">
+		<Setter Property="Transitions">
+			<Transitions>
+				<TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" Easing="CubicEaseOut" />
+			</Transitions>
+		</Setter>
+	</Style>
+
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pointerover, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pointerover">
+		<Setter Property="RenderTransform" Value="{DynamicResource Hub.Motion.Lift}" />
+	</Style>
+
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pointerover /template/ ContentPresenter#PART_ContentPresenter, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="BoxShadow" Value="{DynamicResource Hub.ShadowLift}" />
+	</Style>
+
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pressed, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pressed">
+		<Setter Property="RenderTransform" Value="{DynamicResource Hub.Motion.Press}" />
+	</Style>
+
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pressed /template/ ContentPresenter#PART_ContentPresenter, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pressed /template/ ContentPresenter#PART_ContentPresenter">
+		<Setter Property="BoxShadow" Value="{DynamicResource Hub.ShadowPressed}" />
+	</Style>
+
+	<Style Selector="Window.still c|Crawl">
+		<Setter Property="IsCrawling" Value="False" />
+	</Style>
+
+	<Style Selector="Window:not(.still) :is(ToggleButton).segment /template/ Border#Pill">
+		<Setter Property="Transitions">
+			<Transitions>
+				<BrushTransition Property="Background" Duration="0:0:0.18" />
+			</Transitions>
+		</Setter>
+	</Style>
+
+</Styles>

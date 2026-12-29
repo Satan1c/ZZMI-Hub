@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:ZZMI_Hub.Gui.Desktop.Views.Reports"
+             xmlns:shared="using:ZZMI_Hub.Gui.Desktop.Views.Shared"
+             xmlns:results="using:ZZMI_Hub.Gui.ViewModels.Results"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Reports.ResultsView"
+             x:DataType="results:RunReportViewModel">
+
+	<ScrollViewer Name="Whole" VerticalScrollBarVisibility="Disabled">
+		<DockPanel>
+			<StackPanel Name="Filters" DockPanel.Dock="Top" Spacing="8" Margin="0,0,14,8" IsVisible="{Binding Mods.Count, FallbackValue=False}">
+				<TextBox Text="{Binding Search}" PlaceholderText="Filter by text, subject or code (40401, FileNotFound)" />
+				<Border Classes="track" HorizontalAlignment="Left">
+					<ItemsControl ItemsSource="{Binding Levels}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel />
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="results:LevelFilterViewModel">
+								<ToggleButton Classes="segment" Content="{Binding Label}" IsChecked="{Binding IsOn}" IsEnabled="{Binding IsAvailable}" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</Border>
+			</StackPanel>
+
+			<ScrollViewer Name="Results">
+				<StackPanel Spacing="8" Margin="0,0,14,0">
+
+					<SelectableTextBlock Classes="error" Text="{Binding Error}" TextWrapping="Wrap"
+					                     IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}, FallbackValue=False}" />
+
+					<shared:SummaryList Rows="{Binding Rows}" IsVisible="{Binding Rows.Count, FallbackValue=False}" />
+
+					<ItemsControl ItemsSource="{Binding Notes}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="x:String">
+								<SelectableTextBlock Classes="dim" Text="{Binding}" TextWrapping="Wrap" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+
+					<CheckBox Margin="0,8,0,0" IsChecked="{Binding ShowQuiet}" IsVisible="{Binding QuietCount, FallbackValue=False}"
+					          Content="{Binding QuietCount, StringFormat='Show the {0} .ini file(s) with nothing to do', Mode=OneWay}" />
+
+					<views:RowList Name="RowsList" ItemsSource="{Binding ShownRows}">
+						<views:RowList.DataTemplates>
+							<DataTemplate x:DataType="results:ModRow">
+								<Expander Classes.open="{Binding IsOpen}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+									<Expander.Header>
+										<Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+											<TextBlock Classes="mono" Text="{Binding Mod.Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+											<Border Grid.Column="1" Classes="badge change" Classes.warning="{Binding Mod.NeedsAttention}" VerticalAlignment="Center">
+												<TextBlock Text="{Binding Mod.Counts}" />
+											</Border>
+											<Button Grid.Column="2" Classes="cog" Command="{Binding Mod.Folder.OpenCommand}" ToolTip.Tip="{Binding Mod.Folder.Path}"
+											        AutomationProperties.Name="Open the folder of this .ini">
+												<PathIcon Data="{StaticResource FolderIcon}" />
+											</Button>
+										</Grid>
+									</Expander.Header>
+								</Expander>
+							</DataTemplate>
+							<DataTemplate x:DataType="results:EntryRow">
+								<Border Classes="mod-entry" Classes.last="{Binding IsLast}">
+									<Border Classes="message" DataContext="{Binding Entry}" x:DataType="results:EntryViewModel">
+										<Border Classes="severity" Classes.change="{Binding IsChange}" Classes.warning="{Binding IsWarning}"
+										        Classes.error="{Binding IsError}" Classes.info="{Binding IsInfo}">
+											<Grid ColumnDefinitions="90,80,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+												<Border Classes="badge" Classes.detail="{Binding IsDetail}" Classes.change="{Binding IsChange}"
+												        Classes.warning="{Binding IsWarning}" Classes.error="{Binding IsError}" Classes.info="{Binding IsInfo}">
+													<TextBlock Text="{Binding Level}" />
+												</Border>
+												<TextBlock Grid.Column="1" Classes="mono dim" Text="{Binding Step}" />
+												<WrapPanel Grid.Column="2" ItemSpacing="8" IsVisible="{Binding HasSubject}"
+												             ToolTip.Tip="{Binding MessagePlain}">
+													<SelectableTextBlock Classes="mono" Text="{Binding Subject}" TextWrapping="Wrap" />
+													<TextBlock Classes="mono dim" Text="{Binding Location}" TextWrapping="Wrap" VerticalAlignment="Center" />
+												</WrapPanel>
+												<views:SpansText Grid.Column="2" Grid.Row="{Binding MessageRow}" Spans="{Binding Spans}" Wrap="True"
+												                  Classes.dim="{Binding IsDetail}" ToolTip.Tip="{Binding Code}" />
+												<TextBlock Grid.Column="3" Grid.Row="0" Classes="mono dim"
+												             Text="{Binding Count, StringFormat='x{0}'}"
+												             IsVisible="{Binding HasCount}" ToolTip.Tip="{Binding CountTip}" VerticalAlignment="Center" />
+											</Grid>
+										</Border>
+									</Border>
+								</Border>
+							</DataTemplate>
+						</views:RowList.DataTemplates>
+					</views:RowList>
+
+					<ItemsControl ItemsSource="{Binding NotRun}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="x:String">
+								<StackPanel Orientation="Horizontal" Spacing="8">
+									<TextBlock Classes="mono dim" Text="{Binding}" TextTrimming="CharacterEllipsis" />
+									<TextBlock Classes="dim" Text="Not run yet" />
+								</StackPanel>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+
+					<TextBlock Classes="hint" Text="No entry matches these filters." IsVisible="{Binding NothingMatches, FallbackValue=False}" />
+
+				</StackPanel>
+			</ScrollViewer>
+		</DockPanel>
+	</ScrollViewer>
+
+</UserControl>

@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+             xmlns:views="using:ZZMI_Hub.Gui.Desktop.Views.Shared"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Shared.EmptyState"
+             x:DataType="views:EmptyState">
+
+	<Border BorderBrush="{DynamicResource Hub.Off}" BorderThickness="{DynamicResource Hub.Outline}"
+	        CornerRadius="{DynamicResource Hub.Radius}" Background="{DynamicResource Hub.Surface}" Padding="24,48">
+		<StackPanel Spacing="14" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="440">
+			<Border Classes="sticker tilted">
+				<c:Caption Text="{Binding $parent[views:EmptyState].Title}" />
+			</Border>
+			<TextBlock Classes="dim" Text="{Binding $parent[views:EmptyState].Text}" TextWrapping="Wrap" TextAlignment="Center" LineHeight="22" />
+		</StackPanel>
+	</Border>
+
+</UserControl>

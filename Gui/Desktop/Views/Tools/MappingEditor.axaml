@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tools="using:ZZMI_Hub.Gui.ViewModels.Tools"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Tools.MappingEditor"
+             x:DataType="tools:MappingOptionViewModel">
+
+	<StackPanel Spacing="8">
+		<TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+		<TextBlock Classes="hint" TextWrapping="Wrap"
+		           Text="Space, Tab or Enter jumps to the next box; pasting 12:4, 13:5 or two columns fills the pairs." />
+
+		<ItemsControl Name="PairList" ItemsSource="{Binding Pairs}">
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<WrapPanel />
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
+			<ItemsControl.ItemTemplate>
+				<DataTemplate x:DataType="tools:BonePairViewModel">
+					<StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,10,8">
+						<TextBox Classes="pair" Width="48" Text="{Binding From}" PlaceholderText="From" />
+						<TextBlock Text="→" VerticalAlignment="Center" />
+						<TextBox Classes="pair" Width="48" Text="{Binding To}" PlaceholderText="To" />
+						<Button Classes="small" Content="✕" Padding="8,0" ToolTip.Tip="Remove this pair" AutomationProperties.Name="Remove this pair"
+						        Command="{Binding $parent[UserControl].((tools:MappingOptionViewModel)DataContext).RemovePairCommand}"
+						        CommandParameter="{Binding}" />
+					</StackPanel>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+
+		<StackPanel Orientation="Horizontal" Spacing="8">
+			<Button Content="Add pair" Command="{Binding AddCommand}" />
+			<Button Classes="danger" Content="Clear all" Command="{Binding ClearCommand}" />
+		</StackPanel>
+	</StackPanel>
+
+</UserControl>

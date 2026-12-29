@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<AssemblyName>ZZMI-Hub-GUI</AssemblyName>
+		<PublishAot>true</PublishAot>
+		<StripSymbols>true</StripSymbols>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="12.1.5" />
+		<PackageReference Include="Avalonia.Desktop" Version="12.1.5" />
+		<PackageReference Include="Avalonia.Themes.Simple" Version="12.1.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="Packaging\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\ViewModels\ZZMI_Hub.Gui.ViewModels.csproj" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<PackMacCpu Condition="'$(RuntimeIdentifier)' == 'osx-arm64'">arm64</PackMacCpu>
+		<PackMacCpu Condition="'$(RuntimeIdentifier)' == 'osx-x64'">x64</PackMacCpu>
+		<PackNativeLibraries Condition="'$(_IsPublishing)' == 'true' and '$(RuntimeIdentifier)' != ''">true</PackNativeLibraries>
+	</PropertyGroup>
+
+	<UsingTask TaskName="ZZMI_Hub.Gui.Packaging.CompressNatives" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+		<Task>
+			<Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Packaging/NativePacker.cs" />
+		</Task>
+	</UsingTask>
+
+	<Target Name="PackNativeLibraries" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolvePackageAssets" Condition="'$(PackNativeLibraries)' == 'true'">
+		<ItemGroup>
+			<_NativeToPack Include="@(NativeCopyLocalItems)" Condition="'%(Extension)' == '.so' or '%(Extension)' == '.dll' or '%(Extension)' == '.dylib'" />
+		</ItemGroup>
+		<CompressNatives MacCpu="$(PackMacCpu)" Files="@(_NativeToPack)" OutputFolder="$(IntermediateOutputPath)packed-natives">
+			<Output TaskParameter="Compressed" ItemName="EmbeddedResource" />
+		</CompressNatives>
+	</Target>
+
+	<Target Name="LeavePackedNativesOut" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PackNativeLibraries)' == 'true'">
+		<ItemGroup>
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.AssetType)' == 'native'" />
+		</ItemGroup>
+	</Target>
+
+</Project>

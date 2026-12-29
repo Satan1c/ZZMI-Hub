@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<StreamGeometry x:Key="FolderIcon">M2,6.5 A2.5,2.5 0 0 1 4.5,4 H9.5 L11.5,6 H19.5 A2.5,2.5 0 0 1 22,8.5 V17.5 A2.5,2.5 0 0 1 19.5,20 H4.5 A2.5,2.5 0 0 1 2,17.5 Z</StreamGeometry>
+	<StreamGeometry x:Key="GearIcon">F0 M19.67,9.11 L22.78,9.81 L22.78,14.19 L19.67,14.89 L19.47,15.38 L21.17,18.08 L18.08,21.17 L15.38,19.47 L14.89,19.67 L14.19,22.78 L9.81,22.78 L9.11,19.67 L8.62,19.47 L5.92,21.17 L2.83,18.08 L4.53,15.38 L4.33,14.89 L1.22,14.19 L1.22,9.81 L4.33,9.11 L4.53,8.62 L2.83,5.92 L5.92,2.83 L8.62,4.53 L9.11,4.33 L9.81,1.22 L14.19,1.22 L14.89,4.33 L15.38,4.53 L18.08,2.83 L21.17,5.92 L19.47,8.62 Z M15.5,12 A3.5,3.5 0 1 0 8.5,12 A3.5,3.5 0 1 0 15.5,12 Z</StreamGeometry>
+	<StreamGeometry x:Key="PlayIcon">M7,4 L19,12 L7,20 Z</StreamGeometry>
+	<StreamGeometry x:Key="CheckIcon">M3.5,12.5 L6.5,9.5 L10,13 L17.5,5.5 L20.5,8.5 L10,19 Z</StreamGeometry>
+	<StreamGeometry x:Key="ChevronIcon">M5,9 L7.5,6.5 L12,11 L16.5,6.5 L19,9 L12,16 Z</StreamGeometry>
+	<StreamGeometry x:Key="BackIcon">M11,4 L13.8,6.8 L9.6,11 H20 V15 H9.6 L13.8,19.2 L11,22 L2,13 Z</StreamGeometry>
+	<StreamGeometry x:Key="PatreonIcon">M0 0H4V24H0Z M6 9A9 9 0 1 0 24 9A9 9 0 1 0 6 9Z</StreamGeometry>
+
+</ResourceDictionary>

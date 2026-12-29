@@ -1,0 +1,177 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ZZMI_Hub.Gui.ViewModels.Main"
+        xmlns:views="using:ZZMI_Hub.Gui.Desktop.Views"
+        xmlns:tools="using:ZZMI_Hub.Gui.Desktop.Views.Tools"
+        xmlns:reports="using:ZZMI_Hub.Gui.Desktop.Views.Reports"
+        xmlns:settings="using:ZZMI_Hub.Gui.Desktop.Views.Settings"
+        xmlns:shared="using:ZZMI_Hub.Gui.Desktop.Views.Shared"
+        xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+        x:Class="ZZMI_Hub.Gui.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="ZZMI-Hub"
+        Width="1180" Height="760" MinWidth="560" MinHeight="530"
+        Classes.lift="{Binding Appearance.Lifts}" Classes.still="{Binding Appearance.ReduceMotion}"
+        Classes.strip="{Binding Appearance.PresetStrip}"
+        DragDrop.AllowDrop="True">
+
+	<Window.Styles>
+		<Style Selector="HyperlinkButton#PatreonLink:focus-visible Border#PatreonBadge">
+			<Setter Property="BorderBrush" Value="#FFFFFF" />
+		</Style>
+	</Window.Styles>
+
+	<DockPanel>
+
+		<!-- First, because a DockPanel gives space in the order of its children; the tab indexes restore the keyboard order. -->
+		<Border DockPanel.Dock="Bottom" Classes="bar" Padding="20,10" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="2" BorderThickness="{DynamicResource Hub.OutlineTop}">
+			<DockPanel>
+				<HyperlinkButton Name="PatreonLink" DockPanel.Dock="Right" NavigateUri="https://www.patreon.com/c/Satan1cL" Margin="12,0,0,0"
+				                 Padding="0" VerticalAlignment="Center" AutomationProperties.Name="Satan1c">
+					<Border Name="PatreonBadge" Background="#1E1E1E" CornerRadius="10" Padding="6,1" BorderThickness="2">
+						<StackPanel Orientation="Horizontal" Spacing="6">
+							<PathIcon Width="14" Height="14" Data="{StaticResource PatreonIcon}" Foreground="#F96854" />
+							<TextBlock Text="Satan1c" VerticalAlignment="Center" Foreground="#FFFFFF" FontFamily="{x:Static FontFamily.Default}"
+							           FontSize="12" FontWeight="Normal" FontStyle="Normal" FontStretch="Normal" TextDecorations="{x:Null}" />
+						</StackPanel>
+					</Border>
+				</HyperlinkButton>
+
+				<Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+					<Ellipse Width="12" Height="12" Stroke="{DynamicResource Hub.Ink}" StrokeThickness="2"
+					         Fill="{DynamicResource Hub.TextFaint}" Classes.busy="{Binding IsBusy}" />
+					<SelectableTextBlock Name="StatusText" Grid.Column="1" Classes="status" Text="{Binding Status}" TextWrapping="Wrap"
+					                     MaxLines="3" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+					                     ToolTip.Tip="{Binding Status}" />
+					<shared:BusyBar Grid.Column="2" Width="120" IsVisible="{Binding IsBusy}" />
+					<TextBlock Grid.Column="3" Classes="mono dim" VerticalAlignment="Center" Text="{Binding Version, StringFormat='v{0}'}" />
+				</Grid>
+			</DockPanel>
+		</Border>
+
+		<Border DockPanel.Dock="Top" Classes="bar" BorderThickness="{DynamicResource Hub.OutlineBottom}" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
+			<Grid Name="Header" ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+				<Border Classes="wordmark">
+					<TextBlock Classes="display" Text="ZZMI·HUB" />
+				</Border>
+				<Grid Name="PathRow" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+					<TextBox Name="PathBox" Classes="path" Text="{Binding Path}"
+					         PlaceholderText="Choose or drop a mods folder, a mod folder or an .ini"
+					         AutomationProperties.Name="Mods folder, mod folder or .ini" />
+					<Button Grid.Column="1" Command="{Binding BrowseCommand}" ToolTip.Tip="Pick the folder in a dialog instead of typing or dropping it"
+					        AutomationProperties.Name="Browse for a folder">
+						<StackPanel Orientation="Horizontal" Spacing="8">
+							<PathIcon Data="{StaticResource FolderIcon}" />
+							<c:Caption Text="Browse" />
+						</StackPanel>
+					</Button>
+				</Grid>
+				<shared:DataBar Grid.Column="2" DataContext="{Binding Data}" />
+				<Button Grid.Column="3" Classes="icon" Command="{Binding ToggleSettingsCommand}"
+				        ToolTip.Tip="Settings and themes" AutomationProperties.Name="Settings and themes">
+					<PathIcon Data="{StaticResource GearIcon}" />
+				</Button>
+			</Grid>
+		</Border>
+
+		<shared:UpdateBar DockPanel.Dock="Top" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1"
+		                  DataContext="{Binding AppUpdate}" IsVisible="{Binding IsOffered}" />
+
+		<Panel KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
+			<DockPanel IsVisible="{Binding !ShowSettings}">
+
+				<Border Name="RestartBanner" DockPanel.Dock="Top" Classes="sticker" Margin="20,16,20,0" Padding="16,10"
+				        IsVisible="{Binding ShowRestart}">
+					<Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+						<Border Classes="badge" VerticalAlignment="Center">
+							<TextBlock Text="RESTART" />
+						</Border>
+						<TextBlock Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding RestartText}" />
+						<Button Grid.Column="2" Classes="primary small" Content="Restart now" Command="{Binding RestartNowCommand}"
+						        ToolTip.Tip="Close ZZMI-Hub and open it again to finish applying the change" />
+						<Button Grid.Column="3" Classes="small" Content="Later" Command="{Binding RestartLaterCommand}"
+						        ToolTip.Tip="Hide this notice; the change applies the next time ZZMI-Hub starts" />
+					</Grid>
+				</Border>
+
+				<Border DockPanel.Dock="Top" Classes="sticker" Margin="20,16,20,0" Padding="16,10"
+				        IsVisible="{Binding Appearance.DownloadFailed}">
+					<Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+						<Border Classes="badge error" VerticalAlignment="Center">
+							<TextBlock Text="OFFLINE" />
+						</Border>
+						<TextBlock Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center"
+						           Text="Could not download the default theme, so the built-in look is in use." />
+						<Button Grid.Column="2" Classes="primary small" Content="Try again" Command="{Binding Appearance.RetryCommand}"
+						        ToolTip.Tip="Download the default theme again" />
+						<Button Grid.Column="3" Classes="small" Content="Themes..." Command="{Binding ToggleSettingsCommand}"
+						        ToolTip.Tip="Open Settings to pick another theme" />
+					</Grid>
+				</Border>
+
+				<Border Name="NoticeBanner" DockPanel.Dock="Top" Classes="sticker" Margin="20,16,20,0" Padding="16,10"
+				        IsVisible="{Binding Notice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+					<Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+						<Border Classes="badge error" VerticalAlignment="Center">
+							<TextBlock Text="{Binding NoticeBadge}" />
+						</Border>
+						<SelectableTextBlock Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding Notice}" />
+					</Grid>
+				</Border>
+
+				<Border Name="NarrowSwitch" DockPanel.Dock="Top" Classes="track" Margin="16,16,16,0" IsVisible="False">
+					<UniformGrid Columns="2">
+						<RadioButton Name="ShowTools" Classes="segment" GroupName="narrow" Content="Tools" IsChecked="True" />
+						<RadioButton Name="ShowReport" Classes="segment" GroupName="narrow" Content="Report" />
+					</UniformGrid>
+				</Border>
+
+				<Grid Name="Panels" ColumnDefinitions="430,Auto,*" Margin="{DynamicResource Hub.Metrics.Gap}">
+					<c:NotchBorder Name="ToolsPane">
+						<tools:ToolPanel />
+					</c:NotchBorder>
+					<GridSplitter Name="Splitter" Grid.Column="1" Width="{DynamicResource Hub.Metrics.GapSize}" ResizeDirection="Columns" Background="Transparent" />
+					<Border Name="ReportPane" Grid.Column="2" Classes="card dotted">
+						<DockPanel>
+							<Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="14" Margin="0,0,0,12">
+								<Panel VerticalAlignment="Center">
+									<c:Caption Classes="page" Text="Run report"
+									           IsVisible="{Binding Page, Converter={x:Static views:PageConverter.Instance}, ConverterParameter={x:Static vm:ReportPage.Results}}" />
+									<c:Caption Classes="page" Text="Analysis"
+									           IsVisible="{Binding Page, Converter={x:Static views:PageConverter.Instance}, ConverterParameter={x:Static vm:ReportPage.Analysis}}" />
+								</Panel>
+								<Border Grid.Column="1" Classes="track" VerticalAlignment="Center">
+									<StackPanel Name="PageTabs" Orientation="Horizontal" Spacing="4">
+										<RadioButton Classes="segment" GroupName="page" Content="Run report"
+										             IsChecked="{Binding Page, Converter={x:Static views:PageConverter.Instance}, ConverterParameter={x:Static vm:ReportPage.Results}}" />
+										<RadioButton Classes="segment" GroupName="page" Content="Analysis"
+										             IsChecked="{Binding Page, Converter={x:Static views:PageConverter.Instance}, ConverterParameter={x:Static vm:ReportPage.Analysis}}" />
+									</StackPanel>
+								</Border>
+							</Grid>
+							<Panel>
+								<Panel IsVisible="{Binding Page, Converter={x:Static views:PageConverter.Instance}, ConverterParameter={x:Static vm:ReportPage.Results}}">
+									<shared:EmptyState IsVisible="{Binding Report, Converter={x:Static ObjectConverters.IsNull}}"
+									                  Title="Nothing run yet"
+									                  Text="Pick a preset or tick tools, then press Run. What each .ini went through shows up here, the ones needing attention first." />
+									<reports:ResultsView DataContext="{Binding Report}" />
+								</Panel>
+								<Panel IsVisible="{Binding Page, Converter={x:Static views:PageConverter.Instance}, ConverterParameter={x:Static vm:ReportPage.Analysis}}">
+									<shared:EmptyState IsVisible="{Binding Analysis, Converter={x:Static ObjectConverters.IsNull}}"
+									                  Title="Nothing analyzed yet"
+									                  Text="Analyze reads the mods without changing them and reports their problems, what they replace and which game version they were made for." />
+									<reports:AnalysisView DataContext="{Binding Analysis}" />
+								</Panel>
+							</Panel>
+						</DockPanel>
+					</Border>
+				</Grid>
+
+			</DockPanel>
+
+			<settings:SettingsView IsVisible="{Binding ShowSettings}" />
+		</Panel>
+
+	</DockPanel>
+
+</Window>

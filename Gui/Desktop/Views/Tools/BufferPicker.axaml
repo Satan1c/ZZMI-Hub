@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tools="using:ZZMI_Hub.Gui.ViewModels.Tools"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Tools.BufferPicker"
+             x:DataType="tools:ResourceOptionViewModel">
+
+	<StackPanel Spacing="6">
+		<TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+
+		<Border Classes="well" IsVisible="{Binding !IsBrowsing}">
+			<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+				<StackPanel VerticalAlignment="Center">
+					<TextBlock Classes="mono" Text="{Binding Selected.Label, FallbackValue=''}" TextTrimming="CharacterEllipsis"
+					           ToolTip.Tip="{Binding Selected.Name, FallbackValue={x:Null}}" />
+					<TextBlock Classes="hint" Text="{Binding Selected.Mod, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+				</StackPanel>
+				<Button Grid.Column="1" Classes="small" Content="Change" Command="{Binding ChangeCommand}" />
+			</Grid>
+		</Border>
+
+		<StackPanel Spacing="8" IsVisible="{Binding IsBrowsing}">
+			<Border Classes="track" IsVisible="{Binding Filters.Count}">
+				<ItemsControl ItemsSource="{Binding Filters}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<UniformGrid Rows="1" />
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="tools:BufferFilterViewModel">
+							<RadioButton Classes="segment compact" GroupName="{Binding $parent[UserControl].((tools:ResourceOptionViewModel)DataContext).Key}"
+							             Content="{Binding Label}" IsChecked="{Binding IsOn}" />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</Border>
+
+			<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+				<TextBox Text="{Binding Query}" PlaceholderText="Search buffers or mods" />
+				<TextBlock Grid.Column="1" Classes="mono dim" VerticalAlignment="Center" Text="{Binding Count}" />
+			</Grid>
+
+			<TextBlock Classes="hint" TextWrapping="Wrap" Text="Choose a path first; its buffers are listed here."
+			           IsVisible="{Binding !Choices.Count}" />
+
+			<Border Classes="list" IsVisible="{Binding Groups.Count}">
+				<ScrollViewer MaxHeight="300">
+					<ItemsControl ItemsSource="{Binding Groups}" Margin="6,6,14,6">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="tools:BufferGroupViewModel">
+								<Expander Classes="group" IsExpanded="{Binding IsExpanded}">
+									<Expander.Header>
+										<TextBlock Classes="mono" Text="{Binding Mod}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Mod}" />
+									</Expander.Header>
+									<ItemsControl ItemsSource="{Binding Buffers}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate x:DataType="tools:ResourceChoice">
+												<Button Classes="buffer" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+												        Command="{Binding $parent[UserControl].((tools:ResourceOptionViewModel)DataContext).PickCommand}"
+												        CommandParameter="{Binding}">
+													<TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+												</Button>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+								</Expander>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+			</Border>
+		</StackPanel>
+	</StackPanel>
+
+</UserControl>

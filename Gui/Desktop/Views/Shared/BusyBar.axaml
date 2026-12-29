@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Shared.BusyBar">
+
+	<Border Classes="hazard">
+		<Panel>
+			<ProgressBar IsIndeterminate="True" MinWidth="0" VerticalAlignment="Center" IsVisible="{DynamicResource Hub.BusyPlain}" />
+			<c:Crawl Brush="{DynamicResource Hub.BusyBrush}" Tile="{DynamicResource Hub.BusyTile}"
+			         Period="{DynamicResource Hub.BusyPeriod}" IsVisible="{DynamicResource Hub.BusyTextured}" />
+		</Panel>
+	</Border>
+
+</UserControl>

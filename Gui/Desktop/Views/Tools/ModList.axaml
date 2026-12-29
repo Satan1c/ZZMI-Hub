@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mods="using:ZZMI_Hub.Gui.ViewModels.Mods"
+             xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Tools.ModList"
+             x:DataType="mods:ModListViewModel"
+             IsVisible="{Binding HasMods}">
+
+	<Expander>
+		<Expander.Header>
+			<StackPanel>
+				<c:Caption Classes="heading" Margin="0" Text="Mods" />
+				<TextBlock Classes="hint" Text="{Binding Summary, StringFormat='{}{0} ticked', Mode=OneWay}" />
+			</StackPanel>
+		</Expander.Header>
+		<StackPanel Spacing="8">
+			<StackPanel Orientation="Horizontal" Spacing="8">
+				<Button Classes="small" Content="Select all" Command="{Binding SelectAllCommand}" />
+				<Button Classes="small" Content="Select none" Command="{Binding SelectNoneCommand}" />
+			</StackPanel>
+			<TextBlock Classes="hint" TextWrapping="Wrap" IsVisible="{Binding NoneSelected}"
+			           Text="Tick at least one mod to run or analyze." />
+			<TreeView Classes="inner-list" MaxHeight="260" ItemsSource="{Binding Roots}">
+				<TreeView.Styles>
+					<Style Selector="TreeViewItem" x:DataType="mods:ModNode">
+						<Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+					</Style>
+				</TreeView.Styles>
+				<TreeView.ItemTemplate>
+					<TreeDataTemplate x:DataType="mods:ModNode" ItemsSource="{Binding Children}">
+						<CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Content="{Binding Name}" ToolTip.Tip="{Binding RelativePath}" />
+					</TreeDataTemplate>
+				</TreeView.ItemTemplate>
+			</TreeView>
+		</StackPanel>
+	</Expander>
+
+</UserControl>

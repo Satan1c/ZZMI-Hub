@@ -1,0 +1,191 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+             xmlns:views="using:ZZMI_Hub.Gui.Desktop.Views.Reports"
+             xmlns:shared="using:ZZMI_Hub.Gui.Desktop.Views.Shared"
+             xmlns:analysis="using:ZZMI_Hub.Gui.ViewModels.Analysis"
+             xmlns:code="using:ZZMI_Hub.Gui.ViewModels.Analysis.Code"
+             xmlns:variables="using:ZZMI_Hub.Gui.ViewModels.Analysis.Variables"
+             xmlns:api="using:ZZMI_Hub.Host.Api.Contracts"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Reports.AnalysisView"
+             x:DataType="analysis:AnalysisViewModel">
+
+	<UserControl.Resources>
+		<DataTemplate x:Key="Problem" x:DataType="analysis:ProblemViewModel">
+			<Border Classes="message">
+				<Border Classes="severity" Classes.warning="{Binding IsWarning}" Classes.error="{Binding IsError}" Classes.info="{Binding IsInfo}">
+					<Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+						<Border Classes="badge" Classes.warning="{Binding IsWarning}" Classes.error="{Binding IsError}" Classes.info="{Binding IsInfo}">
+							<TextBlock Text="{Binding Severity}" />
+						</Border>
+						<StackPanel Grid.Column="1" Spacing="2">
+							<views:SpansText Spans="{Binding Spans}" Wrap="True" ToolTip.Tip="{Binding MessagePlain}" />
+							<TextBlock Classes="mono dim" Text="{Binding Where}" TextWrapping="Wrap"
+							           IsVisible="{Binding Where, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+						</StackPanel>
+						<TextBlock Grid.Column="2" Classes="mono dim" Text="{Binding Code}" VerticalAlignment="Center" ToolTip.Tip="Message code" />
+						<TextBlock Grid.Column="3" Classes="mono dim"
+						           Text="{Binding Count, StringFormat='x{0}'}"
+						           IsVisible="{Binding HasCount}" ToolTip.Tip="{Binding CountTip}" VerticalAlignment="Center" />
+					</Grid>
+				</Border>
+			</Border>
+		</DataTemplate>
+	</UserControl.Resources>
+
+	<DockPanel>
+		<TextBox DockPanel.Dock="Top" Margin="0,0,14,8" Text="{Binding Search}" IsVisible="{Binding Mods.Count, FallbackValue=False}"
+		         PlaceholderText="Filter by name, problem, file or code (40401, FileNotFound)" />
+
+		<ScrollViewer>
+			<StackPanel Spacing="8" Margin="0,0,14,0">
+
+				<SelectableTextBlock Classes="error" Text="{Binding Error}" TextWrapping="Wrap"
+				                     IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}, FallbackValue=False}" />
+
+				<shared:SummaryList Rows="{Binding Rows}" IsVisible="{Binding Rows.Count, FallbackValue=False}" />
+
+				<ItemsControl ItemsSource="{Binding Notes}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="x:String">
+							<SelectableTextBlock Classes="dim" Text="{Binding}" TextWrapping="Wrap" />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+
+				<CheckBox Margin="0,8,0,0" IsChecked="{Binding ShowQuiet}" IsVisible="{Binding QuietCount, FallbackValue=False}"
+				          Content="{Binding QuietCount, StringFormat='Show the {0} .ini file(s) with no problems', Mode=OneWay}" />
+
+				<views:RowList ItemsSource="{Binding Shown}">
+					<views:RowList.ItemTemplate>
+						<DataTemplate x:DataType="analysis:IniAnalysisViewModel">
+							<Expander IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+								<Expander.Header>
+									<Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+										<TextBlock Classes="mono" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+										<Border Grid.Column="1" Classes="badge change" Classes.warning="{Binding NeedsAttention}" VerticalAlignment="Center">
+											<TextBlock Text="{Binding Counts}" />
+										</Border>
+										<Button Grid.Column="2" Classes="cog" Command="{Binding Folder.OpenCommand}" ToolTip.Tip="{Binding Folder.Path}"
+										        AutomationProperties.Name="Open the folder of this .ini">
+											<PathIcon Data="{StaticResource FolderIcon}" />
+										</Button>
+									</Grid>
+								</Expander.Header>
+								<StackPanel Spacing="2">
+
+									<TextBlock Classes="dim" Text="{Binding Namespace, StringFormat='Namespace {0}'}"
+									           IsVisible="{Binding Namespace, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+									<TextBlock Classes="heading" Text="Problems" IsVisible="{Binding HasProblems}" />
+									<ItemsControl ItemsSource="{Binding ShownProblems}" ItemTemplate="{StaticResource Problem}" Margin="0,0,0,6" />
+
+									<TextBlock Classes="heading" Text="Suggestions" IsVisible="{Binding HasSuggestions}" />
+									<ItemsControl ItemsSource="{Binding ShownSuggestions}" ItemTemplate="{StaticResource Problem}" Margin="0,0,0,6" />
+
+									<TextBlock Classes="heading" Text="Missing files" IsVisible="{Binding HasMissingFiles}" />
+									<ItemsControl ItemsSource="{Binding MissingFiles}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate x:DataType="api:ApiResource">
+												<SelectableTextBlock Classes="error" TextWrapping="Wrap">
+													<Run Text="{Binding Name}" />
+													<Run Classes="dim" Text="{Binding FileName}" />
+												</SelectableTextBlock>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+
+									<TextBlock Classes="heading" Text="Variables" IsVisible="{Binding HasVariables}" />
+									<StackPanel Grid.IsSharedSizeScope="True">
+										<ItemsControl ItemsSource="{Binding VariableGroups}">
+											<ItemsControl.ItemTemplate>
+												<DataTemplate x:DataType="variables:VariableGroup">
+													<StackPanel IsVisible="{Binding Rows.Count, FallbackValue=False}">
+														<TextBlock Classes="label" Text="{Binding Title}" Margin="0,4,0,2" />
+														<ItemsControl ItemsSource="{Binding Rows}">
+															<ItemsControl.ItemTemplate>
+																<DataTemplate x:DataType="variables:VariableViewModel">
+																	<Grid>
+																		<Grid.ColumnDefinitions>
+																			<ColumnDefinition Width="Auto" SharedSizeGroup="VariableScope" />
+																			<ColumnDefinition Width="Auto" SharedSizeGroup="VariableName" />
+																			<ColumnDefinition Width="Auto" SharedSizeGroup="VariableStates" />
+																			<ColumnDefinition Width="*" />
+																		</Grid.ColumnDefinitions>
+																		<SelectableTextBlock Grid.Column="0" Classes="mono dim" Text="{Binding Scope}" Margin="0,0,16,0" />
+																		<views:MarkedText Grid.Column="1" Classes="mono" Foreground="{DynamicResource Hub.CodeVariable}"
+																		                  Value="{Binding DisplayName}" Margin="0,0,16,0"
+																		                  ToolTip.Tip="{Binding NameTip}" />
+																		<SelectableTextBlock Grid.Column="2" Classes="mono" Foreground="{DynamicResource Hub.CodeNumber}" Text="{Binding States}" Margin="0,0,16,0"
+																		                     TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxLines="3"
+																		                     MaxWidth="{Binding StatesMaxWidth}" ToolTip.Tip="{Binding StatesTip}" />
+																		<views:MarkedText Grid.Column="3" Classes="mono dim" Value="{Binding DisplayWhere}" Margin="0,0,16,0"
+																		                  ToolTip.Tip="{Binding WhereTip}" />
+																	</Grid>
+																</DataTemplate>
+															</ItemsControl.ItemTemplate>
+														</ItemsControl>
+													</StackPanel>
+												</DataTemplate>
+											</ItemsControl.ItemTemplate>
+										</ItemsControl>
+									</StackPanel>
+
+									<TextBlock Classes="heading" Text="Made for" IsVisible="{Binding HasComponents}" />
+									<SelectableTextBlock Text="{Binding Mixed}" TextWrapping="Wrap" IsVisible="{Binding IsMixed}" />
+									<ItemsControl ItemsSource="{Binding Components}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate x:DataType="x:String">
+												<SelectableTextBlock Text="{Binding}" TextWrapping="Wrap" />
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+
+									<TextBlock Classes="heading" Text="Overrides" IsVisible="{Binding HasOverrides}" />
+									<ItemsControl ItemsSource="{Binding Overrides}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate x:DataType="analysis:OverrideViewModel">
+												<Border Classes="code" Margin="0,0,0,6">
+													<ItemsControl ItemsSource="{Binding Blocks}">
+														<ItemsControl.ItemTemplate>
+															<DataTemplate x:DataType="code:Block">
+																<Grid ColumnDefinitions="48,*">
+																	<Border Grid.ColumnSpan="2" Classes="tint" Classes.warning="{Binding IsWarning}" Classes.error="{Binding IsError}" />
+																	<TextBlock Classes="mono dim" Text="{Binding Gutter}" TextAlignment="Right" Margin="8,0,10,0" />
+																	<c:CodeText Grid.Column="1" Classes="mono code"
+																				Spans="{Binding Spans}"
+																				LineTip="{Binding Tip}"
+																				Margin="0,0,8,0" />
+																</Grid>
+															</DataTemplate>
+														</ItemsControl.ItemTemplate>
+													</ItemsControl>
+												</Border>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+
+								</StackPanel>
+							</Expander>
+						</DataTemplate>
+					</views:RowList.ItemTemplate>
+				</views:RowList>
+
+				<ItemsControl ItemsSource="{Binding NotAnalysed}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="x:String">
+							<StackPanel Orientation="Horizontal" Spacing="8">
+								<TextBlock Classes="mono dim" Text="{Binding}" TextTrimming="CharacterEllipsis" />
+								<TextBlock Classes="dim" Text="Not analyzed yet" />
+							</StackPanel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+
+				<TextBlock Classes="hint" Text="No file matches this search." IsVisible="{Binding NothingMatches, FallbackValue=False}" />
+
+			</StackPanel>
+		</ScrollViewer>
+	</DockPanel>
+
+</UserControl>

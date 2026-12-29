@@ -1,0 +1,162 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ZZMI_Hub.Gui.ViewModels.Main"
+             xmlns:tools="using:ZZMI_Hub.Gui.ViewModels.Tools"
+             xmlns:views="using:ZZMI_Hub.Gui.Desktop.Views.Tools"
+             xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Tools.ToolPanel"
+             x:DataType="vm:MainViewModel">
+
+	<UserControl.DataTemplates>
+		<DataTemplate x:DataType="tools:ToggleOptionViewModel">
+			<CheckBox IsChecked="{Binding IsOn}">
+				<TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+			</CheckBox>
+		</DataTemplate>
+		<DataTemplate x:DataType="tools:ChoiceOptionViewModel">
+			<StackPanel Spacing="4">
+				<TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+				<ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" />
+			</StackPanel>
+		</DataTemplate>
+		<DataTemplate x:DataType="tools:TextOptionViewModel">
+			<StackPanel Spacing="4">
+				<TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+				<TextBox Text="{Binding Text}" />
+			</StackPanel>
+		</DataTemplate>
+		<DataTemplate x:DataType="tools:ResourceOptionViewModel">
+			<views:BufferPicker />
+		</DataTemplate>
+		<DataTemplate x:DataType="tools:LayoutOptionViewModel">
+			<views:LayoutEditor />
+		</DataTemplate>
+		<DataTemplate x:DataType="tools:MappingOptionViewModel">
+			<views:MappingEditor />
+		</DataTemplate>
+	</UserControl.DataTemplates>
+
+	<DockPanel>
+
+		<Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="0,16,0,0">
+			<Button Name="RunButton" Classes="primary big" HorizontalAlignment="Stretch" Command="{Binding RunCommand}">
+				<StackPanel Orientation="Horizontal" Spacing="10">
+					<PathIcon Data="{StaticResource PlayIcon}" />
+					<c:Caption Text="Run" />
+				</StackPanel>
+			</Button>
+			<Button Grid.Column="1" Classes="big" HorizontalAlignment="Stretch" Content="Analyze" Command="{Binding AnalyzeCommand}"
+			        ToolTip.Tip="Read the mods without changing them" />
+			<Button Grid.Column="2" Classes="danger big" HorizontalAlignment="Stretch" Content="Restore" Command="{Binding RestoreCommand}"
+			        ToolTip.Tip="Put back the .back of every file a fix changed, and remove the files fixes added. Other .back files are left alone. Edits made after a fix are lost." />
+		</Grid>
+
+		<ScrollViewer>
+			<StackPanel Spacing="10" Margin="0,0,14,0">
+
+				<views:ModList DataContext="{Binding Mods}" />
+
+				<c:SectionTitle Number="01" Text="Presets" />
+				<Border Classes="strip">
+					<StackPanel Spacing="8">
+						<Rectangle Classes="perforation" />
+						<ItemsControl ItemsSource="{Binding Selection.Presets}">
+							<ItemsControl.ItemsPanel>
+								<ItemsPanelTemplate>
+									<WrapPanel ItemSpacing="8" LineSpacing="8" />
+								</ItemsPanelTemplate>
+							</ItemsControl.ItemsPanel>
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="tools:PresetViewModel">
+									<StackPanel Orientation="Horizontal" Spacing="4">
+										<Button Classes="small" Content="{Binding Id}" ToolTip.Tip="{Binding Summary}" Command="{Binding ApplyCommand}" />
+										<Button Classes="small" Content="✕" IsVisible="{Binding IsUser}" ToolTip.Tip="Delete this preset"
+										        AutomationProperties.Name="Delete this preset" Command="{Binding DeleteCommand}" />
+									</StackPanel>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+						<Rectangle Classes="perforation" />
+					</StackPanel>
+				</Border>
+				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+					<TextBox Text="{Binding NewPresetName}" PlaceholderText="Name for the ticked tools and options" />
+					<Button Grid.Column="1" Content="Save as preset" Command="{Binding SavePresetCommand}"
+					        ToolTip.Tip="Save the ticked tools and their options as a preset of your own" />
+				</Grid>
+
+				<c:SectionTitle Number="02" Text="Tools" Margin="0,8,0,0" />
+				<ItemsControl ItemsSource="{Binding Selection.Tools}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<UniformGrid Columns="{DynamicResource Hub.Metrics.ToolColumns}" ColumnSpacing="8" RowSpacing="8" />
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="tools:ToolViewModel">
+							<ToggleButton Classes="tool" IsChecked="{Binding IsSelected}" ToolTip.Tip="{Binding Summary}"
+							              AutomationProperties.Name="{Binding Id}" AutomationProperties.HelpText="{Binding Summary}">
+								<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+									<Border Classes="box">
+										<PathIcon Data="{StaticResource CheckIcon}" />
+									</Border>
+									<c:Caption Grid.Column="1" Text="{Binding Id}" VerticalAlignment="Center" />
+									<Button Grid.Column="2" Classes="cog" IsVisible="{Binding HasOptions}" Command="{Binding OpenOptionsCommand}"
+									        ToolTip.Tip="Options" AutomationProperties.Name="{Binding Id, StringFormat='Options of {0}', Mode=OneWay}">
+										<PathIcon Data="{StaticResource GearIcon}" />
+									</Button>
+								</Grid>
+							</ToggleButton>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+				<TextBlock Classes="hint" Text="Hover or focus a tool to see what it does." />
+
+				<c:SectionTitle Number="03" Text="Options" Margin="0,8,0,0" IsVisible="{Binding Selection.HasOptions}" />
+				<ItemsControl Name="Sections" ItemsSource="{Binding Selection.Sections}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="tools:ToolOptionsViewModel">
+							<Expander IsExpanded="{Binding IsExpanded}">
+								<Expander.Header>
+									<StackPanel>
+										<c:Caption Classes="heading" Margin="0" Text="{Binding Tool.Id}" />
+										<TextBlock Classes="hint" Text="{Binding Values}" TextTrimming="CharacterEllipsis"
+										           IsVisible="{Binding Values, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+									</StackPanel>
+								</Expander.Header>
+								<StackPanel Spacing="8">
+									<ItemsControl ItemsSource="{Binding Shown}">
+										<ItemsControl.ItemsPanel>
+											<ItemsPanelTemplate>
+												<StackPanel Spacing="14" />
+											</ItemsPanelTemplate>
+										</ItemsControl.ItemsPanel>
+									</ItemsControl>
+									<TextBlock Classes="hint" TextWrapping="Wrap" IsVisible="{Binding WaitsForBuffer}"
+									           Text="Choose a buffer first; the options for it appear here." />
+									<TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding FillNote}"
+									           IsVisible="{Binding FillNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+								</StackPanel>
+							</Expander>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+
+				<c:SectionTitle Number="{Binding Selection.HasOptions, Converter={x:Static views:ChoiceConverter.Instance}, ConverterParameter=04|03}"
+				                Text="Run" Margin="0,8,0,0" />
+				<CheckBox IsChecked="{Binding DryRun}" Content="Dry run: report without writing"
+				          ToolTip.Tip="Show what the tools would change; no file is written, so there is nothing to restore" />
+				<CheckBox IsChecked="{Binding Backup}" Content="Keep originals as .back files, for Restore"
+				          ToolTip.Tip="Each changed file keeps its original beside it as .back; Restore puts them back" />
+				<CheckBox IsChecked="{Binding RefreshBackups}" IsEnabled="{Binding Backup}" Margin="24,0,0,0"
+				          Content="Refresh the .back files on the next run"
+				          ToolTip.Tip="The next run replaces the .back files of every mod it changes with its files as they are now; unticks itself afterwards" />
+				<CheckBox IsChecked="{Binding IncludeDisabled}" Content="Include DISABLED files"
+				          ToolTip.Tip="Also process files that XXMI ignores because their names start with DISABLED" />
+
+			</StackPanel>
+		</ScrollViewer>
+
+	</DockPanel>
+
+</UserControl>

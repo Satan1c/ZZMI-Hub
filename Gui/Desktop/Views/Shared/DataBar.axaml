@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="using:ZZMI_Hub.Gui.ViewModels.Data"
+             xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+             xmlns:views="using:ZZMI_Hub.Gui.Desktop.Views.Shared"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Shared.DataBar"
+             x:DataType="data:FixerDataViewModel">
+
+	<Border Classes="chip" Padding="16,4,5,4">
+		<ToolTip.Tip>
+			<StackPanel Spacing="4">
+				<views:SummaryList Rows="{Binding Rows}" IsVisible="{Binding HasRows}" />
+				<TextBlock Text="{Binding Description}" IsVisible="{Binding !HasRows}" />
+			</StackPanel>
+		</ToolTip.Tip>
+		<StackPanel Orientation="Horizontal" Spacing="10">
+			<c:Caption Classes="label" Text="Fixer data" />
+			<Border Classes="badge error" VerticalAlignment="Center" IsVisible="{Binding !IsAvailable}"
+			        AutomationProperties.Name="{Binding Description}">
+				<TextBlock Text="!" />
+			</Border>
+			<views:BusyBar Width="60" IsVisible="{Binding IsBusy}" />
+			<Button Classes="small" Content="Update" Command="{Binding UpdateCommand}"
+			        ToolTip.Tip="Get newer fixer data the way you got it last: from the release, unless you generated it" />
+		</StackPanel>
+	</Border>
+
+</UserControl>

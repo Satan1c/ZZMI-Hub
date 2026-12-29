@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:summaries="using:ZZMI_Hub.Gui.ViewModels.Summaries"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Shared.SummaryList"
+             x:Name="Root">
+
+	<ItemsControl ItemsSource="{Binding #Root.Rows}" Grid.IsSharedSizeScope="True">
+		<ItemsControl.ItemsPanel>
+			<ItemsPanelTemplate>
+				<StackPanel Spacing="4" />
+			</ItemsPanelTemplate>
+		</ItemsControl.ItemsPanel>
+		<ItemsControl.ItemTemplate>
+			<DataTemplate x:DataType="summaries:SummaryRow">
+				<Grid ColumnSpacing="16">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="Auto" SharedSizeGroup="SummaryLabel" />
+						<ColumnDefinition Width="*" />
+					</Grid.ColumnDefinitions>
+					<TextBlock Classes="label" Text="{Binding Label}" />
+					<SelectableTextBlock Grid.Column="1" Classes.mono="{Binding Mono}" Text="{Binding Value}" TextWrapping="Wrap" />
+				</Grid>
+			</DataTemplate>
+		</ItemsControl.ItemTemplate>
+	</ItemsControl>
+
+</UserControl>

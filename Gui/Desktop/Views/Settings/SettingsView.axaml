@@ -1,0 +1,314 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ZZMI_Hub.Gui.ViewModels.Main"
+             xmlns:look="using:ZZMI_Hub.Gui.ViewModels.Appearance"
+             xmlns:data="using:ZZMI_Hub.Gui.ViewModels.Data"
+             xmlns:loc="using:ZZMI_Hub.Gui.ViewModels.Localization"
+             xmlns:ls="using:ZZMI_Hub.Gui.ViewModels.LanguageServer"
+             xmlns:updates="using:ZZMI_Hub.Gui.ViewModels.Updates"
+             xmlns:views="using:ZZMI_Hub.Gui.Desktop.Views.Settings"
+             xmlns:shared="using:ZZMI_Hub.Gui.Desktop.Views.Shared"
+             xmlns:c="using:ZZMI_Hub.Gui.Desktop.Controls"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Settings.SettingsView"
+             x:DataType="vm:MainViewModel">
+
+	<UserControl.DataTemplates>
+		<DataTemplate DataType="look:ThemeOptionViewModel">
+			<CheckBox IsChecked="{Binding IsOn}" Content="{Binding Name}" ToolTip.Tip="{Binding Description}" />
+		</DataTemplate>
+		<DataTemplate DataType="look:OverlayViewModel">
+			<StackPanel Spacing="4">
+				<Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+					<CheckBox IsChecked="{Binding IsEnabled}" IsEnabled="{Binding IsSupported}" Content="{Binding Name}"
+					          ToolTip.Tip="{Binding Note}" />
+					<Button Grid.Column="1" Classes="small" Content="Up" Command="{Binding MoveUpCommand}"
+					        ToolTip.Tip="Apply earlier, so the overlays below it win over this one" IsVisible="{Binding IsEnabled}" />
+					<Button Grid.Column="2" Classes="small" Content="Down" Command="{Binding MoveDownCommand}"
+					        ToolTip.Tip="Apply later, so this one wins over the overlays above it" IsVisible="{Binding IsEnabled}" />
+				</Grid>
+				<ItemsControl Margin="28,0,0,0" ItemsSource="{Binding Options}" IsVisible="{Binding IsEnabled}" />
+			</StackPanel>
+		</DataTemplate>
+	</UserControl.DataTemplates>
+
+	<ScrollViewer>
+		<StackPanel Spacing="20" Margin="24,20" MaxWidth="1100">
+
+			<StackPanel Orientation="Horizontal" Spacing="16">
+				<Button Command="{Binding ToggleSettingsCommand}" AutomationProperties.Name="Back to the tools">
+					<StackPanel Orientation="Horizontal" Spacing="8">
+						<PathIcon Data="{StaticResource BackIcon}" />
+						<c:Caption Text="Back" />
+					</StackPanel>
+				</Button>
+				<c:Caption Classes="page" Text="Settings" />
+			</StackPanel>
+
+			<Border Classes="card" IsVisible="{Binding Appearance.IsDownloading}">
+				<Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
+					<TextBlock Classes="heading" Text="Getting the default theme" VerticalAlignment="Center" />
+					<shared:BusyBar Grid.Column="1" />
+				</Grid>
+			</Border>
+			<Border Classes="sticker" Padding="18,14" IsVisible="{Binding Appearance.DownloadFailed}">
+				<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+					<Border Classes="badge error" VerticalAlignment="Center">
+						<TextBlock Text="OFFLINE" />
+					</Border>
+					<TextBlock Grid.Column="1" Classes="heading" TextWrapping="Wrap" VerticalAlignment="Center"
+					           Text="Could not download the default theme, so the built-in look is in use. Everything works the same." />
+					<Button Grid.Column="2" Classes="primary" Content="Try again" Command="{Binding Appearance.RetryCommand}" />
+				</Grid>
+			</Border>
+
+			<Border Classes="card">
+				<StackPanel Spacing="16">
+					<c:SectionTitle Number="01" Text="Themes" />
+					<ItemsControl ItemsSource="{Binding Appearance.Themes}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel ItemSpacing="16" LineSpacing="16" />
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="look:ThemeCardViewModel">
+								<Button Classes="theme" Classes.on="{Binding IsSelected}" Command="{Binding ChooseCommand}"
+								        AutomationProperties.Name="{Binding Name}">
+									<StackPanel>
+										<Border Height="110" Padding="14" Background="{Binding Ground, Converter={x:Static views:ThemeColorConverter.Instance}}"
+										        BorderBrush="{DynamicResource Hub.Ink}" BorderThickness="{DynamicResource Hub.OutlineBottom}">
+											<DockPanel>
+												<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,0,0,8">
+													<Border Width="56" Height="18" CornerRadius="9" BorderBrush="{DynamicResource Hub.Ink}" BorderThickness="2"
+													        Background="{Binding Act, Converter={x:Static views:ThemeColorConverter.Instance}}" />
+													<Border Width="40" Height="18" CornerRadius="9" BorderBrush="{DynamicResource Hub.Ink}" BorderThickness="2"
+													        Background="{Binding Select, Converter={x:Static views:ThemeColorConverter.Instance}}" />
+												</StackPanel>
+												<Border CornerRadius="8" BorderBrush="{DynamicResource Hub.Ink}" BorderThickness="2"
+												        Background="{Binding Surface, Converter={x:Static views:ThemeColorConverter.Instance}}" />
+											</DockPanel>
+										</Border>
+										<StackPanel Margin="14,10,14,12" Spacing="2">
+											<c:Caption Classes="heading" Text="{Binding Name}" />
+											<TextBlock Classes="hint" Text="{Binding Note}" TextWrapping="Wrap" />
+										</StackPanel>
+									</StackPanel>
+								</Button>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<StackPanel Spacing="6" IsVisible="{Binding Appearance.HasOptions}">
+						<c:Caption Classes="heading" Text="Options of this theme" />
+						<ItemsControl ItemsSource="{Binding Appearance.Options}" />
+					</StackPanel>
+					<StackPanel Spacing="8" IsVisible="{Binding Appearance.HasOverlays}">
+						<c:Caption Classes="heading" Text="Overlays" />
+						<TextBlock Classes="hint" TextWrapping="Wrap"
+						           Text="An overlay changes some of the theme's values, such as colours. Ticked ones apply in the order listed; the last wins." />
+						<ItemsControl ItemsSource="{Binding Appearance.Overlays}" />
+					</StackPanel>
+					<ItemsControl ItemsSource="{Binding Appearance.Problems}"
+					              IsVisible="{Binding Appearance.HasProblems, FallbackValue=False}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="x:String">
+								<TextBlock Classes="warning" Text="{Binding}" TextWrapping="Wrap" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<WrapPanel ItemSpacing="10" LineSpacing="10">
+						<Button Classes="primary" Content="Install theme (.zip)..." Command="{Binding Appearance.InstallFileCommand}" />
+						<Button Content="Open themes folder" Command="{Binding Appearance.OpenFolderCommand}" />
+					</WrapPanel>
+					<views:PackUpdates DataContext="{Binding Appearance.Updates}" />
+					<TextBlock Classes="dim" TextWrapping="Wrap" Text="{Binding Appearance.Message}"
+					           IsVisible="{Binding Appearance.Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<CheckBox IsChecked="{Binding Appearance.ReduceMotion}" Content="Reduce motion"
+					          ToolTip.Tip="No rising buttons, sliding pills or crawling stripes" />
+					<CheckBox IsChecked="{Binding Appearance.CompactValues}" Content="Show value lists as ranges"
+					          ToolTip.Tip="0-18 instead of 0, 1, 2 ... 18" />
+					<TextBlock Classes="hint" TextWrapping="Wrap"
+					           Text="A theme is a folder or .zip: a manifest.json and module files for colours, fonts, shapes, motion and sizes, plus its font and texture files. Themes set the look, fonts included; they cannot run code." />
+				</StackPanel>
+			</Border>
+
+			<Border Classes="card" DataContext="{Binding Language}">
+				<StackPanel Spacing="12" x:DataType="loc:LanguageViewModel">
+					<c:SectionTitle Number="02" Text="Language" />
+					<ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" MinWidth="320"
+					          AutomationProperties.Name="Language">
+						<ComboBox.ItemTemplate>
+							<DataTemplate x:DataType="loc:LanguageChoice">
+								<TextBlock Text="{Binding Label}" />
+							</DataTemplate>
+						</ComboBox.ItemTemplate>
+					</ComboBox>
+					<TextBlock Classes="warning" Text="{Binding Warning}" TextWrapping="Wrap"
+					           IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<ItemsControl ItemsSource="{Binding Problems}" IsVisible="{Binding HasProblems}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="x:String">
+								<TextBlock Classes="mono dim" Text="{Binding}" TextWrapping="Wrap" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<Button HorizontalAlignment="Left" Content="Open languages folder" Command="{Binding OpenFolderCommand}" />
+					<views:PackUpdates DataContext="{Binding Updates}" />
+					<TextBlock Classes="hint" TextWrapping="Wrap"
+					           Text="A language is a folder with a manifest.json and a messages.csv of key,text rows. Copy the en folder under a new name to start one; lines left out or empty stay in English, and lines that no longer fit an update show in English until fixed." />
+				</StackPanel>
+			</Border>
+
+			<Border Classes="card" DataContext="{Binding Data}">
+				<StackPanel Spacing="12" x:DataType="data:FixerDataViewModel">
+					<c:SectionTitle Number="03" Text="Fixer data" />
+					<TextBlock Text="{Binding Description}" TextWrapping="Wrap" Classes.warning="{Binding !IsAvailable}"
+					           IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<shared:SummaryList Rows="{Binding Rows}" IsVisible="{Binding HasRows}" />
+					<TextBlock Classes="mono dim" Text="{Binding Progress}" TextWrapping="Wrap"
+					           IsVisible="{Binding Progress, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<shared:BusyBar IsVisible="{Binding IsBusy}" />
+					<WrapPanel ItemSpacing="10" LineSpacing="10">
+						<Button Classes="primary" Content="Download from release" Command="{Binding DownloadFromReleaseCommand}"
+						        ToolTip.Tip="Get the ready-made fixer data attached to this version's release" />
+						<Button Content="Generate from GitHub" Command="{Binding GenerateFromGitHubCommand}"
+						        ToolTip.Tip="Uses ZZ-Model-Importer-Assets on GitHub; needs git" />
+						<Button Content="Generate from a local clone..." Command="{Binding GenerateFromLocalCommand}"
+						        ToolTip.Tip="Uses your own clone of ZZ-Model-Importer-Assets; needs git" />
+						<Button Content="Choose file..." Command="{Binding ChooseCommand}"
+						        ToolTip.Tip="Use a fixer data file you already have" />
+						<Button Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding IsDownloading}"
+						        ToolTip.Tip="Stop the download or generation in progress" />
+					</WrapPanel>
+					<TextBlock Classes="hint" TextWrapping="Wrap"
+					           Text="Releases include ready-made fixer data; generating it needs git and downloads the asset repositories (about 2 GB)." />
+					<Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" IsVisible="{Binding Cache.HasCache}">
+						<TextBlock Classes="mono dim" Text="Cached repositories" VerticalAlignment="Center" />
+						<TextBlock Grid.Column="1" Text="{Binding Cache.Size}" VerticalAlignment="Center" />
+						<Button Grid.Column="2" Classes="small" Content="Delete" Command="{Binding Cache.DeleteCommand}"
+						        ToolTip.Tip="Frees the space; generating fixer data from GitHub downloads them again" />
+					</Grid>
+					<TextBlock Classes="warning" Text="{Binding Cache.Status}" TextWrapping="Wrap"
+					           IsVisible="{Binding Cache.Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<TextBlock Classes="mono dim" Text="{Binding AssetClone, StringFormat='Local clone: {0}'}" TextWrapping="Wrap"
+					           IsVisible="{Binding AssetClone, Converter={x:Static ObjectConverters.IsNotNull}}" />
+					<TextBlock Classes="heading" Text="LoD meshes" />
+					<TextBlock Classes="mono dim" Text="{Binding LodsLabel}" />
+					<WrapPanel ItemSpacing="10" LineSpacing="10">
+						<Button Content="From a local clone..." Command="{Binding ChooseLodCloneCommand}"
+						        ToolTip.Tip="Read LoD meshes from a clone of the LoDs repository on this computer" />
+						<Button Content="From GitHub" Command="{Binding UseGitHubLodsCommand}" IsEnabled="{Binding LodClone, Converter={x:Static ObjectConverters.IsNotNull}}"
+						        ToolTip.Tip="Stop using the local clone and read LoD meshes from the LoDs repository on GitHub" />
+					</WrapPanel>
+				</StackPanel>
+			</Border>
+
+			<Border Classes="card" DataContext="{Binding GitHubAccess}">
+				<StackPanel Spacing="10" x:DataType="data:GitHubTokenViewModel">
+					<c:SectionTitle Number="04" Text="GitHub" />
+					<Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+						<TextBox Text="{Binding Text}" PasswordChar="{Binding MaskChar}" PlaceholderText="Paste a token"
+						         AutomationProperties.Name="GitHub token" />
+						<Button Grid.Column="1" Content="{Binding ShowLabel}" Command="{Binding ToggleShownCommand}" />
+						<Button Grid.Column="2" Classes="primary" Content="Check" Command="{Binding CheckCommand}"
+						        ToolTip.Tip="Ask GitHub whether this token is accepted" />
+					</Grid>
+					<TextBlock Classes="dim" Text="{Binding Source}"
+					           IsVisible="{Binding Source, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<TextBlock Classes="dim" Text="{Binding Status}" TextWrapping="Wrap"
+					           IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<TextBlock Classes="hint" TextWrapping="Wrap"
+					           Text="Optional. GitHub limits how many requests you can make per hour, and a token raises that limit. It needs no special permissions." />
+				</StackPanel>
+			</Border>
+
+			<Border Classes="card" DataContext="{Binding LanguageServer}">
+				<StackPanel Spacing="12" x:DataType="ls:LanguageServerViewModel" Grid.IsSharedSizeScope="True">
+					<c:SectionTitle Number="05" Text="Language server (xxmi-lang)" />
+					<shared:BusyBar IsVisible="{Binding IsBusy}" />
+					<Grid ColumnSpacing="14">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="Auto" SharedSizeGroup="Buttons" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+						<WrapPanel ItemSpacing="10" LineSpacing="10">
+							<Button Classes="primary" Content="{Binding InstallLabel}" Command="{Binding InstallCommand}"
+							        ToolTip.Tip="Download the latest release and install the server" />
+							<Button Content="Check server" Command="{Binding CheckServerCommand}"
+							        ToolTip.Tip="Start the server and see that it answers" />
+							<Button Content="Check for updates" Command="{Binding CheckCommand}"
+							        ToolTip.Tip="Ask GitHub for the latest version" />
+						</WrapPanel>
+						<TextBlock Grid.Column="1" Text="{Binding Status}" TextWrapping="Wrap" VerticalAlignment="Center"
+						           IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					</Grid>
+					<ItemsControl ItemsSource="{Binding Editors}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="ls:EditorSetupViewModel">
+								<Grid ColumnSpacing="14" Margin="0,3">
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="Auto" SharedSizeGroup="Buttons" />
+										<ColumnDefinition Width="*" />
+									</Grid.ColumnDefinitions>
+									<StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+										<Button Classes="small" Content="Set up" Command="{Binding SetUpCommand}" />
+										<Button Classes="small" Content="Choose folder…" Command="{Binding ChooseFolderCommand}" />
+										<Button Classes="small" Content="Clear folder" Command="{Binding ClearFolderCommand}"
+										        IsVisible="{Binding HasCustomFolder}" />
+									</StackPanel>
+									<StackPanel Grid.Column="1" VerticalAlignment="Center">
+										<TextBlock Text="{Binding Name}" Classes.dim="{Binding !IsDetected}" />
+										<TextBlock Classes="dim" Text="{Binding Status}" TextWrapping="Wrap"
+										           IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+									</StackPanel>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<Button HorizontalAlignment="Left" Content="Set up all detected" Command="{Binding SetUpAllCommand}" />
+					<TextBlock Text="{Binding Result}" TextWrapping="Wrap" Classes.warning="{Binding ResultHasProblems}"
+					           IsVisible="{Binding Result, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+					<TextBlock Classes="hint" TextWrapping="Wrap"
+					           Text="The server gives mod .ini files diagnostics and completion in your editor. Install it first, or set an editor up and it is installed for you." />
+				</StackPanel>
+			</Border>
+
+			<Border Classes="card">
+				<StackPanel Spacing="12">
+					<c:SectionTitle Number="06" Text="App folder" />
+					<Border Classes="well">
+						<SelectableTextBlock Classes="mono" Text="{Binding Appearance.AppFolder}" TextWrapping="Wrap" />
+					</Border>
+					<Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="24" RowSpacing="6">
+						<TextBlock Classes="mono dim" Text="settings.json" />
+						<TextBlock Grid.Column="1" Text="what the app remembers" />
+						<TextBlock Grid.Row="1" Classes="mono dim" Text="presets/" />
+						<TextBlock Grid.Row="1" Grid.Column="1" Text="your presets" />
+						<TextBlock Grid.Row="2" Classes="mono dim" Text="themes/" />
+						<TextBlock Grid.Row="2" Grid.Column="1" Text="installed themes" />
+						<TextBlock Grid.Row="3" Classes="mono dim" Text="languages/" />
+						<TextBlock Grid.Row="3" Grid.Column="1" Text="installed languages, and English to copy" />
+						<TextBlock Grid.Row="4" Classes="mono dim" Text="data/ · cache/" />
+						<TextBlock Grid.Row="4" Grid.Column="1" Text="fixer data, downloaded files" />
+					</Grid>
+					<Button HorizontalAlignment="Left" Content="Open folder" Command="{Binding Appearance.OpenAppFolderCommand}" />
+				</StackPanel>
+			</Border>
+
+			<Border Classes="card" DataContext="{Binding AppUpdate}">
+				<StackPanel Spacing="12" x:DataType="updates:AppUpdateViewModel">
+					<c:SectionTitle Number="07" Text="Updates" />
+					<TextBlock Text="{Binding Version, StringFormat='You have ZZMI-Hub {0}.'}" />
+					<Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+						<Button Classes="primary" Content="Check for updates" Command="{Binding CheckCommand}"
+						        ToolTip.Tip="Ask GitHub for the latest version of ZZMI-Hub" />
+						<TextBlock Grid.Column="1" Text="{Binding CheckResult}" TextWrapping="Wrap" VerticalAlignment="Center" />
+					</Grid>
+					<CheckBox IsChecked="{Binding CheckAtStart}" Content="Check for updates at start"
+					          ToolTip.Tip="Nothing is downloaded before you press Update" />
+				</StackPanel>
+			</Border>
+
+		</StackPanel>
+	</ScrollViewer>
+
+</UserControl>

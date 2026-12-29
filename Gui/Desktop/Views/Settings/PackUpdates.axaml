@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:updates="using:ZZMI_Hub.Gui.ViewModels.Updates"
+             xmlns:shared="using:ZZMI_Hub.Gui.Desktop.Views.Shared"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Settings.PackUpdates"
+             x:DataType="updates:PackUpdatesViewModel">
+
+	<StackPanel Spacing="10">
+		<WrapPanel ItemSpacing="10" LineSpacing="10">
+			<Button Content="Check for updates" Command="{Binding CheckCommand}"
+			        ToolTip.Tip="Only those that come from a git address can be updated here; needs git" />
+			<Button Classes="primary" Content="Update all" Command="{Binding UpdateAllCommand}" IsVisible="{Binding CanUpdateAll}" />
+			<Button Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" />
+		</WrapPanel>
+		<shared:BusyBar IsVisible="{Binding IsBusy}" />
+		<TextBlock Classes="dim" Text="{Binding Status}" TextWrapping="Wrap"
+		           IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+		<ItemsControl ItemsSource="{Binding Rows}">
+			<ItemsControl.ItemTemplate>
+				<DataTemplate x:DataType="updates:PackUpdateRowViewModel">
+					<Grid ColumnDefinitions="*,Auto" ColumnSpacing="14" Margin="0,2">
+						<TextBlock Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center" />
+						<Button Grid.Column="1" Classes="small" Content="Update" Command="{Binding UpdateCommand}"
+						        ToolTip.Tip="Replaces the installed copy with the newest version" IsVisible="{Binding IsAvailable}" />
+					</Grid>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+	</StackPanel>
+
+</UserControl>

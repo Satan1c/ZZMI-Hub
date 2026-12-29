@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tools="using:ZZMI_Hub.Gui.ViewModels.Tools"
+             x:Class="ZZMI_Hub.Gui.Desktop.Views.Tools.LayoutEditor"
+             x:DataType="tools:LayoutOptionViewModel">
+
+	<StackPanel Spacing="8">
+		<TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+
+		<ItemsControl ItemsSource="{Binding Elements}">
+			<ItemsControl.ItemTemplate>
+				<DataTemplate x:DataType="tools:LayoutElementViewModel">
+					<Border Classes="entry">
+						<Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+							<ComboBox HorizontalAlignment="Stretch" ItemsSource="{x:Static tools:LayoutOptionViewModel.Semantics}"
+							          SelectedItem="{Binding Semantic}" />
+							<TextBlock Grid.Column="1" Classes="mono dim" VerticalAlignment="Center"
+							           Text="{Binding Offset, StringFormat='@{0}', Mode=OneWay}" ToolTip.Tip="Byte offset" />
+							<Button Grid.Column="2" Classes="small" Content="✕" Padding="8,0"
+							        ToolTip.Tip="Remove this element" AutomationProperties.Name="Remove this element"
+							        Command="{Binding $parent[UserControl].((tools:LayoutOptionViewModel)DataContext).RemoveElementCommand}"
+							        CommandParameter="{Binding}" />
+							<ComboBox Grid.Row="1" Grid.ColumnSpan="3" HorizontalAlignment="Stretch"
+							          ItemsSource="{x:Static tools:LayoutOptionViewModel.Formats}"
+							          SelectedValueBinding="{Binding Name, x:DataType=tools:FormatChoice}" SelectedValue="{Binding Format}"
+							          Classes.error="{Binding !IsValid}">
+								<ComboBox.ItemTemplate>
+									<DataTemplate x:DataType="tools:FormatChoice">
+										<TextBlock Text="{Binding Label}" />
+									</DataTemplate>
+								</ComboBox.ItemTemplate>
+							</ComboBox>
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+
+		<Grid ColumnDefinitions="Auto,*">
+			<Button Content="Add element" Command="{Binding AddElementCommand}" />
+			<TextBlock Grid.Column="1" Classes="dim" HorizontalAlignment="Right" VerticalAlignment="Center"
+			           Text="{Binding Stride, StringFormat='Stride {0} bytes', Mode=OneWay}" />
+		</Grid>
+	</StackPanel>
+
+</UserControl>
