@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Keeps theme and language packs up to date from the git repository their manifest names.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Files\ZZMI_Hub.Core.Files.csproj" />
+		<ProjectReference Include="..\Git\ZZMI_Hub.Core.Git.csproj" />
+		<ProjectReference Include="..\Messages\ZZMI_Hub.Core.Messages.csproj" />
+	</ItemGroup>
+
+</Project>
