@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>ZZMI-Hub as a native library with a C interface, for programs and injected DLLs.</Description>
+		<AssemblyName>zzmi_hub</AssemblyName>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<PublishAot>true</PublishAot>
+		<NativeLib>Shared</NativeLib>
+		<StripSymbols>true</StripSymbols>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Host\ZZMI_Hub.Host.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="include\zzmi_hub.h" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+
+</Project>
