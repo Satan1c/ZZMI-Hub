@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tools="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PATH="${PATH//"$tools:"/}"
+
+case "$*" in
+  "genpkey "*) password=(-pass pass:test) ;;
+  "pkey -in "* | "dgst -sha256 -sign "*) password=(-passin pass:test) ;;
+  *) exec openssl "$@" ;;
+esac
+
+command="$1"
+shift
+exec openssl "$command" "${password[@]}" "$@"

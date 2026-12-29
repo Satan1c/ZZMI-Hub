@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$FAKE_RELEASE"
+
+upload() {
+  while [ "$1" != --clobber ]; do
+    cp "$1" assets/
+    shift
+  done
+}
+
+case "$*" in
+  "release view v1.0.1 --json isDraft --jq "*) cat draft ;;
+  "release view v1.0.1 --json body --jq "*) cat notes ;;
+  "release view v1.0.1 --json assets --jq .assets[].name") ls assets ;;
+  "release view v1.0.1 --json assets --jq "*) cat digests ;;
+  "api repos/{owner}/{repo}/git/ref/tags/"*" --jq "*) cat "tag-${2##*/}" ;;
+  "api --paginate repos/{owner}/{repo}/releases?per_page=100 --jq "*) cat published ;;
+  "api repos/{owner}/{repo}/actions/workflows/release.yml/runs?event=push&branch=v1.0.1&per_page=100 --jq "*) cat runs ;;
+  "api repos/{owner}/{repo}/actions/runs/7/jobs?per_page=100 --jq "*) cat jobs ;;
+  "api repos/{owner}/{repo}/actions/jobs/70/logs") cat log ;;
+  "release download v1.0.1 --dir "*) cp -R assets "$5" ;;
+  "release upload v1.0.1 "*" --clobber") shift 3; upload "$@" ;;
+  "release delete-asset v1.0.1 "*" --yes") rm "assets/$4" ;;
+  "release edit v1.0.1 --draft=false --latest="*) echo false > draft; echo "${5#--latest=}" > latest ;;
+  *) echo "Unexpected: gh $*" >&2; exit 1 ;;
+esac
