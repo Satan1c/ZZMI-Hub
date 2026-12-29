@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Replaces legacy CustomShader transparency with the Texture Transparency Library's draw command list.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Shared\ZZMI_Hub.Tools.Shared.csproj" />
+	</ItemGroup>
+
+</Project>
