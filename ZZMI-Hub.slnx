@@ -16,5 +16,7 @@
   <Project Path="Data/Glow/ZZMI_Hub.Data.Glow.csproj" />
   <Project Path="Tests/SampleProgram/ZZMI_Hub.Tests.SampleProgram.csproj" />
   <Project Path="Text/ZZMI_Hub.Text.csproj" />
+  <Project Path="Tools/Inspector/ZZMI_Hub.Tools.Inspector.csproj" />
+  <Project Path="Tools/LayoutConverter/ZZMI_Hub.Tools.LayoutConverter.csproj" />
   <Project Path="Tools/Shared/ZZMI_Hub.Tools.Shared.csproj" />
 </Solution>

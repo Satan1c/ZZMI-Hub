@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Identifies what mods target and describes what fixing them would involve.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Shared\ZZMI_Hub.Tools.Shared.csproj" />
+	</ItemGroup>
+
+</Project>
