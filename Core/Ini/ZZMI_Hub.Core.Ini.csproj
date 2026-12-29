@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Lossless reader and writer for XXMI mod .ini files.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Messages\ZZMI_Hub.Core.Messages.csproj" />
+	</ItemGroup>
+
+</Project>
