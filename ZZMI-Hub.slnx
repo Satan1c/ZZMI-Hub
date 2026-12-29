@@ -15,6 +15,7 @@
   <Project Path="Data/Generator/ZZMI_Hub.Data.Generator.csproj" />
   <Project Path="Data/Glow/ZZMI_Hub.Data.Glow.csproj" />
   <Project Path="Gui/Themes/ZZMI_Hub.Gui.Themes.csproj" />
+  <Project Path="Gui/ViewModels/ZZMI_Hub.Gui.ViewModels.csproj" />
   <Project Path="Host/ZZMI_Hub.Host.csproj" />
   <Project Path="Native/ZZMI_Hub.Native.csproj" />
   <Project Path="Tests/SampleProgram/ZZMI_Hub.Tests.SampleProgram.csproj" />

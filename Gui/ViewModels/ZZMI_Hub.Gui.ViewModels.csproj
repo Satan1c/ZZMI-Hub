@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>The desktop front end's state and commands, free of any UI framework so they can be tested directly.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Lsp\ZZMI_Hub.Core.Lsp.csproj" />
+		<ProjectReference Include="..\..\Core\Packs\ZZMI_Hub.Core.Packs.csproj" />
+		<ProjectReference Include="..\..\Core\Updates\ZZMI_Hub.Core.Updates.csproj" />
+		<ProjectReference Include="..\..\Host\ZZMI_Hub.Host.csproj" />
+		<ProjectReference Include="..\..\Data\Generator\ZZMI_Hub.Data.Generator.csproj" />
+		<ProjectReference Include="..\Themes\ZZMI_Hub.Gui.Themes.csproj" />
+		<ProjectReference Include="..\..\Text\ZZMI_Hub.Text.csproj" />
+	</ItemGroup>
+
+</Project>
