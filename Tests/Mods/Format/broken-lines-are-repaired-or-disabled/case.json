@@ -1,0 +1,12 @@
+{
+	"tools": ["format"],
+	"messages": ["AddedMissing", "IgnoredLineDisabled", "FlowRespelled", "UnknownSection", "DuplicateKey"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not read an unbalanced if"
+	}
+}

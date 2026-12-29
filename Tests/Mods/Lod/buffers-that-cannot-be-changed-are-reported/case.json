@@ -1,0 +1,14 @@
+{
+	"tools": ["lod"],
+	"messages": ["FileNotFound", "LodCommandsNotFound", "LodCommandsNotFound", "LodBoneRemapNotApplied"],
+	"changes": [
+		"Tova Body LoD1: run the game's -> CommandListElsewhere",
+		"Tova Body LoD1: vb0 the game's -> BodyPosition.buf",
+		"Tova Body LoD2: run the game's -> CommandListElsewhere",
+		"Tova Body LoD2: vb0 the game's -> BodyPosition.buf",
+		"Tova BodyA LoD1: run the game's -> CommandListElsewhere",
+		"Tova BodyA LoD2: run the game's -> CommandListElsewhere",
+		"Tova BodyB LoD1: run the game's -> CommandListElsewhere",
+		"Tova BodyB LoD2: run the game's -> CommandListElsewhere"
+	]
+}

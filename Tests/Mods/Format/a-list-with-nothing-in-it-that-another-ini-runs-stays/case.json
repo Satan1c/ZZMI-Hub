@@ -1,0 +1,6 @@
+{
+	"tools": ["format"],
+	"files": {
+		"A.dds": "diffuse"
+	}
+}

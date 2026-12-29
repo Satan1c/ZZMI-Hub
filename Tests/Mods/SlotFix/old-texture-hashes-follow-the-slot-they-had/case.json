@@ -1,0 +1,6 @@
+{
+	"tools": ["slotfix"],
+	"madeFor": 0,
+	"messages": ["TexturesConverted"],
+	"changes": ["Nova BodyC: ps-t5 BodyCLightMap.dds -> the game's"]
+}

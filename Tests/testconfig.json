@@ -1,0 +1,11 @@
+{
+	"platformOptions": {
+		"Coverlet": {
+			"include": "[ZZMI*]*,[zzmi_hub]*",
+			"excludeByAttribute": "GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute",
+			"excludeByFile": "**/*.g.cs",
+			"format": "cobertura",
+			"skipAutoProps": true
+		}
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideHairA: FilterSnapshotAdded ps-t9",
+		"TextureOverrideHairA: FilterRestoreAdded",
+		"TextureOverrideHairA: FilterSetTexturesDropped CommandList\\ZZMI\\SetTextures",
+		"TextureOverrideBodyA: TextureLineLeft ps-t9 because FilterRoleUnknown",
+		"TextureOverrideHairA: TextureLineLeft ps-t9 because FilterRoleUnknown",
+		"TextureOverrideBodyA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterOrderUnsure"
+	]
+}

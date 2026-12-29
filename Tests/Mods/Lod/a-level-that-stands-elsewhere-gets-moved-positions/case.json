@@ -1,0 +1,5 @@
+{
+	"tools": ["lod"],
+	"changes": ["Tova Legs LoD1: vb0 the game's -> LegsPosition.LoD1.buf"],
+	"messages": ["NoLodMesh"]
+}

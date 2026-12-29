@@ -1,0 +1,23 @@
+{
+	"tools": ["format"],
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"Hidden.ib": "indices 3",
+		"NovaBodyA.ib": "indices 300",
+		"Coat.dds": "diffuse",
+		"Lining.dds": "flat normal",
+		"Curl.dds": "glow",
+		"Shine.dds": "flat normal"
+	},
+	"changes": [
+		"Nova Hair: 1 draws -> 0"
+	],
+	"optOut": {
+		"Comments": "the comment in a section that goes is about that section"
+	}
+}

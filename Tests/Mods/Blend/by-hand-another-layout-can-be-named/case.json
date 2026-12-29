@@ -1,0 +1,5 @@
+{
+	"tools": ["blend"],
+	"options": ["--manual", "--resource", "ResourceHairBlend", "--map", "2=1", "--layout", "BLENDWEIGHTS0:R8G8B8A8_UNORM, BLENDINDICES0:R8G8B8A8_UINT"],
+	"messages": ["Bones"]
+}

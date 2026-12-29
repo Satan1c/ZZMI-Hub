@@ -1,0 +1,9 @@
+{
+	"tools": ["format"],
+	"messages": ["SettingInsideIf", "Added", "DuplicateKey"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	}
+}

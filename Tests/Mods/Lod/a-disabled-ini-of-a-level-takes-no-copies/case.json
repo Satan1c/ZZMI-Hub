@@ -1,0 +1,11 @@
+{
+	"tools": ["lod"],
+	"options": ["--include-disabled"],
+	"messages": ["LodAuthorSectionReplaced"],
+	"changes": [
+		"Tova FaceA LoD2: ib the game's -> FaceA.ib",
+		"Tova FaceA LoD2: the game's draw -> drawindexed 6,0,0",
+		"Tova FaceB LoD1: 1 draws -> 0",
+		"Tova FaceB LoD2: 1 draws -> 0"
+	]
+}

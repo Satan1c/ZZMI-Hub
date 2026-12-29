@@ -1,0 +1,5 @@
+{
+	"tools": ["blend"],
+	"options": ["--manual", "--resource", "ResourceHairBlend", "--map", "2=1, 3 → 0"],
+	"messages": ["Bones"]
+}

@@ -1,0 +1,12 @@
+{
+	"tools": ["layout"],
+	"options": [
+		"--resource",
+		"ResourceBodyTexcoord",
+		"--from",
+		"BLENDWEIGHT0:R32_FLOAT, BLENDWEIGHTS0:R32_FLOAT, BLENDINDICES0:R32_UINT",
+		"--to",
+		"BLENDWEIGHT0:R16_FLOAT, BLENDWEIGHTS0:R16_FLOAT, BLENDINDICES0:R32_UINT"
+	],
+	"messages": ["VerticesConverted"]
+}

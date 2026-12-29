@@ -1,0 +1,14 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyB: FilterSnapshotAdded ps-t[FilterInesBodyBDiffuse]",
+		"TextureOverrideBodyB: FilterRestoreAdded",
+		"TextureOverrideBodyA: TextureLineLeft ps-t7 because FilterRoleUnknown",
+		"TextureOverrideBodyA: TextureLineLeft ps-t3 because FilterRoleUnknown",
+		"TextureOverrideBodyA: TextureLineLeft ps-t6 because FilterRoleUnknown",
+		"TextureOverrideBodyB: TextureLineLeft ps-t4 because FilterRoleUnknown",
+		"TextureOverrideBodyA: TextureLineLeft ps-t5 because FilterModifierUnknown",
+		"TextureOverrideHairA: TextureLineLeft ps-t3 because FilterModifierUnknown",
+		"TextureOverrideBodyB: TextureLineLeft ps-t3 because FilterAfterDraw"
+	]
+}

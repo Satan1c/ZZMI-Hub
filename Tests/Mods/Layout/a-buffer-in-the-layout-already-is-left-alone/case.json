@@ -1,0 +1,12 @@
+{
+	"tools": ["layout"],
+	"options": [
+		"--resource",
+		"ResourceBodyTexcoord",
+		"--from",
+		"COLOR0:R8G8B8A8_UNORM, TEXCOORD0:R16G16_FLOAT",
+		"--to",
+		"COLOR0:R8G8B8A8_UNORM, TEXCOORD0:R16G16_FLOAT"
+	],
+	"messages": ["AlreadyInLayout"]
+}

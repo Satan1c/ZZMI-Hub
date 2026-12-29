@@ -1,0 +1,8 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: FilterSnapshotAdded ps-t[FilterRheaBodyADiffuse]",
+		"TextureOverrideBodyA: FilterRestoreAdded",
+		"TextureOverrideHairA: TextureLineLeft ps-t3 because FilterDhashUnknown"
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["TexturesConverted"],
+	"changes": [
+		"Lyra BodyA: ps-t3 the game's -> BodyADiffuse.dds",
+		"Lyra BodyA: ps-t6 the game's -> BodyAMaterialMap.dds",
+		"Lyra HairA: ps-t3 the game's -> HairDiffuse.dds"
+	],
+	"optOut": {
+		"Comments": "the commented lines are sections that come back"
+	}
+}

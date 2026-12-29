@@ -1,0 +1,13 @@
+{
+	"tools": ["split"],
+	"madeFor": 0,
+	"changes": [
+		"Orla Arms: new, draw 6,0, vb0 BodyPosition.buf, vb2 BodyBlendArms.buf",
+		"Orla ArmsA: new, drawindexed 6,6,0, ib BodyABody.ib, vb2 BodyBlendArms.buf",
+		"Orla Body: vb2 BodyBlend.buf -> BodyBlendBody.buf",
+		"Orla BodyA: drawindexed 12,0,0 -> drawindexed 6,0,0",
+		"Orla BodyA: ib BodyA.ib -> BodyABody.ib",
+		"Orla BodyA: vb2 BodyBlend.buf -> BodyBlendBody.buf"
+	],
+	"messages": ["BufferCopied"]
+}

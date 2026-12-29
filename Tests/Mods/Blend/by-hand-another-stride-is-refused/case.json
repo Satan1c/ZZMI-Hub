@@ -1,0 +1,5 @@
+{
+	"tools": ["blend"],
+	"options": ["--manual", "--resource", "ResourceHairBlend", "--map", "2=1"],
+	"messages": ["StrideMismatch"]
+}

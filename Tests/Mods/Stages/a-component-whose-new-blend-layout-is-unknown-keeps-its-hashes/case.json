@@ -1,0 +1,15 @@
+{
+	"tools": ["blend", "hash"],
+	"madeFor": 1,
+	"files": {
+		"ScarfA.ib": "indices 45"
+	},
+	"messages": ["BlendLayoutMissing"],
+	"changes": [
+		"Kira Scarf: draw 2,0 -> the game's draw",
+		"Kira Scarf: vb2 ScarfBlend.buf -> the game's",
+		"Kira ScarfA: drawindexed 45,0,0 -> the game's draw",
+		"Kira ScarfA: ib ScarfA.ib -> the game's",
+		"Kira ScarfA: vb2 ScarfBlend.buf -> the game's"
+	]
+}

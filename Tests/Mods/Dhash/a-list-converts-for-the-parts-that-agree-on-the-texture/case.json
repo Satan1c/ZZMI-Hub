@@ -1,0 +1,10 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: FilterSnapshotAdded run = CommandListOutfit",
+		"TextureOverrideBodyA: FilterRestoreAdded",
+		"TextureOverrideBodyB: FilterSnapshotAdded run = CommandListOutfit",
+		"TextureOverrideBodyB: FilterRestoreAdded",
+		"CommandListOutfit: TextureLineLeft ps-t3 because FilterOriginalsDiffer"
+	]
+}

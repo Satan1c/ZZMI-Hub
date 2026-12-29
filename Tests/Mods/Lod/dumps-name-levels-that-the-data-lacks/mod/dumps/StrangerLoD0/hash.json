@@ -1,0 +1,35 @@
+[
+  {
+    "component_name": "Body",
+    "root_vs": "",
+    "draw_vb": "ee000004",
+    "position_vb": "ee000001",
+    "blend_vb": "ee000002",
+    "texcoord_vb": "ee000003",
+    "ib": "ee000000",
+    "object_indexes": [
+      0,
+      90
+    ],
+    "object_classifications": [
+      "A",
+      "B"
+    ],
+    "texture_hashes": [
+      [
+        [
+          "Diffuse",
+          ".dds",
+          "ee000a03"
+        ]
+      ],
+      [
+        [
+          "Diffuse",
+          ".dds",
+          "ee000b03"
+        ]
+      ]
+    ]
+  }
+]

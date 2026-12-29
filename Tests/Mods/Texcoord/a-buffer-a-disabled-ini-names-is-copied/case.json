@@ -1,0 +1,6 @@
+{
+	"tools": ["hash", "texcoord"],
+	"madeFor": 0,
+	"changes": ["Kira HairA: vb1 HairTexcoord.buf -> HairTexcoordHair.buf"],
+	"messages": ["BufferCopied", "VerticesConverted"]
+}

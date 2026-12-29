@@ -1,0 +1,4 @@
+{
+	"tools": ["dhash"],
+	"report": ["TextureOverrideBodyA: TextureLineLeft ps-t3 because FilterComponentUnknown"]
+}

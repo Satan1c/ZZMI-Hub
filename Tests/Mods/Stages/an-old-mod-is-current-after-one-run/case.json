@@ -1,0 +1,30 @@
+{
+	"tools": ["fix", "slotfix", "lod"],
+	"messages": ["LayoutConverted", "HashUpdated", "TexturesConverted", "LodAdded"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 240",
+		"NovaBodyBlend.buf": "bytes 192",
+		"NovaBodyTexcoord.buf": "bytes 48",
+		"NovaBodyA.ib": "indices 300",
+		"NovaBodyB.ib": "indices 600",
+		"NovaBodyADiffuse.dds": "diffuse",
+		"NovaBodyALightMap.dds": "light map"
+	},
+	"changes": [
+		"Nova Body LoD1: the game's draw -> draw 6,0",
+		"Nova Body LoD1: vb0 the game's -> NovaBodyPosition.buf",
+		"Nova Body LoD1: vb2 the game's -> NovaBodyBlend.buf",
+		"Nova BodyA LoD1: ib the game's -> NovaBodyA.ib",
+		"Nova BodyA LoD1: ps-t3 the game's -> NovaBodyADiffuse.dds",
+		"Nova BodyA LoD1: ps-t5 the game's -> NovaBodyALightMap.dds",
+		"Nova BodyA LoD1: the game's draw -> drawindexed 300,0,0",
+		"Nova BodyA LoD1: vb1 the game's -> NovaBodyTexcoord.buf",
+		"Nova BodyA LoD1: vb2 the game's -> NovaBodyBlend.buf",
+		"Nova BodyA: ps-t3 the game's -> NovaBodyADiffuse.dds",
+		"Nova BodyA: ps-t5 the game's -> NovaBodyALightMap.dds",
+		"Nova BodyB LoD1: ib the game's -> NovaBodyB.ib",
+		"Nova BodyB LoD1: the game's draw -> drawindexed 600,0,0",
+		"Nova BodyB LoD1: vb1 the game's -> NovaBodyTexcoord.buf",
+		"Nova BodyB LoD1: vb2 the game's -> NovaBodyBlend.buf"
+	]
+}

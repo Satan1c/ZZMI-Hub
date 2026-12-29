@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"messages": ["Renamed"],
+	"files": {
+		"9a11bb22.dds": "glow",
+		"9a11bb33.dds": "diffuse"
+	}
+}

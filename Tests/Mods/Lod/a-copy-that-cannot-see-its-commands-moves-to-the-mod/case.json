@@ -1,0 +1,8 @@
+{
+	"tools": ["lod"],
+	"files": {
+		"FaceA.ib": "indices 6"
+	},
+	"messages": ["LodSectionMoved", "LodSectionReceived"],
+	"changes": ["Tova FaceA LoD1: 0 draws -> 1"]
+}

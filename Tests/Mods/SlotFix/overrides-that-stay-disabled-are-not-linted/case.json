@@ -1,0 +1,7 @@
+{
+	"tools": ["slotfix", "lint"],
+	"files": {
+		"HairA.ib": "indices 120",
+		"HairADiffuse.dds": "diffuse"
+	}
+}

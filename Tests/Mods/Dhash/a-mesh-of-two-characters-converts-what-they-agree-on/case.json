@@ -1,0 +1,8 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideShoesA: FilterSnapshotAdded ps-t[FilterRheaShoesADiffuse]",
+		"TextureOverrideShoesA: FilterRestoreAdded",
+		"TextureOverrideShoesA: TextureLineLeft ps-t4 because FilterOwnersDiffer"
+	]
+}

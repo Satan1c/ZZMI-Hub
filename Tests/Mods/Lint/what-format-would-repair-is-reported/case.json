@@ -1,0 +1,11 @@
+{
+	"tools": ["lint"],
+	"messages": ["OldLayout", "UavStrideUnused", "RenameAdvised", "SimplifyAdvised", "DrawsWithoutSkip", "ByteStrideMismatch", "ByteStrideLooksSummed"],
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"NovaHairA.ib": "indices 120",
+		"Skin.dds": "diffuse"
+	}
+}

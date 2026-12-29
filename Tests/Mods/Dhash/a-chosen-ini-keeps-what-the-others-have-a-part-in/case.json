@@ -1,0 +1,4 @@
+{
+	"tools": ["dhash"],
+	"options": ["--mod", "Mod.ini"]
+}

@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"messages": ["VertexStrideDisagrees"],
+	"files": {
+		"VegaFacePosition.buf": "bytes 160",
+		"Tall.buf": "bytes 176",
+		"VegaFaceBlend.buf": "bytes 128",
+		"VegaFaceTexcoord.buf": "bytes 32"
+	}
+}

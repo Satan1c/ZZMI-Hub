@@ -1,0 +1,6 @@
+{
+	"tools": ["format"],
+	"files": {
+		"Blue.dds": "diffuse"
+	}
+}

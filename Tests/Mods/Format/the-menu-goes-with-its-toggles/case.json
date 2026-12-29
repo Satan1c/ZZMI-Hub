@@ -1,0 +1,12 @@
+{
+	"tools": ["format"],
+	"options": ["--menu", "remove", "--menu-keys"],
+	"messages": ["MenuRemoved", "ToggleStatesNoted"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black",
+		"Menu.dds": "glow",
+		"menu.hlsl": "bytes 10"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"tools": ["lod"],
+	"options": ["--separate-inis"],
+	"messages": ["LodIniNameTaken"],
+	"changes": ["Tova FaceA LoD2: ib the game's -> FaceA.ib", "Tova FaceA LoD2: the game's draw -> drawindexed 6,0,0"]
+}

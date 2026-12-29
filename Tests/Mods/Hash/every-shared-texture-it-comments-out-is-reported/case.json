@@ -1,0 +1,13 @@
+{
+	"tools": ["hash"],
+	"files": {
+		"A.ib": "indices 300"
+	},
+	"messages": ["SharedTextureNotShown"],
+	"report": [
+		"TextureOverrideBodyADiffuse: SharedTextureCommentedOut",
+		"TextureOverrideBodyADiffuse: SharedTextureNotShown 5a000a03 2",
+		"TextureOverrideBodyALightMap: SharedTextureCommentedOut",
+		"TextureOverrideBodyALightMap: SharedTextureNotShown 5a000a05 4"
+	]
+}

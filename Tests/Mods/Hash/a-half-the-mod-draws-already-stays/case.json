@@ -1,0 +1,9 @@
+{
+	"tools": ["hash"],
+	"madeFor": 0,
+	"files": {
+		"A.ib": "indices 60",
+		"C.ib": "indices 30"
+	},
+	"changes": ["Pell HairC: new, drawindexed 30,0,0, ib C.ib"]
+}

@@ -1,0 +1,7 @@
+{
+	"tools": ["ttl"],
+	"messages": ["TtlUnsupportedKey"],
+	"files": {
+		"BodyA.ib": "indices 300"
+	}
+}

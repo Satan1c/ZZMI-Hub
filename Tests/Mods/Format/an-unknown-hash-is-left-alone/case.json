@@ -1,0 +1,9 @@
+{
+	"tools": ["format"],
+	"files": {
+		"OtherPosition.buf": "bytes 160",
+		"OtherBlend.buf": "bytes 128",
+		"OtherTexcoord.buf": "bytes 32",
+		"Other.ib": "indices 90"
+	}
+}

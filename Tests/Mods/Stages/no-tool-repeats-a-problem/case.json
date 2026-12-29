@@ -1,0 +1,14 @@
+{
+	"tools": ["fix", "slotfix", "dhash", "ttl", "lod"],
+	"exitCode": 2,
+	"messages": ["UndefinedName"],
+	"files": {
+		"NovaBodyDiffuse.dds": "diffuse"
+	},
+	"changes": [
+		"Nova BodyA LoD1: ps-t3 the game's -> NovaBodyDiffuse.dds",
+		"Nova BodyA LoD1: run the game's -> CommandListMissing",
+		"Nova BodyB LoD1: ps-t3 the game's -> NovaBodyDiffuse.dds",
+		"Nova BodyB LoD1: run the game's -> CommandListMissing"
+	]
+}

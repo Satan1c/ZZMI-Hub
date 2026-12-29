@@ -1,0 +1,9 @@
+{
+	"tools": ["lod"],
+	"changes": [
+		"Tova FaceA LoD2: ib the game's -> FaceA.ib",
+		"Tova FaceA LoD2: the game's draw -> drawindexed 6,0,0",
+		"Tova FaceB LoD2: ib the game's -> FaceB.ib",
+		"Tova FaceB LoD2: the game's draw -> drawindexed 6,0,0"
+	]
+}

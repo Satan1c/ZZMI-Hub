@@ -1,0 +1,7 @@
+{
+	"tools": ["format"],
+	"messages": ["SkipMovedToBlend"],
+	"files": {
+		"NovaBodyA.ib": "indices 300"
+	}
+}

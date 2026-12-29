@@ -1,0 +1,7 @@
+{
+	"tools": ["format"],
+	"messages": ["IbSkipNotCovered"],
+	"files": {
+		"NovaHairA.ib": "indices 120"
+	}
+}

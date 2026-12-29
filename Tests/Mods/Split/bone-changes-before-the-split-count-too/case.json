@@ -1,0 +1,11 @@
+{
+	"tools": ["split"],
+	"madeFor": 0,
+	"changes": [
+		"Orla CloakA: 1 draws -> 0",
+		"Orla CloakB: new, drawindexed 6,0,0, ib CloakA.ib, vb2 CloakBlend.buf",
+		"Orla Tassel: new, draw 6,0, vb0 CloakPosition.buf, vb2 TasselBlend.buf",
+		"Orla TasselA: new, drawindexed 6,6,0, ib CloakA.ib, vb2 TasselBlend.buf"
+	],
+	"messages": ["TrianglesUseMissingBones"]
+}

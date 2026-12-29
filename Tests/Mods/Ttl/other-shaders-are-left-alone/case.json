@@ -1,0 +1,6 @@
+{
+	"tools": ["ttl"],
+	"files": {
+		"BodyA.ib": "indices 300"
+	}
+}

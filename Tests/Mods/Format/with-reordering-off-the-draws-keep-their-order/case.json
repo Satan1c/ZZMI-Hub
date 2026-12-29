@@ -1,0 +1,11 @@
+{
+	"tools": ["format"],
+	"options": ["--reorder-draws", "off"],
+	"messages": ["Simplified"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaBodyA.ib": "indices 900"
+	}
+}

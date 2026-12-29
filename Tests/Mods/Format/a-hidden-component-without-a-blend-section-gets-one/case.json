@@ -1,0 +1,6 @@
+{
+	"tools": ["format"],
+	"files": {
+		"Hidden.ib": "indices 3"
+	}
+}

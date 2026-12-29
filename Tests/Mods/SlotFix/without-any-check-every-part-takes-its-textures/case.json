@@ -1,0 +1,16 @@
+{
+	"tools": ["slotfix"],
+	"messages": [
+		"TexturesConverted",
+		"NormalMapFlattened"
+	],
+	"files": {
+		"FaceNormalMap.dds": "normal"
+	},
+	"changes": [
+		"Nova BodyA: ps-t3 the game's -> BodyADiffuse.dds",
+		"Nova BodyA: ps-t4 the game's -> flat normal",
+		"Nova HairA: ps-t3 the game's -> HairDiffuse.dds",
+		"Vega FaceA: ps-t4 the game's -> FaceNormalMap.dds"
+	]
+}

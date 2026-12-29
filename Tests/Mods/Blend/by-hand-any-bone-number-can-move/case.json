@@ -1,0 +1,13 @@
+{
+	"tools": ["blend"],
+	"options": [
+		"--manual",
+		"--resource",
+		"ResourceHairBlend",
+		"--map",
+		"2000=5, 300=1500",
+		"--layout",
+		"BLENDWEIGHTS0:R16G16B16A16_FLOAT, BLENDINDICES0:R16G16B16A16_UINT"
+	],
+	"messages": ["Bones"]
+}

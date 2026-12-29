@@ -1,0 +1,9 @@
+{
+	"tools": ["blend"],
+	"madeFor": 1,
+	"changes": [
+		"Kira Scarf: vb2 ScarfBlend.buf -> the game's",
+		"Kira ScarfA: vb2 ScarfBlend.buf -> the game's"
+	],
+	"messages": ["BlendLayoutMissing"]
+}

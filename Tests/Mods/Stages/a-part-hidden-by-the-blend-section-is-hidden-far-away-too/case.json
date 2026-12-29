@@ -1,0 +1,14 @@
+{
+	"tools": ["fix", "lod"],
+	"messages": ["SkipMovedToBlend", "LodAdded"],
+	"files": {
+		"NovaBodyA.ib": "indices 270",
+		"NovaBodyADiffuse.dds": "diffuse"
+	},
+	"changes": [
+		"Nova BodyA LoD1: ib the game's -> NovaBodyA.ib",
+		"Nova BodyA LoD1: ps-t3 the game's -> NovaBodyADiffuse.dds",
+		"Nova BodyA LoD1: the game's draw -> drawindexed 270,0,0",
+		"Nova BodyB LoD1: 1 draws -> 0"
+	]
+}

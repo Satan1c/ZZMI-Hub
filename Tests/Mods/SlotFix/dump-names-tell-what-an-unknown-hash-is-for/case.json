@@ -1,0 +1,5 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["TexturesLinkedByName", "TexturesConverted"],
+	"changes": ["Nova HairA: ps-t3 the game's -> 1b000000_0_deadbe03_Hash_DiffuseMap.dds"]
+}

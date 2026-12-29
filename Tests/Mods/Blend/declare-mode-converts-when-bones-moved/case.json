@@ -1,0 +1,6 @@
+{
+	"tools": ["hash", "blend"],
+	"options": ["--blend.mode", "declare"],
+	"madeFor": 0,
+	"messages": ["Bones"]
+}

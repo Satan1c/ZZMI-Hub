@@ -1,0 +1,9 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterSectionHeld",
+		"TextureOverrideBodyA: TextureLineLeft Resource\\ZZMI\\GlowMap because FilterRoleUnknown",
+		"TextureOverrideBodyB: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterNotPlaced",
+		"TextureOverrideHairA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterNotPlaced"
+	]
+}

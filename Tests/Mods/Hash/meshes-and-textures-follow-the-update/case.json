@@ -1,0 +1,10 @@
+{
+	"tools": ["hash"],
+	"madeFor": 0,
+	"files": {
+		"BodyA.ib": "indices 60",
+		"BodyB.ib": "indices 30"
+	},
+	"messages": ["HashUpdated", "IndexCountUpdated", "FirstIndexUpdated"],
+	"changes": ["Kira Dress: new, the game's draw, vb0 Dress.buf", "Kira Skirt: gone, was the game's draw, vb0 Dress.buf"]
+}

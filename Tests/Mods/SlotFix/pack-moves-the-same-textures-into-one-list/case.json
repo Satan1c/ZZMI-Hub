@@ -1,0 +1,12 @@
+{
+	"tools": ["slotfix"],
+	"options": ["--pack"],
+	"messages": ["TexturesPacked"],
+	"files": {
+		"BodyDiffuse.dds": "diffuse",
+		"BodyBDiffuse.dds": "diffuse",
+		"BodyCDiffuse.dds": "light map",
+		"BodyNormalMap.dds": "normal"
+	},
+	"changes": ["Nova BodyB: ps-t3 BodyBDiffuse.dds -> BodyDiffuse.dds"]
+}

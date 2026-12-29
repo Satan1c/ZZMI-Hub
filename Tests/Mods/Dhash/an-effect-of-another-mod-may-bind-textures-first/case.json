@@ -1,0 +1,4 @@
+{
+	"tools": ["dhash"],
+	"report": ["TextureOverrideGlow: TextureLineLeft ps-t9 because FilterRoleUnknown", "TextureOverrideBodyA: TextureLineLeft ps-t3 because FilterOrderUnsure"]
+}

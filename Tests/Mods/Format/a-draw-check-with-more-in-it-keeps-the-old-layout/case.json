@@ -1,0 +1,22 @@
+{
+	"tools": ["format"],
+	"messages": ["LayoutNotRecognised"],
+	"files": {
+		"VegaFacePosition.buf": "bytes 160",
+		"VegaFaceBlend.buf": "bytes 128",
+		"VegaFaceTexcoord.buf": "bytes 32",
+		"VegaFace.ib": "indices 150",
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"LyraHairPosition.buf": "bytes 160",
+		"LyraHairBlend.buf": "bytes 128",
+		"LyraHairTexcoord.buf": "bytes 32",
+		"OtherPosition.buf": "bytes 160",
+		"OtherBlend.buf": "bytes 128",
+		"OtherTexcoord.buf": "bytes 32"
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"messages": ["SkipMovedToBlend"],
+	"data": "Empty",
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32"
+	}
+}

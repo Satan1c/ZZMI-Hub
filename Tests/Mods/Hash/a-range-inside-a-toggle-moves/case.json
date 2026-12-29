@@ -1,0 +1,8 @@
+{
+	"tools": ["hash"],
+	"madeFor": 0,
+	"files": {
+		"A.ib": "indices 240",
+		"B.ib": "indices 60"
+	}
+}

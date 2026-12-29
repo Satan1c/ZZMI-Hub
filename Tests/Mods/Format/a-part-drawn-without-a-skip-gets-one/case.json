@@ -1,0 +1,14 @@
+{
+	"tools": ["format"],
+	"messages": ["SkipMovedToBlend", "DrawsWithoutSkip"],
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"NovaHairA.ib": "indices 120",
+		"Statue.ib": "indices 90"
+	},
+	"changes": [
+		"Nova HairA: 2 draws -> 1"
+	]
+}

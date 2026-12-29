@@ -1,0 +1,7 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideShoesA: FilterSnapshotAdded ps-t[FilterKiraShoesADiffuse]",
+		"TextureOverrideShoesA: FilterRestoreAdded"
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"tools": ["hash"],
+	"madeFor": 0,
+	"messages": ["RetexturedSectionAdded"],
+	"changes": [
+		"Kira KnotA: new, the game's draw, ps-t3 RibbonDiffuse.dds",
+		"Kira KnotB: new, the game's draw, ps-t3 RibbonDiffuse.dds",
+		"Kira RibbonA: gone, was the game's draw, ps-t3 RibbonDiffuse.dds"
+	]
+}

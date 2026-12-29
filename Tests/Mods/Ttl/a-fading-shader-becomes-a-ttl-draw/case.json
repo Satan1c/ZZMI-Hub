@@ -1,0 +1,7 @@
+{
+	"tools": ["ttl"],
+	"messages": ["TtlConverted", "Dropped"],
+	"files": {
+		"BodyA.ib": "indices 300"
+	}
+}

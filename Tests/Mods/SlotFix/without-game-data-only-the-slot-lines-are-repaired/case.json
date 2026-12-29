@@ -1,0 +1,9 @@
+{
+	"tools": ["slotfix"],
+	"data": "Empty",
+	"messages": [
+		"SlotFixRefAdded",
+		"SlotFixSetAfterRun",
+		"SlotFixAliasNotRun"
+	]
+}

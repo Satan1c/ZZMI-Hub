@@ -1,0 +1,13 @@
+{
+	"tools": ["format"],
+	"messages": ["LayoutConverted"],
+	"files": {
+		"VegaFacePosition.buf": "bytes 160",
+		"VegaFaceBlend.buf": "bytes 128",
+		"VegaFaceTexcoord.buf": "bytes 32",
+		"VegaFace.ib": "indices 150"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not know the filter of the old section"
+	}
+}

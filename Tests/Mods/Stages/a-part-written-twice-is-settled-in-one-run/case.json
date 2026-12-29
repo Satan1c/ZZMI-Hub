@@ -1,0 +1,8 @@
+{
+	"tools": ["fix", "slotfix"],
+	"messages": ["GlowPlaced"],
+	"files": {
+		"Diffuse.dds": "diffuse",
+		"Other.dds": "glow"
+	}
+}

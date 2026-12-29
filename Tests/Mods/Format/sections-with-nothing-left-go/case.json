@@ -1,0 +1,13 @@
+{
+	"tools": ["format"],
+	"messages": ["EffectlessSectionRemoved", "ResourceCommentedOut"],
+	"files": {
+		"Body.dds": "diffuse",
+		"Belt.dds": "diffuse",
+		"Old.dds": "glow",
+		"Orphan.dds": "glow"
+	},
+	"optOut": {
+		"Comments": "the comment right above a section that goes is about that section"
+	}
+}

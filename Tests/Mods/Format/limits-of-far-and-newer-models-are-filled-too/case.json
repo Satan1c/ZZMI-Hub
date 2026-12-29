@@ -1,0 +1,12 @@
+{
+	"tools": ["format"],
+	"messages": ["VertexCountUnknown"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaHairPosition.buf": "bytes 170",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"tools": ["lod"],
+	"options": [
+		"--dumps",
+		"{mod}/dumps"
+	],
+	"messages": ["LodTexcoordNotApplied"]
+}

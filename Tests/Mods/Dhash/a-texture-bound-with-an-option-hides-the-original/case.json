@@ -1,0 +1,7 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: TextureLineLeft ps-t5 because FilterModifierUnknown",
+		"TextureOverrideBodyB: TextureLineLeft ps-t5 because FilterOriginalHidden"
+	]
+}

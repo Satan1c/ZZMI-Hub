@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"files": {
+		"NovaHairB.ib": "indices 30",
+		"Hidden.ib": "indices 3",
+		"Lining.dds": "black"
+	}
+}

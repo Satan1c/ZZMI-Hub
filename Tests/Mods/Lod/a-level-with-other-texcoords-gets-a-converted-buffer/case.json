@@ -1,0 +1,4 @@
+{
+	"tools": ["lod"],
+	"changes": ["Tova ArmsA LoD2: vb1 the game's -> ArmsTexcoord.LoD2.buf"]
+}

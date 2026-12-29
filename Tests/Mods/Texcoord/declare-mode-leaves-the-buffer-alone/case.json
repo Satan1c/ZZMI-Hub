@@ -1,0 +1,6 @@
+{
+	"tools": ["hash", "texcoord"],
+	"options": ["--texcoord.mode", "declare"],
+	"madeFor": 0,
+	"messages": ["LayoutDeclared"]
+}

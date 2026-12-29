@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"messages": ["LayoutNotRecognised"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaBody.ib": "indices 300"
+	}
+}

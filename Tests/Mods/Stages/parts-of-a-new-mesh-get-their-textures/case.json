@@ -1,0 +1,14 @@
+{
+	"tools": ["fix", "slotfix"],
+	"messages": ["IbSectionSplit", "HashUpdated", "TexturesConverted"],
+	"files": {
+		"VegaBodyDiffuse.dds": "diffuse",
+		"VegaBodyLightMap.dds": "light map"
+	},
+	"changes": [
+		"Vega BodyA: ps-t3 the game's -> VegaBodyDiffuse.dds",
+		"Vega BodyA: ps-t4 the game's -> flat normal",
+		"Vega BodyB: ps-t4 the game's -> flat normal",
+		"Vega BodyB: ps-t5 the game's -> VegaBodyLightMap.dds"
+	]
+}

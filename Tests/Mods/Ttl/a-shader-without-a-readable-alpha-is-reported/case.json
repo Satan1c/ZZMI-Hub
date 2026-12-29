@@ -1,0 +1,7 @@
+{
+	"tools": ["ttl"],
+	"messages": ["TtlNoAlpha"],
+	"files": {
+		"BodyA.ib": "indices 300"
+	}
+}

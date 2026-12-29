@@ -1,0 +1,12 @@
+{
+	"tools": ["format"],
+	"messages": ["ExporterNotesRemoved"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	},
+	"optOut": {
+		"Comments": "the note is the exporter's, not the author's"
+	}
+}

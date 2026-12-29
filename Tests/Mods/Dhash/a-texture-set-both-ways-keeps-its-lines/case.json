@@ -1,0 +1,10 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyB: FilterSnapshotAdded ps-t[FilterInesBodyBDiffuse]",
+		"TextureOverrideBodyB: FilterRestoreAdded",
+		"TextureOverrideBodyB: FilterSetTexturesDropped CommandList\\ZZMI\\SetTextures",
+		"TextureOverrideBodyA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterOrderUnsure",
+		"TextureOverrideBodyA: TextureLineLeft ps-t3 because FilterOrderUnsure"
+	]
+}

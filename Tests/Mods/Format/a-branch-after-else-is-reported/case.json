@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"exitCode": 2,
+	"messages": ["BranchAfterElse"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	}
+}

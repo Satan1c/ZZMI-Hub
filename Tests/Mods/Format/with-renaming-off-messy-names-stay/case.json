@@ -1,0 +1,13 @@
+{
+	"tools": ["format"],
+	"options": ["--rename-sections", "off", "--rename-resources", "off"],
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"x1.ib": "indices 120",
+		"a1b2c3d4.dds": "diffuse",
+		"HairShine.dds": "glow",
+		"Skin.dds": "diffuse"
+	}
+}

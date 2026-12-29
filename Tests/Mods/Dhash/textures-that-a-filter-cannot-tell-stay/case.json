@@ -1,0 +1,11 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyC: TextureLineLeft ps-t3 because FilterDhashUnknown",
+		"TextureOverrideBodyC: TextureLineLeft ps-t6 because FilterDhashUnknown",
+		"TextureOverrideBodyC: TextureLineLeft ps-t5 because FilterHashShared",
+		"TextureOverrideBodyD: TextureLineLeft ps-t3 because FilterAmbiguous",
+		"TextureOverrideBodyD: TextureLineLeft ps-t5 because FilterAmbiguous",
+		"TextureOverrideBodyE: TextureLineLeft ps-t3 because FilterOriginalFlat"
+	]
+}

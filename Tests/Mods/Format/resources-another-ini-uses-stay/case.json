@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"messages": ["UnusedResourceRemoved"],
+	"files": {
+		"Body.dds": "diffuse",
+		"Belt.dds": "glow"
+	}
+}

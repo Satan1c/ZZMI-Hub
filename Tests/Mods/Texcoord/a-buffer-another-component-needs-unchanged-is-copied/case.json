@@ -1,0 +1,9 @@
+{
+	"tools": ["hash", "texcoord"],
+	"madeFor": 0,
+	"changes": [
+		"Kira BodyA: vb1 Texcoord.buf -> TexcoordBody.buf",
+		"Kira BodyB: vb1 Texcoord.buf -> TexcoordBody.buf"
+	],
+	"messages": ["VerticesConverted", "BufferCopied"]
+}

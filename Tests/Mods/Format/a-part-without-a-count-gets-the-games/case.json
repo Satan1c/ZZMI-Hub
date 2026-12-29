@@ -1,0 +1,6 @@
+{
+	"tools": ["format"],
+	"files": {
+		"Body.dds": "diffuse"
+	}
+}

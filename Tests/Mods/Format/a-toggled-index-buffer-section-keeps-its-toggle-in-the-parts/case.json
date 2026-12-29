@@ -1,0 +1,14 @@
+{
+	"tools": ["format"],
+	"messages": ["IbSectionRemoved"],
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"NovaHairA.ib": "indices 120",
+		"NovaHairB.ib": "indices 30"
+	},
+	"changes": [
+		"Nova Hair: 2 draws -> 1"
+	]
+}

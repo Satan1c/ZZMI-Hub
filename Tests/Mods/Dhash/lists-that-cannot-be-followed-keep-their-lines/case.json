@@ -1,0 +1,9 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterRunUnknown",
+		"TextureOverrideHairA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterRunUnknown",
+		"CommandListBright: TextureLineLeft ps-t9 because FilterCalledFromOutside",
+		"CommandListOld: TextureLineLeft ps-t3 because FilterNeverRun"
+	]
+}

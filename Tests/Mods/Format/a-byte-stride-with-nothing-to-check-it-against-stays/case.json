@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"messages": ["ByteStrideUnchecked"],
+	"files": {
+		"SkinA.buf": "bytes 160",
+		"SkinB.buf": "bytes 176"
+	}
+}

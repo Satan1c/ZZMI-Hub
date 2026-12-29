@@ -1,0 +1,5 @@
+{
+	"parallelMode": "all",
+	"preEnumerateTheories": true,
+	"printMaxStringLength": 0
+}

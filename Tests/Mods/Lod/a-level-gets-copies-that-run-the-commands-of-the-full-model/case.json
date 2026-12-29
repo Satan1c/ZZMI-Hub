@@ -1,0 +1,17 @@
+{
+	"tools": ["lod"],
+	"messages": ["LodAdded", "NoCounterpart"],
+	"changes": [
+		"Nova Body LoD1: the game's draw -> draw 3,0",
+		"Nova Body LoD1: vb0 the game's -> BodyPosition.buf",
+		"Nova Body LoD1: vb2 the game's -> BodyBlend.buf",
+		"Nova BodyA LoD1: ib the game's -> BodyA.ib",
+		"Nova BodyA LoD1: the game's draw -> drawindexed 6,0,0",
+		"Nova BodyA LoD1: vb1 the game's -> BodyTexcoord.buf",
+		"Nova BodyA LoD1: vb2 the game's -> BodyBlend.buf",
+		"Nova BodyB LoD1: ib the game's -> BodyB.ib",
+		"Nova BodyB LoD1: the game's draw -> drawindexed 6,0,0",
+		"Nova BodyB LoD1: vb1 the game's -> BodyTexcoord.buf",
+		"Nova BodyB LoD1: vb2 the game's -> BodyBlend.buf"
+	]
+}

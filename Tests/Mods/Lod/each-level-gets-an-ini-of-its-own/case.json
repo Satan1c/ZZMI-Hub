@@ -1,0 +1,25 @@
+{
+	"tools": ["lod"],
+	"options": ["--separate-inis"],
+	"messages": ["LodIniCreated", "LodIniCreated", "NamespaceAdded"],
+	"changes": [
+		"Tova Body LoD1: the game's draw -> draw 3,0",
+		"Tova Body LoD1: vb0 the game's -> BodyPosition.buf",
+		"Tova Body LoD1: vb2 the game's -> BodyBlend.LoD1.buf",
+		"Tova Body LoD2: the game's draw -> draw 3,0",
+		"Tova Body LoD2: vb0 the game's -> BodyPosition.LoD2.buf",
+		"Tova Body LoD2: vb2 the game's -> BodyBlend.buf",
+		"Tova BodyA LoD1: ib the game's -> BodyA.ib",
+		"Tova BodyA LoD1: the game's draw -> drawindexed 6,0,0",
+		"Tova BodyA LoD1: vb2 the game's -> BodyBlend.LoD1.buf",
+		"Tova BodyA LoD2: ib the game's -> BodyA.ib",
+		"Tova BodyA LoD2: the game's draw -> drawindexed 6,0,0",
+		"Tova BodyA LoD2: vb2 the game's -> BodyBlend.buf",
+		"Tova BodyB LoD1: 1 draws -> 0",
+		"Tova BodyB LoD2: 1 draws -> 0",
+		"Tova HairA LoD1: ib the game's -> HairA.ib",
+		"Tova HairA LoD1: the game's draw -> drawindexed 6,0,0",
+		"Tova HairA LoD2: ib the game's -> HairA.ib",
+		"Tova HairA LoD2: the game's draw -> drawindexed 6,0,0"
+	]
+}

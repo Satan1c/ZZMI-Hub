@@ -1,0 +1,11 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["TexturesConverted", "Register7TakenAsMaterialMap"],
+	"files": {
+		"BodyA7.dds": "material map"
+	},
+	"changes": [
+		"Nova BodyA: ps-t6 the game's -> BodyA7.dds",
+		"Nova BodyA: ps-t7 BodyA7.dds -> the game's"
+	]
+}

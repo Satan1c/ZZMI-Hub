@@ -1,0 +1,9 @@
+{
+	"tools": ["format"],
+	"messages": ["Renamed", "NamespaceNamesKept"],
+	"files": {
+		"one/Body.dds": "diffuse",
+		"two/Body.dds": "glow",
+		"one/Coat.dds": "black"
+	}
+}

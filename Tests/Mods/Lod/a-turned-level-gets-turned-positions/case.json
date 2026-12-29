@@ -1,0 +1,5 @@
+{
+	"tools": ["lod"],
+	"changes": ["Tova Body LoD1: vb0 the game's -> BodyPosition.buf", "Tova Body LoD2: vb0 the game's -> BodyPosition.LoD2.buf"],
+	"messages": ["LodBoneRemapNotApplied"]
+}

@@ -1,0 +1,8 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["TexturesConverted", "MisnamedPairRenamed"],
+	"files": {
+		"BodyA1.dds": "light map",
+		"BodyA2.dds": "material map"
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"tools": ["format"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator gives the values of the game no value"
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"tools": ["format"],
+	"messages": ["Renamed"],
+	"files": {
+		"Texture/1b000000_0_fa00aa03_Hash_DiffuseMap.dds": "diffuse",
+		"Texture/1b000000_0_fa00aa05_Hash_LightMap.dds": "light map",
+		"Texture/1b000000_120_fa00aa04_Hash_NormalMap.dds": "normal",
+		"Texture/fb000000_0_fa00aa06_Hash_DiffuseMap.dds": "diffuse",
+		"Texture/3b000000_0_fa00aa07_Hash_DiffuseMap.dds": "glow"
+	}
+}

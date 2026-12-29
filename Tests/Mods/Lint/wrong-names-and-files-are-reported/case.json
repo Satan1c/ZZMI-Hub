@@ -1,0 +1,11 @@
+{
+	"tools": ["lint"],
+	"exitCode": 2,
+	"messages": ["NoHash", "HashNotHex", "FileNotFound", "ShaderFileNotFound", "UndefinedName", "NamespaceMissing", "NotInNamespace"],
+	"files": {
+		"Body.dds": "diffuse"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not know names that nothing defines"
+	}
+}

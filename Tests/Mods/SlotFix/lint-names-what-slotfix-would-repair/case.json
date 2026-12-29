@@ -1,0 +1,13 @@
+{
+	"tools": ["lint"],
+	"messages": [
+		"OldTextures",
+		"TextureChecksBreak"
+	],
+	"files": {
+		"BodyA.ib": "indices 300",
+		"HairA.ib": "indices 120",
+		"BodyADiffuse.dds": "diffuse",
+		"HairADiffuse.dds": "diffuse"
+	}
+}

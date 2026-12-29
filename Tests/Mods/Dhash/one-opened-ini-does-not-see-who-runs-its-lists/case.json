@@ -1,0 +1,11 @@
+{
+	"tools": ["dhash"],
+	"target": "Mod.ini",
+	"messages": ["FiltersNeedFolder"],
+	"report": [
+		"TextureOverrideBodyB: FilterSnapshotAdded ps-t[FilterInesBodyBDiffuse]",
+		"TextureOverrideBodyB: FilterRestoreAdded",
+		"TextureOverrideBodyA: TextureLineLeft ps-t5 because FilterCalledFromOutside",
+		"CommandListTextures: TextureLineLeft ps-t3 because FilterCalledFromOutside"
+	]
+}

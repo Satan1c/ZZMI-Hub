@@ -1,0 +1,13 @@
+{
+	"tools": ["format"],
+	"messages": ["Dropped"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaBodyA.ib": "indices 300"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator would run the lists forever"
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: TextureLineLeft ps-t3 because FilterRestoredEarly",
+		"TextureOverrideBodyB: TextureLineLeft ps-t3 because FilterRestoredEarly"
+	]
+}

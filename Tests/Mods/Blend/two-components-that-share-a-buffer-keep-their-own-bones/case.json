@@ -1,0 +1,10 @@
+{
+	"tools": ["hash", "blend"],
+	"madeFor": 1,
+	"changes": [
+		"Kira Body: vb2 Skin/.Blend.buf -> Skin/.BlendBody.buf",
+		"Kira BodyA: vb2 Skin/.Blend.buf -> Skin/.BlendBody.buf",
+		"Kira BodyB: vb2 Skin/.Blend.buf -> Skin/.BlendBody.buf"
+	],
+	"messages": ["Bones", "BufferCopied"]
+}

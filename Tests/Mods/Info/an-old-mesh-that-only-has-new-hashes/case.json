@@ -1,0 +1,5 @@
+{
+	"tools": ["info"],
+	"messages": ["Outdated"],
+	"report": ["Vega/Body: Outdated 0 2025-01-01 1 2025-02-01", "Vega/Body: HashesOnly"]
+}

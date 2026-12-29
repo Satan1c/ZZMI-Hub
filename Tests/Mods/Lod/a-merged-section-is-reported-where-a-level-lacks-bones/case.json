@@ -1,0 +1,12 @@
+{
+	"tools": ["lod"],
+	"messages": ["LodBoneRemapNotApplied"],
+	"changes": [
+		"Tova CapeA LoD1: ib the game's -> CapeA.ib",
+		"Tova CapeA LoD1: the game's draw -> drawindexed 6,0,0",
+		"Tova CapeA LoD1: vb2 the game's -> CapeBlend.buf",
+		"Tova CapeA LoD2: ib the game's -> CapeA.ib",
+		"Tova CapeA LoD2: the game's draw -> drawindexed 6,0,0",
+		"Tova CapeA LoD2: vb2 the game's -> CapeBlend.buf"
+	]
+}

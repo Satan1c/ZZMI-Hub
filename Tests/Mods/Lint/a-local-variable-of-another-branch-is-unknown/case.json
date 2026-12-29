@@ -1,0 +1,10 @@
+{
+	"tools": ["lint"],
+	"exitCode": 2,
+	"messages": ["UnknownVariable"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	}
+}

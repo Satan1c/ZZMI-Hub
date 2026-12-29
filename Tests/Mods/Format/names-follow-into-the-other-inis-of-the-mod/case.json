@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"exitCode": 2,
+	"messages": ["ReferencesRenamed", "UndefinedName"],
+	"files": {
+		"Body.dds": "diffuse"
+	}
+}

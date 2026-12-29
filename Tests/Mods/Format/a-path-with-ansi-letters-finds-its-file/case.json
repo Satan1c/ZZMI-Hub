@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"options": ["--rename-sections", "off", "--rename-resources", "off"],
+	"files": {
+		"Gr��e/VegaFacePosition.buf": "bytes 160",
+		"VegaFaceBlend.buf": "bytes 128",
+		"VegaFaceTexcoord.buf": "bytes 32",
+		"VegaFace.ib": "indices 150"
+	}
+}

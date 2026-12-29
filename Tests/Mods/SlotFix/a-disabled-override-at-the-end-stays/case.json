@@ -1,0 +1,8 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["TexturesConverted"],
+	"changes": ["Lyra HairA: ps-t3 the game's -> HairDiffuse.dds"],
+	"optOut": {
+		"Comments": "the commented lines are sections that come back"
+	}
+}

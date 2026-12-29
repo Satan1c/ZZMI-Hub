@@ -1,0 +1,10 @@
+{
+	"tools": ["lod"],
+	"messages": ["NoCounterpart"],
+	"changes": [
+		"Tova HairA LoD1: ib the game's -> HairA.ib",
+		"Tova HairA LoD1: the game's draw -> drawindexed 6,0,0",
+		"Tova HairA LoD2: ib the game's -> HairA.ib",
+		"Tova HairA LoD2: the game's draw -> drawindexed 6,0,0"
+	]
+}

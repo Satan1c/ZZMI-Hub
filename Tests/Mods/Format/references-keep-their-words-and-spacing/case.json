@@ -1,0 +1,11 @@
+{
+	"tools": ["format"],
+	"messages": ["Renamed"],
+	"files": {
+		"Body.dds": "diffuse",
+		"Coat.dds": "glow"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not know every way to copy a resource"
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"tools": ["format"],
+	"messages": ["UavStrideRemoved"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black",
+		"cs.hlsl": "bytes 10",
+		"a.buf": "bytes 40"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not run shaders"
+	}
+}

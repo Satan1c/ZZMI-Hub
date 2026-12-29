@@ -1,0 +1,32 @@
+{
+	"tools": ["format"],
+	"messages": ["Simplified"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaBodyA.ib": "indices 900"
+	},
+	"changes": [
+		"Nova BodyA: drawindexed 30,390,0 -> drawindexed 30,510,0",
+		"Nova BodyA: drawindexed 30,420,0 -> drawindexed 30,390,0",
+		"Nova BodyA: drawindexed 30,420,0 -> drawindexed 30,450,0",
+		"Nova BodyA: drawindexed 30,420,0 -> drawindexed 30,480,0",
+		"Nova BodyA: drawindexed 30,420,0 -> drawindexed 30,510,0",
+		"Nova BodyA: drawindexed 30,450,0 -> drawindexed 30,420,0",
+		"Nova BodyA: drawindexed 30,450,0 -> drawindexed 30,510,0",
+		"Nova BodyA: drawindexed 30,480,0 -> drawindexed 30,420,0",
+		"Nova BodyA: drawindexed 30,480,0 -> drawindexed 30,510,0",
+		"Nova BodyA: drawindexed 30,510,0 -> drawindexed 30,390,0",
+		"Nova BodyA: drawindexed 30,510,0 -> drawindexed 30,420,0",
+		"Nova BodyA: drawindexed 30,510,0 -> drawindexed 30,450,0",
+		"Nova BodyA: drawindexed 30,510,0 -> drawindexed 30,480,0",
+		"Nova BodyA: drawindexed 30,570,0 -> drawindexed 30,600,0",
+		"Nova BodyA: drawindexed 30,600,0 -> drawindexed 30,570,0",
+		"Nova BodyA: drawindexed 300,0,0 -> drawindexed 60,300,0",
+		"Nova BodyA: drawindexed 60,300,0 -> drawindexed 300,0,0"
+	],
+	"optOut": {
+		"SameDraws": "the draws of the part change their order"
+	}
+}

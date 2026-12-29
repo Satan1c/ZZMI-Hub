@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"options": ["--rename-sections", "off"],
+	"messages": ["Renamed"],
+	"files": {
+		"Shine.dds": "glow"
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"tools": ["format"],
+	"messages": ["Added", "Dropped", "SkipMovedToBlend", "LayoutDrawNotFound"],
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"LyraBodyPosition.buf": "bytes 160",
+		"LyraBodyBlend.buf": "bytes 128",
+		"LyraBodyTexcoord.buf": "bytes 32",
+		"LyraHairPosition.buf": "bytes 160",
+		"LyraHairBlend.buf": "bytes 128",
+		"LyraHairTexcoord.buf": "bytes 32",
+		"Hair.ib": "indices 120"
+	},
+	"changes": [
+		"Nova Hair: 2 draws -> 1"
+	]
+}

@@ -1,0 +1,9 @@
+{
+	"tools": ["lod"],
+	"options": [
+		"--dumps",
+		"{mod}/nowhere"
+	],
+	"messages": ["PathMissing"],
+	"exitCode": 1
+}

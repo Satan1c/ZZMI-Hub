@@ -1,0 +1,7 @@
+{
+	"tools": ["hash"],
+	"files": {
+		"Hair.ib": "indices 90"
+	},
+	"messages": ["MatchPriorityAdded"]
+}

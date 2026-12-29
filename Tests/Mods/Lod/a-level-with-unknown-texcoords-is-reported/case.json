@@ -1,0 +1,5 @@
+{
+	"tools": ["lod"],
+	"messages": ["LodTexcoordNotApplied"],
+	"changes": ["Tova TailA LoD1: vb1 the game's -> TailTexcoord.buf"]
+}

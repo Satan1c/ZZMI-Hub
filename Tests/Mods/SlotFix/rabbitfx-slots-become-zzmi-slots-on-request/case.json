@@ -1,0 +1,5 @@
+{
+	"tools": ["slotfix"],
+	"options": ["--rabbitfx"],
+	"messages": ["RabbitFxConverted", "RabbitFxLeft", "RabbitFxLeftSlot"]
+}

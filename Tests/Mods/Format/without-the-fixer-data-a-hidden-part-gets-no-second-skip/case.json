@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"data": "Empty",
+	"files": {
+		"NovaHairPosition.buf": "bytes 160",
+		"NovaHairBlend.buf": "bytes 128",
+		"NovaHairTexcoord.buf": "bytes 32",
+		"NovaHairA.ib": "indices 120"
+	}
+}

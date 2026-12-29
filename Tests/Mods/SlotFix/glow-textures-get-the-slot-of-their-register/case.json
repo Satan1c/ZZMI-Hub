@@ -1,0 +1,17 @@
+{
+	"tools": ["slotfix"],
+	"messages": [
+		"GlowPlaced",
+		"Register7Undecided"
+	],
+	"files": {
+		"BodyA7.dds": "glow",
+		"BodyB7.dds": "diffuse",
+		"BodyC7.dds": "material map",
+		"HairA7.dds": "black"
+	},
+	"changes": [
+		"Nova BodyC: ps-t6 the game's -> BodyC7.dds",
+		"Nova BodyC: ps-t7 BodyC7.dds -> the game's"
+	]
+}

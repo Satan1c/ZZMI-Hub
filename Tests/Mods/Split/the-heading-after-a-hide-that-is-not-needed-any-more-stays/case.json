@@ -1,0 +1,14 @@
+{
+	"tools": ["split"],
+	"madeFor": 0,
+	"messages": ["SplitInto"],
+	"changes": [
+		"Zora Arms: new, draw 12,0, vb2 ZoraArmsBlend.buf",
+		"Zora ArmsA: new, drawindexed 6,6,0, ib ZoraBodyA.ib, vb2 ZoraArmsBlend.buf",
+		"Zora BodyA: drawindexed 12,0,0 -> drawindexed 6,0,0"
+	],
+	"files": {
+		"ZoraBodyBlend.buf": "blend 12",
+		"ZoraBodyA.ib": "indices 12"
+	}
+}

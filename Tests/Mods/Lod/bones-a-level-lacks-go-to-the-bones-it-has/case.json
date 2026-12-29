@@ -1,0 +1,14 @@
+{
+	"tools": ["lod"],
+	"changes": [
+		"Tova Body LoD1: the game's draw -> draw 3,0",
+		"Tova Body LoD1: vb2 the game's -> BodyBlend.LoD1.buf",
+		"Tova Body LoD2: the game's draw -> draw 3,0",
+		"Tova Body LoD2: vb2 the game's -> BodyBlend.buf",
+		"Tova BodyA LoD1: 1 draws -> 0",
+		"Tova BodyA LoD2: 1 draws -> 0",
+		"Tova BodyB LoD1: 1 draws -> 0",
+		"Tova BodyB LoD2: 1 draws -> 0"
+	],
+	"messages": ["LodRotationNotApplied"]
+}

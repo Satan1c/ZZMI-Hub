@@ -1,0 +1,9 @@
+{
+	"tools": ["lint"],
+	"messages": ["DuplicateSection"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	}
+}

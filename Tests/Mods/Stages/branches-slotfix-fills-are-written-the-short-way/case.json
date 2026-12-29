@@ -1,0 +1,11 @@
+{
+	"tools": ["fix", "slotfix"],
+	"messages": ["Simplified", "TexturesConverted"],
+	"files": {
+		"NovaHairAOne.ib": "indices 120",
+		"NovaHairATwo.ib": "indices 90",
+		"NovaHairADiffuse.dds": "diffuse",
+		"NovaHairALightMapOne.dds": "light map",
+		"NovaHairALightMapTwo.dds": "black"
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"tools": ["format"],
+	"files": {
+		"NovaHairPosition.buf": "bytes 40",
+		"NovaHairBlend.buf": "bytes 32",
+		"NovaHairTexcoord.buf": "bytes 8",
+		"Hidden.ib": "indices 3"
+	},
+	"changes": [
+		"Nova Hair: 1 draws -> 0",
+		"Nova HairA: 1 draws -> 0",
+		"Nova HairB: 1 draws -> 0"
+	]
+}

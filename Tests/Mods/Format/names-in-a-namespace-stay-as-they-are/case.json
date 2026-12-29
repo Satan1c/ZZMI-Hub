@@ -1,0 +1,7 @@
+{
+	"tools": ["format"],
+	"messages": ["NamespaceNamesKept"],
+	"files": {
+		"Body.dds": "diffuse"
+	}
+}

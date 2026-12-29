@@ -1,0 +1,4 @@
+{
+	"tools": ["lod"],
+	"changes": ["Tova FaceA LoD2: 1 draws -> 2", "Tova FaceB LoD1: 1 draws -> 2", "Tova FaceB LoD2: 1 draws -> 2"]
+}

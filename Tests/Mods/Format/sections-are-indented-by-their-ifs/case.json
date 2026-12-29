@@ -1,0 +1,9 @@
+{
+	"tools": ["format"],
+	"messages": ["Reindented"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	}
+}

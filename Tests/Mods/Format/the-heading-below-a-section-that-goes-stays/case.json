@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"messages": ["Dropped", "IbSkipNotCovered"],
+	"files": {
+		"A.dds": "diffuse"
+	},
+	"optOut": {
+		"Comments": "the comment right above a section that goes is about that section"
+	}
+}

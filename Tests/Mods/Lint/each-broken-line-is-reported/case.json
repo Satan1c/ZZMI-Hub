@@ -1,0 +1,13 @@
+{
+	"tools": ["lint"],
+	"exitCode": 2,
+	"messages": ["OutsideSection", "HeaderUnclosed", "EmptyValue", "StrayFlow", "InlineComment", "FlowSpelling", "MissingEndif", "HeaderSuffix", "MalformedLine", "UnknownSection", "DuplicateSection", "BranchAfterElse", "DuplicateKey"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not read broken lines"
+	}
+}

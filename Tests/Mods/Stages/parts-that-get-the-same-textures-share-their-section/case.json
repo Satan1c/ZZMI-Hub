@@ -1,0 +1,7 @@
+{
+	"tools": ["fix", "slotfix"],
+	"messages": ["PartSectionsBranched", "TexturesConverted"],
+	"files": {
+		"NovaBodyDiffuse.dds": "diffuse"
+	}
+}

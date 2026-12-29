@@ -1,0 +1,13 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["MisnamedPairRenamed"],
+	"files": {
+		"BodyALightMap.dds": "material map",
+		"BodyAMaterialMap.dds": "light map",
+		"BodyBLightMap.dds": "material map",
+		"BodyBMaterialMap.dds": "light map",
+		"HairAWetLightMap.dds": "material map",
+		"HairAMaterialMap.dds": "light map",
+		"HairALightMap.dds": "material map"
+	}
+}

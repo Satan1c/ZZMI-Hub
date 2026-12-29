@@ -1,0 +1,12 @@
+{
+	"tools": ["lod"],
+	"messages": ["LodAuthorSectionReplaced", "LodRotationNotApplied"],
+	"changes": [
+		"Tova Body LoD1: vb2 BodyBlendNear.buf -> BodyBlend.LoD1.buf",
+		"Tova Body LoD2: vb2 the game's -> BodyBlend.buf",
+		"Tova BodyA LoD1: vb2 BodyBlendNear.buf -> BodyBlend.LoD1.buf",
+		"Tova BodyA LoD2: vb2 the game's -> BodyBlend.buf",
+		"Tova BodyB LoD1: vb2 BodyBlendNear.buf -> BodyBlend.LoD1.buf",
+		"Tova BodyB LoD2: vb2 the game's -> BodyBlend.buf"
+	]
+}

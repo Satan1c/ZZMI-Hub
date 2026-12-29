@@ -1,0 +1,15 @@
+{
+	"tools": ["format"],
+	"messages": ["Renamed"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"1.ib": "indices 300",
+		"2.ib": "indices 600",
+		"Shine.dds": "glow"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not know every way to copy a resource"
+	}
+}

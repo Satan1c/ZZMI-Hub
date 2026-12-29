@@ -1,0 +1,10 @@
+{
+	"tools": ["hash"],
+	"madeFor": 0,
+	"files": {
+		"A.ib": "indices 90",
+		"B.ib": "indices 30"
+	},
+	"messages": ["SkipSectionAdded"],
+	"changes": ["Pell FaceC: new, hidden"]
+}

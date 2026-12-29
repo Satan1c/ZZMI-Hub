@@ -1,0 +1,7 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: FilterSnapshotAdded ps-t[FilterInesBodyADiffuse]",
+		"TextureOverrideBodyA: FilterRestoreAdded"
+	]
+}

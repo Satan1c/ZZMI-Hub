@@ -1,0 +1,14 @@
+{
+	"tools": ["lod"],
+	"changes": [
+		"Tova Body LoD1: vb2 the game's -> Blend.LoD1.buf",
+		"Tova Body LoD2: vb2 the game's -> Blend.buf",
+		"Tova BodyA LoD1: vb2 the game's -> Blend.LoD1.buf",
+		"Tova BodyA LoD2: vb2 the game's -> Blend.buf",
+		"Tova BodyB LoD1: vb2 the game's -> Blend.LoD1.buf",
+		"Tova BodyB LoD2: vb2 the game's -> Blend.buf",
+		"Tova Legs LoD1: vb2 the game's -> Blend.buf",
+		"Tova LegsA LoD1: vb2 the game's -> Blend.buf"
+	],
+	"messages": ["LodRotationNotApplied"]
+}

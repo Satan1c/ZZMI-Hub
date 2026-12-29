@@ -1,0 +1,12 @@
+{
+	"tools": ["hash", "slotfix"],
+	"files": {
+		"A.ib": "indices 90"
+	},
+	"messages": ["LeftToSplitFixer"],
+	"report": [
+		"TextureOverrideBodyA: LeftToSplitFixer Orla/Body",
+		"TextureOverrideBodyA: TexturesConverted TextureOverrideBodyA 1",
+		"TextureOverrideBodyADiffuse: Dropped [TextureOverrideBodyADiffuse]"
+	]
+}

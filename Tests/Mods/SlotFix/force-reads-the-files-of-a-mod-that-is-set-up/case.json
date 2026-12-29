@@ -1,0 +1,28 @@
+{
+	"tools": ["slotfix"],
+	"options": ["--force"],
+	"messages": [
+		"TextureSlotByFile",
+		"TextureSlotDisagrees",
+		"GlowEmptied"
+	],
+	"files": {
+		"BodyALightMap.dds": "light map",
+		"BodyAMaterialMap.dds": "material map",
+		"BodyB1.dds": "light map",
+		"BodyB2.dds": "normal",
+		"BodyB3.dds": "diffuse",
+		"Black.dds": "black",
+		"BodyAGlow.dds": "glow",
+		"BodyBBlack.dds": "black",
+		"BodyBSpark.dds": "nearly black",
+		"Noise.dds": "normal",
+		"HairANormalMap.dds": "diffuse"
+	},
+	"changes": [
+		"Nova BodyA: ps-t5 BodyAMaterialMap.dds -> BodyALightMap.dds",
+		"Nova BodyA: ps-t6 BodyALightMap.dds -> BodyAMaterialMap.dds",
+		"Nova BodyB: ps-t4 BodyB1.dds -> BodyB2.dds",
+		"Nova BodyB: ps-t5 BodyB2.dds -> BodyB1.dds"
+	]
+}

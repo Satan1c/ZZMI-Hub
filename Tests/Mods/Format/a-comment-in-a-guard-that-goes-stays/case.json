@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32"
+	}
+}

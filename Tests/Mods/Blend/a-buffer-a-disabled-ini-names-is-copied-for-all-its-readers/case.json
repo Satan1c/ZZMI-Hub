@@ -1,0 +1,11 @@
+{
+	"tools": ["hash", "blend"],
+	"madeFor": 1,
+	"changes": [
+		"Kira Cape: vb2 ClothesBlend.buf -> ClothesBlendShoes.buf",
+		"Kira CapeA: vb2 ClothesBlend.buf -> ClothesBlendShoes.buf",
+		"Kira Shoes: vb2 ClothesBlend.buf -> ClothesBlendShoes.buf",
+		"Kira ShoesA: vb2 ClothesBlend.buf -> ClothesBlendShoes.buf"
+	],
+	"messages": ["Bones", "BufferCopied"]
+}

@@ -1,0 +1,6 @@
+{
+	"tools": ["hash"],
+	"files": {
+		"A.ib": "indices 300"
+	}
+}

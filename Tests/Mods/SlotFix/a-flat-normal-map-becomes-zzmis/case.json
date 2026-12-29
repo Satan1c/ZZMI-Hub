@@ -1,0 +1,8 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["FlatTextureReplaced"],
+	"files": {
+		"Flat.dds": "flat normal",
+		"BodyBNormalMap.dds": "normal"
+	}
+}

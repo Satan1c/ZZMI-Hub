@@ -1,0 +1,5 @@
+{
+	"tools": ["hash", "texcoord"],
+	"madeFor": 0,
+	"messages": ["VerticesConverted"]
+}

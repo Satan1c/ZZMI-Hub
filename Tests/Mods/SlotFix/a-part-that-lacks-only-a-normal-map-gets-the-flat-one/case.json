@@ -1,0 +1,8 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["Added"],
+	"changes": [
+		"Nova BodyA: ps-t4 the game's -> flat normal",
+		"Nova HairA: ps-t4 the game's -> flat normal"
+	]
+}

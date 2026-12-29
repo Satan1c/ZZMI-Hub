@@ -1,0 +1,15 @@
+{
+	"tools": ["format"],
+	"files": {
+		"VegaFacePosition.buf": "bytes 160",
+		"VegaFaceBlend.buf": "bytes 128",
+		"VegaFaceTexcoord.buf": "bytes 32",
+		"VegaFace.ib": "indices 150",
+		"SecondPosition.buf": "bytes 240",
+		"SecondBlend.buf": "bytes 192",
+		"SecondTexcoord.buf": "bytes 48",
+		"ThirdPosition.buf": "bytes 240",
+		"ThirdBlend.buf": "bytes 192",
+		"ThirdTexcoord.buf": "bytes 48"
+	}
+}

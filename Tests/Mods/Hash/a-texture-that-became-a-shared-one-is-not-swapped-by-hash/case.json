@@ -1,0 +1,7 @@
+{
+	"tools": ["hash"],
+	"files": {
+		"A.ib": "indices 60"
+	},
+	"messages": ["SharedTextureNotShown"]
+}

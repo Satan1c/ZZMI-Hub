@@ -1,0 +1,15 @@
+{
+	"tools": ["layout"],
+	"options": [
+		"--resource",
+		"ResourceBodyTexcoord",
+		"--from",
+		"COLOR0:R8G8B8A8_UNORM, TEXCOORD0:R16G16_FLOAT",
+		"--to",
+		"TEXCOORD0:R16G16_FLOAT, COLOR0:R8G8B8A8_UNORM"
+	],
+	"messages": ["VerticesConverted"],
+	"optOut": {
+		"SecondRun": "The file does not tell that its elements were swapped by hand, so they are swapped back."
+	}
+}

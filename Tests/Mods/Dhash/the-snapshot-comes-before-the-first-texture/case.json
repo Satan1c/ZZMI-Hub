@@ -1,0 +1,16 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"CommandListGlow: TextureLineLeft ps-t9 because FilterCalledFromOutside",
+		"TextureOverrideBodyA: FilterSnapshotAdded ps-t9",
+		"TextureOverrideBodyA: FilterRestoreAdded",
+		"TextureOverrideBodyB: FilterSnapshotAdded run = CustomShaderGlow",
+		"TextureOverrideBodyB: FilterRestoreAdded",
+		"TextureOverrideHairA: FilterSnapshotAdded run = CommandList\\Effects\\Glow",
+		"TextureOverrideHairA: FilterRestoreAdded",
+		"TextureOverrideHairB: FilterSnapshotAdded run = CommandList\\NotInstalled\\Glow",
+		"TextureOverrideHairB: FilterRestoreAdded",
+		"TextureOverrideBodyA: TextureLineLeft ps-t9 because FilterRoleUnknown",
+		"CustomShaderGlow: TextureLineLeft ps-t9 because FilterInCustomShader"
+	]
+}

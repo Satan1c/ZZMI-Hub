@@ -1,0 +1,11 @@
+{
+	"tools": ["format"],
+	"exitCode": 2,
+	"messages": ["SectionDefinedTwiceSame", "SectionDefinedTwiceMeshList", "SectionDefinedTwiceTexture", "SectionDefinedTwiceMesh", "SectionDefinedTwice"],
+	"files": {
+		"Body.dds": "diffuse",
+		"Belt.dds": "glow",
+		"Mesh.buf": "bytes 160",
+		"Skin.buf": "bytes 200"
+	}
+}

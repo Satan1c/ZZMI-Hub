@@ -1,0 +1,14 @@
+{
+	"tools": ["hash", "slotfix", "lod"],
+	"messages": ["HashUpdated", "TexturesConverted", "LodAdded"],
+	"files": {
+		"NovaBodyADiffuse.dds": "diffuse"
+	},
+	"changes": [
+		"Nova BodyA LoD1: ps-t3 the game's -> NovaBodyADiffuse.dds",
+		"Nova BodyA LoD1: ps-t4 the game's -> flat normal",
+		"Nova BodyA: ps-t3 the game's -> NovaBodyADiffuse.dds",
+		"Nova BodyB LoD1: ps-t3 the game's -> NovaBodyADiffuse.dds",
+		"Vega BodyB: 1 draws -> 0"
+	]
+}

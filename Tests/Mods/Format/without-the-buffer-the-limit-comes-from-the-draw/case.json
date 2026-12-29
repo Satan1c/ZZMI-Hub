@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"exitCode": 2,
+	"messages": ["VertexCountFromDraw", "FileNotFound"],
+	"files": {
+		"VegaFace.ib": "indices 150"
+	}
+}

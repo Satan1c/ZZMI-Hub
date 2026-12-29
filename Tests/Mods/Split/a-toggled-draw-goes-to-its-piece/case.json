@@ -1,0 +1,10 @@
+{
+	"tools": ["split"],
+	"madeFor": 0,
+	"changes": [
+		"Orla Arms: new, draw 6,0, vb0 BodyPosition.buf, vb2 ArmsBlend.buf",
+		"Orla ArmsA: new, drawindexed 6,0,3, ib BodyA.ib, vb2 ArmsBlend.buf",
+		"Orla ArmsA: new, hidden",
+		"Orla BodyA: 2 draws -> 1"
+	]
+}

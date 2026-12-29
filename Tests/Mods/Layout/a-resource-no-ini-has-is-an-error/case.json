@@ -1,0 +1,13 @@
+{
+	"tools": ["layout"],
+	"options": [
+		"--resource",
+		"ResourceHairTexcoord",
+		"--from",
+		"COLOR0:R8G8B8A8_UNORM, TEXCOORD0:R16G16_FLOAT",
+		"--to",
+		"COLOR0:R32G32B32A32_FLOAT, TEXCOORD0:R32G32_FLOAT, TEXCOORD1:R32G32_FLOAT"
+	],
+	"messages": ["ManualResourceMissing"],
+	"exitCode": 2
+}

@@ -1,0 +1,9 @@
+{
+	"tools": ["lod"],
+	"options": ["--separate-inis"],
+	"exitCode": 2,
+	"messages": ["ModSkippedUnreadable", "LodIniNameTaken"],
+	"files": {
+		"NovaBodyA.ib": "indices 300"
+	}
+}

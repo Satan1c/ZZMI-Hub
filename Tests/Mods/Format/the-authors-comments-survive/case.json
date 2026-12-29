@@ -1,0 +1,15 @@
+{
+	"tools": ["format"],
+	"messages": ["InlineCommentMoved"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	},
+	"changes": [
+		"Nova BodyA: ps-t20 A.dds ; the coat -> A.dds"
+	],
+	"optOut": {
+		"Comments": "the comments right above and right under a section that goes are about that section"
+	}
+}

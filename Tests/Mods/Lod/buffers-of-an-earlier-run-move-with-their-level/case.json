@@ -1,0 +1,14 @@
+{
+	"tools": ["lod"],
+	"options": ["--separate-inis"],
+	"messages": ["LodSectionMoved", "LodTexcoordNotApplied", "LodRotationNotApplied"],
+	"changes": [
+		"Tova Body LoD2: vb2 the game's -> Parts/BodyBlend.buf",
+		"Tova Body LoD2: vb3 the game's -> Parts/Sparkle.buf",
+		"Tova BodyA LoD2: vb2 the game's -> Parts/BodyBlend.buf",
+		"Tova BodyA LoD2: vb3 the game's -> Parts/Sparkle.buf",
+		"Tova BodyB LoD2: vb2 the game's -> Parts/BodyBlend.buf",
+		"Tova BodyB LoD2: vb3 the game's -> Parts/Sparkle.buf",
+		"Tova Tail LoD1: vb0 the game's -> Parts/LegsPosition.LoD1.buf"
+	]
+}

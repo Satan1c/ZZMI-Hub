@@ -1,0 +1,10 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyA: FilterSnapshotAdded ps-t3",
+		"TextureOverrideBodyA: FilterRestoreAdded",
+		"TextureOverrideGlassesA: TextureLineLeft ps-t3 because FilterDhashUnknown",
+		"TextureOverrideGlassesA: TextureLineLeft ps-t4 because FilterDhashUnknown",
+		"TextureOverrideBodyA: TextureLineLeft ps-t3 because FilterOriginalHidden"
+	]
+}

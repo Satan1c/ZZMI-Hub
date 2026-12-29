@@ -1,0 +1,9 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["TexturesConverted"],
+	"files": {
+		"One.dds": "material map",
+		"Two.dds": "light map"
+	},
+	"changes": ["Lyra BodyB: ps-t6 Two.dds -> One.dds"]
+}

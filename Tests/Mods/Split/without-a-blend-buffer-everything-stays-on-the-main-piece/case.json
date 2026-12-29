@@ -1,0 +1,6 @@
+{
+	"tools": ["split"],
+	"madeFor": 0,
+	"messages": ["NoReadableBlend"],
+	"changes": ["Orla Arms: new, draw 6,0, vb0 BodyPosition.buf, vb2 BodyBlend.buf", "Orla ArmsA: new, hidden"]
+}

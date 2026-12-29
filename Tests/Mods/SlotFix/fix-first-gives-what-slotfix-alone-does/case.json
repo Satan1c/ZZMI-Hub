@@ -1,0 +1,15 @@
+{
+	"tools": [
+		"fix",
+		"slotfix"
+	],
+	"messages": ["TexturesConverted"],
+	"madeFor": 0,
+	"files": {
+		"VegaBodyA.ib": "indices 240",
+		"LyraBodyA.ib": "indices 300",
+		"VegaDiffuse.dds": "diffuse",
+		"SharedDiffuse.dds": "diffuse",
+		"LyraNormal.dds": "normal"
+	}
+}

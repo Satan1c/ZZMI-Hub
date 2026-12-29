@@ -1,0 +1,7 @@
+{
+	"tools": ["format"],
+	"messages": ["PartSectionsBranched"],
+	"files": {
+		"Body.dds": "diffuse"
+	}
+}

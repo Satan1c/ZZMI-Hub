@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"messages": ["SkipMovedToBlend"],
+	"files": {
+		"LyraBodyPosition.buf": "bytes 160",
+		"LyraBodyBlend.buf": "bytes 128",
+		"LyraBodyTexcoord.buf": "bytes 32",
+		"LyraBodyA.ib": "indices 300"
+	}
+}

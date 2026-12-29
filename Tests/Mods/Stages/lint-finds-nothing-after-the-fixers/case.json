@@ -1,0 +1,11 @@
+{
+	"tools": ["fix", "slotfix", "lint"],
+	"messages": ["LayoutConverted", "TexturesConverted"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 240",
+		"NovaBodyBlend.buf": "bytes 192",
+		"NovaBodyTexcoord.buf": "bytes 48",
+		"NovaBodyA.ib": "indices 300",
+		"NovaBodyADiffuse.dds": "diffuse"
+	}
+}

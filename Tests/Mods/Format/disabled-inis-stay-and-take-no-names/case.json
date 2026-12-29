@@ -1,0 +1,7 @@
+{
+	"tools": ["format"],
+	"messages": ["Renamed"],
+	"files": {
+		"Body.dds": "diffuse"
+	}
+}

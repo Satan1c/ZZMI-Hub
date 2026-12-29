@@ -1,0 +1,11 @@
+{
+	"tools": ["lint"],
+	"exitCode": 2,
+	"messages": ["ModSkippedUnreadable", "NotInNamespace"],
+	"files": {
+		"Nova/Body.dds": "diffuse"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator does not know names that nothing defines"
+	}
+}

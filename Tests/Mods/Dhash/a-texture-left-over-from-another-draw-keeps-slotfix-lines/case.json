@@ -1,0 +1,9 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideBodyB: FilterSnapshotAdded ps-t[FilterInesBodyBDiffuse]",
+		"TextureOverrideBodyB: FilterRestoreAdded",
+		"TextureOverrideHairA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterNotPlaced",
+		"TextureOverrideBodyA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterTextureLeftOver"
+	]
+}

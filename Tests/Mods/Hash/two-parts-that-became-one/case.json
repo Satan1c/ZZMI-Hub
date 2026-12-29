@@ -1,0 +1,10 @@
+{
+	"tools": ["hash"],
+	"madeFor": 0,
+	"files": {
+		"A.ib": "indices 60",
+		"B.ib": "indices 60"
+	},
+	"messages": ["FirstIndexMatchesNoPart"],
+	"changes": ["Pell BodyB: gone, was drawindexed 60,0,0, ib B.ib"]
+}

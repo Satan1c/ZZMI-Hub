@@ -1,0 +1,9 @@
+{
+	"tools": ["format"],
+	"messages": ["Renamed"],
+	"files": {
+		"Coat.dds": "diffuse",
+		"Skin.dds": "glow",
+		"Belt.dds": "black"
+	}
+}

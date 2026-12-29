@@ -1,0 +1,14 @@
+{
+	"tools": ["format"],
+	"messages": ["NullBindReplaced"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaBodyA.ib": "indices 300"
+	},
+	"changes": [
+		"Nova Body: 2 draws -> 1",
+		"Nova BodyB: 1 draws -> 0"
+	]
+}

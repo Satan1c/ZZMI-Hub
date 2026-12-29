@@ -1,0 +1,4 @@
+{
+	"tools": ["dhash"],
+	"report": ["TextureOverrideBodyA: TextureLineLeft Resource\\ZZMI\\Diffuse because FilterNotPlaced"]
+}

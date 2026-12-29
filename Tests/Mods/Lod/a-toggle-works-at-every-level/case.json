@@ -1,0 +1,9 @@
+{
+	"tools": ["lod"],
+	"changes": [
+		"Nova BodyA LoD1: ib the game's -> BodyA.ib",
+		"Nova BodyA LoD1: ib the game's -> BodyLong.ib",
+		"Nova BodyA LoD1: the game's draw -> drawindexed 6,0,0",
+		"Nova BodyB LoD1: 1 draws -> 0"
+	]
+}

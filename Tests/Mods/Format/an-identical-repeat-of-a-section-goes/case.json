@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"messages": ["RepeatedSectionRemoved", "DuplicateSection"],
+	"files": {
+		"Body.dds": "diffuse",
+		"Belt.dds": "glow"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"exitCode": 2,
+	"messages": ["ModSkippedUnreadable"],
+	"files": {
+		"NovaBodyA.ib": "indices 300"
+	}
+}

@@ -1,0 +1,5 @@
+{
+	"tools": ["slotfix"],
+	"options": ["--prune", "off"],
+	"messages": ["TexturesConverted"]
+}

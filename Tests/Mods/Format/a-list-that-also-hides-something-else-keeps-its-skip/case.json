@@ -1,0 +1,11 @@
+{
+	"tools": ["format"],
+	"files": {
+		"NovaBodyPosition.buf": "bytes 160",
+		"NovaBodyBlend.buf": "bytes 128",
+		"NovaBodyTexcoord.buf": "bytes 32",
+		"NovaBodyA.ib": "indices 300",
+		"NovaBodyB.ib": "indices 600",
+		"NovaBodyC.ib": "indices 90"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["TexturesConverted"],
+	"files": {
+		"BodyANormalMap.dds": "light map",
+		"BodyALightMap.dds": "normal"
+	}
+}

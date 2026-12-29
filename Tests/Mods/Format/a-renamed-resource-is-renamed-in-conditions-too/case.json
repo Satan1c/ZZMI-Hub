@@ -1,0 +1,9 @@
+{
+	"tools": ["format"],
+	"files": {
+		"Body.dds": "diffuse"
+	},
+	"optOut": {
+		"SameDraws": "the evaluator gives a comparison of resources no value"
+	}
+}

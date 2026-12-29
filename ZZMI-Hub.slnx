@@ -20,6 +20,7 @@
   <Project Path="Host/ZZMI_Hub.Host.csproj" />
   <Project Path="Native/ZZMI_Hub.Native.csproj" />
   <Project Path="Tests/SampleProgram/ZZMI_Hub.Tests.SampleProgram.csproj" />
+  <Project Path="Tests/ZZMI_Hub.Tests.csproj" />
   <Project Path="Text/ZZMI_Hub.Text.csproj" />
   <Project Path="Tools/BlendRemapper/ZZMI_Hub.Tools.BlendRemapper.csproj" />
   <Project Path="Tools/ComponentSplitter/ZZMI_Hub.Tools.ComponentSplitter.csproj" />

@@ -1,0 +1,9 @@
+{
+	"tools": ["format"],
+	"exitCode": 2,
+	"messages": ["SectionDefinedTwiceMeshList", "SectionDefinedTwiceMesh"],
+	"files": {
+		"One.bin": "bytes 160",
+		"Two.bin": "bytes 200"
+	}
+}

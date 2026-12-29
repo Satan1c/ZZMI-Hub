@@ -1,0 +1,4 @@
+{
+	"tools": ["lod"],
+	"changes": ["Tova ArmsA LoD2: ib the game's -> ArmsA.ib", "Tova ArmsA LoD2: the game's draw -> drawindexed 6,0,0"]
+}

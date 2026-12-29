@@ -1,0 +1,7 @@
+{
+	"tools": ["fix", "slotfix", "dhash"],
+	"messages": ["TexturesConverted"],
+	"files": {
+		"LyraBodyDiffuse.dds": "diffuse"
+	}
+}

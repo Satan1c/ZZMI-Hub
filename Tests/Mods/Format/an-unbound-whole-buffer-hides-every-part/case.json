@@ -1,0 +1,8 @@
+{
+	"tools": ["format"],
+	"messages": ["NullBindReplaced", "IbSkipNotCovered"],
+	"changes": [
+		"Nova HairA: 1 draws -> 0",
+		"Nova HairB: 1 draws -> 0"
+	]
+}

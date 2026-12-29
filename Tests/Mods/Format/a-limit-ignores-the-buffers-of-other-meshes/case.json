@@ -1,0 +1,12 @@
+{
+	"tools": ["format"],
+	"files": {
+		"VegaFacePosition.buf": "bytes 160",
+		"VegaFaceBlend.buf": "bytes 128",
+		"VegaFaceTexcoord.buf": "bytes 32",
+		"VegaFace.ib": "indices 150",
+		"NovaHairPosition.buf": "bytes 360",
+		"NovaHairBlend.buf": "bytes 288",
+		"NovaHairTexcoord.buf": "bytes 72"
+	}
+}

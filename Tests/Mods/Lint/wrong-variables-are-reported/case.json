@@ -1,0 +1,10 @@
+{
+	"tools": ["lint"],
+	"exitCode": 2,
+	"messages": ["VariableRedeclared", "LocalRedeclared", "UnknownVariable", "LockedAssigned"],
+	"files": {
+		"A.dds": "diffuse",
+		"B.dds": "glow",
+		"C.dds": "black"
+	}
+}

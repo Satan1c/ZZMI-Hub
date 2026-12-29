@@ -1,0 +1,9 @@
+{
+	"tools": ["hash", "blend"],
+	"madeFor": 1,
+	"changes": [
+		"Kira Hair: vb2 HeadBlend.buf -> HeadBlendHair.buf",
+		"Kira HairA: vb2 HeadBlend.buf -> HeadBlendHair.buf"
+	],
+	"messages": ["Bones", "BufferCopied"]
+}

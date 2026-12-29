@@ -1,0 +1,9 @@
+{
+	"tools": ["lod"],
+	"changes": [
+		"Tova Cape LoD1: vb2 the game's -> CapeBlend.LoD1.buf",
+		"Tova Cape LoD2: vb2 the game's -> CapeBlend.LoD2.buf",
+		"Tova CapeA LoD1: vb2 the game's -> CapeBlend.LoD1.buf",
+		"Tova CapeA LoD2: vb2 the game's -> CapeBlend.LoD2.buf"
+	]
+}

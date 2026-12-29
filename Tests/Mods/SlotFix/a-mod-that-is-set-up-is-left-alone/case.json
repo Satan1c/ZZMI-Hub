@@ -1,0 +1,9 @@
+{
+	"tools": ["slotfix"],
+	"messages": ["SlotFixAlreadySetUp"],
+	"files": {
+		"BodyALightMap.dds": "light map",
+		"BodyAMaterialMap.dds": "material map",
+		"Black.dds": "black"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"tools": ["hash", "blend"],
+	"messages": ["LayoutDeclared", "BonesUnchanged"],
+	"options": ["--blend.mode", "declare"],
+	"madeFor": 1,
+	"changes": [
+		"Kira Dress: new, draw 3,0, vb0 SkirtPosition.buf, vb2 SkirtBlend.buf",
+		"Kira DressA: new, drawindexed 6,0,0, ib SkirtA.ib, vb2 SkirtBlend.buf",
+		"Kira Skirt: gone, was draw 3,0, vb0 SkirtPosition.buf, vb2 SkirtBlend.buf",
+		"Kira SkirtA: gone, was drawindexed 6,0,0, ib SkirtA.ib, vb2 SkirtBlend.buf"
+	]
+}

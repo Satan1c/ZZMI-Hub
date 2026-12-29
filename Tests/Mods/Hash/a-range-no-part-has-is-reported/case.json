@@ -1,0 +1,7 @@
+{
+	"tools": ["hash"],
+	"files": {
+		"B.ib": "indices 60"
+	},
+	"messages": ["FirstIndexMatchesNoPart"]
+}

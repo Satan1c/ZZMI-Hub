@@ -1,0 +1,9 @@
+{
+	"tools": ["dhash"],
+	"report": [
+		"TextureOverrideGlassesB: FilterSnapshotAdded ps-t[FilterInesGlassesBDiffuse]",
+		"TextureOverrideGlassesB: FilterRestoreAdded",
+		"TextureOverrideGlassesC: TextureLineLeft ps-t3 because FilterAmbiguous",
+		"TextureOverrideGlassesC: TextureLineLeft ps-t5 because FilterAmbiguous"
+	]
+}

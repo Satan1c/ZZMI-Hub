@@ -1,0 +1,10 @@
+{
+	"tools": ["hash"],
+	"madeFor": 0,
+	"files": {
+		"Body.ib": "indices 60",
+		"Hair.ib": "indices 90"
+	},
+	"messages": ["HashUpdated"],
+	"changes": ["Rhea HairA: drawindexed 90,0,0 -> the game's draw", "Rhea HairA: ib Hair.ib -> the game's"]
+}

@@ -1,0 +1,4 @@
+{
+	"tools": ["dhash"],
+	"messages": ["TextureLinesFiltered", "FilterSetTexturesDropped"]
+}

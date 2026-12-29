@@ -1,0 +1,10 @@
+{
+	"tools": ["format"],
+	"messages": ["PartSectionsRekeyed"],
+	"files": {
+		"Body.dds": "diffuse"
+	},
+	"changes": [
+		"Nova Body: run the game's -> CommandList\\ZZMI\\SetTextures"
+	]
+}

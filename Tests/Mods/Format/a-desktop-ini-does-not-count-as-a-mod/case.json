@@ -1,0 +1,6 @@
+{
+	"tools": ["format"],
+	"files": {
+		"NovaBodyA.ib": "indices 300"
+	}
+}

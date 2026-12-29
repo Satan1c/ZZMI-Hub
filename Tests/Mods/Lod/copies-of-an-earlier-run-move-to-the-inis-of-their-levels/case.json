@@ -1,0 +1,5 @@
+{
+	"tools": ["lod"],
+	"options": ["--separate-inis"],
+	"messages": ["LodSectionMoved", "LodSectionMoved"]
+}

@@ -1,0 +1,7 @@
+{
+	"tools": ["format"],
+	"messages": ["Simplified", "Reindented"],
+	"files": {
+		"Body.dds": "diffuse"
+	}
+}

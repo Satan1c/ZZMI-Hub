@@ -1,0 +1,6 @@
+{
+	"tools": ["split"],
+	"madeFor": 0,
+	"changes": ["Orla BeltA: drawindexed 12,0,0 -> drawindexed 6,0,0"],
+	"messages": ["PieceNotDrawn"]
+}
