@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Builds fixer data from the git history of ZZ-Model-Importer-Assets.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Git\ZZMI_Hub.Core.Git.csproj" />
+		<ProjectReference Include="..\FixerData\ZZMI_Hub.Data.FixerData.csproj" />
+	</ItemGroup>
+
+</Project>
