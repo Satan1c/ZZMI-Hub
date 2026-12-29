@@ -16,9 +16,12 @@
   <Project Path="Data/Glow/ZZMI_Hub.Data.Glow.csproj" />
   <Project Path="Tests/SampleProgram/ZZMI_Hub.Tests.SampleProgram.csproj" />
   <Project Path="Text/ZZMI_Hub.Text.csproj" />
+  <Project Path="Tools/BlendRemapper/ZZMI_Hub.Tools.BlendRemapper.csproj" />
   <Project Path="Tools/ComponentSplitter/ZZMI_Hub.Tools.ComponentSplitter.csproj" />
+  <Project Path="Tools/HashUpdater/ZZMI_Hub.Tools.HashUpdater.csproj" />
   <Project Path="Tools/IniRewriter/ZZMI_Hub.Tools.IniRewriter.csproj" />
   <Project Path="Tools/Inspector/ZZMI_Hub.Tools.Inspector.csproj" />
   <Project Path="Tools/LayoutConverter/ZZMI_Hub.Tools.LayoutConverter.csproj" />
   <Project Path="Tools/Shared/ZZMI_Hub.Tools.Shared.csproj" />
+  <Project Path="Tools/TexcoordRemapper/ZZMI_Hub.Tools.TexcoordRemapper.csproj" />
 </Solution>

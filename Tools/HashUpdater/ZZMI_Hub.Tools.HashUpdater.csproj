@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<ProjectReference Include="..\Shared\ZZMI_Hub.Tools.Shared.csproj" />
+	</ItemGroup>
+
+</Project>
