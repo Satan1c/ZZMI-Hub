@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>ZZMI_Hub</RootNamespace>
+		<AssemblyName>ZZMI-Hub</AssemblyName>
+		<PublishAot>true</PublishAot>
+		<StripSymbols>true</StripSymbols>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Host\ZZMI_Hub.Host.csproj" />
+		<ProjectReference Include="..\Core\Lsp\ZZMI_Hub.Core.Lsp.csproj" />
+		<ProjectReference Include="..\Data\Glow\ZZMI_Hub.Data.Glow.csproj" />
+		<ProjectReference Include="..\Data\Generator\ZZMI_Hub.Data.Generator.csproj" />
+		<ProjectReference Include="..\Text\ZZMI_Hub.Text.csproj" />
+	</ItemGroup>
+
+</Project>

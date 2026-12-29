@@ -29,4 +29,5 @@
   <Project Path="Tools/SlotFix/ZZMI_Hub.Tools.SlotFix.csproj" />
   <Project Path="Tools/TexcoordRemapper/ZZMI_Hub.Tools.TexcoordRemapper.csproj" />
   <Project Path="Tools/Ttl/ZZMI_Hub.Tools.Ttl.csproj" />
+  <Project Path="ZZMI-Hub/ZZMI-Hub.csproj" />
 </Solution>
