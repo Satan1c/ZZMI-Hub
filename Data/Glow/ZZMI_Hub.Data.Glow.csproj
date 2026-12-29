@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Which glow slot (ps-tN) each character, component and part reads, as ZZMI's SlotFix lists them.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Mods\ZZMI_Hub.Core.Mods.csproj" />
+		<ProjectReference Include="..\..\Core\Settings\ZZMI_Hub.Core.Settings.csproj" />
+		<ProjectReference Include="..\FixerData\ZZMI_Hub.Data.FixerData.csproj" />
+	</ItemGroup>
+
+</Project>
