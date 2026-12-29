@@ -1,0 +1,406 @@
+{
+	"schema": 1,
+	"generated": "2024-06-01T10:30:00+00:00",
+	"source": "github:owner/assets@0123456; lods github:owner/lods@89abcde",
+	"characters": [
+		{
+			"name": "Rhea",
+			"versions": [
+				{
+					"index": 0,
+					"date": "2024-01-15",
+					"components": [
+						{
+							"name": "Hair",
+							"ib": "a0a00001",
+							"position": "a0a00002",
+							"blend": "a0a00003",
+							"texcoord": "a0a00004",
+							"draw": "a0a00005",
+							"parts": [
+								{
+									"class": "A",
+									"classified": true,
+									"firstIndex": 0,
+									"indexCount": 300,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00001"
+										},
+										{
+											"slot": "LightMap",
+											"extension": ".jpg",
+											"hash": "d0d00002"
+										}
+									]
+								},
+								{
+									"class": "B",
+									"classified": false,
+									"firstIndex": 300,
+									"indexCount": 120,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00003"
+										}
+									]
+								}
+							],
+							"layouts": {
+								"position": [
+									"POSITION0:R32G32B32_FLOAT",
+									"NORMAL0:R32G32B32_FLOAT",
+									"TANGENT0:R32G32B32A32_FLOAT"
+								],
+								"blend": [
+									"BLENDWEIGHTS0:R32G32B32A32_FLOAT",
+									"BLENDINDICES0:R32G32B32A32_UINT"
+								],
+								"texcoord": [
+									"COLOR0:R8G8B8A8_UNORM",
+									"TEXCOORD0:R16G16_FLOAT"
+								]
+							}
+						},
+						{
+							"name": "Face",
+							"ib": "fa000001",
+							"texcoord": "fa000004",
+							"parts": [
+								{
+									"class": "A",
+									"classified": true,
+									"firstIndex": 0,
+									"indexCount": 90,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00004"
+										}
+									]
+								},
+								{
+									"class": "B",
+									"classified": true,
+									"firstIndex": 90,
+									"indexCount": 30,
+									"textures": []
+								},
+								{
+									"class": "C",
+									"classified": true,
+									"firstIndex": 120,
+									"textures": []
+								}
+							],
+							"layouts": {
+								"position": [],
+								"blend": [],
+								"texcoord": [
+									"COLOR0:R8G8B8A8_UNORM",
+									"TEXCOORD0:R16G16_FLOAT"
+								]
+							}
+						}
+					]
+				},
+				{
+					"index": 1,
+					"date": "2024-05-20",
+					"components": [
+						{
+							"name": "Hair",
+							"ib": "a1a10001",
+							"position": "a1a10002",
+							"blend": "a1a10003",
+							"texcoord": "a1a10004",
+							"draw": "a1a10005",
+							"parts": [
+								{
+									"class": "A",
+									"classified": true,
+									"firstIndex": 0,
+									"indexCount": 300,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00001"
+										},
+										{
+											"slot": "NormalMap",
+											"extension": ".dds",
+											"hash": "d0d00005"
+										}
+									]
+								}
+							],
+							"layouts": {
+								"position": [
+									"POSITION0:R32G32B32_FLOAT",
+									"NORMAL0:R32G32B32_FLOAT",
+									"TANGENT0:R32G32B32A32_FLOAT"
+								],
+								"blend": [
+									"BLENDWEIGHTS0:R32G32B32A32_FLOAT",
+									"BLENDINDICES0:R32G32B32A32_UINT"
+								],
+								"texcoord": [
+									"COLOR0:R8G8B8A8_UNORM",
+									"TEXCOORD0:R32G32_FLOAT",
+									"TEXCOORD1:R32G32_FLOAT"
+								]
+							}
+						},
+						{
+							"name": "Sleeves",
+							"ib": "b1b10001",
+							"position": "b1b10002",
+							"blend": "b1b10003",
+							"texcoord": "b1b10004",
+							"draw": "b1b10005",
+							"parts": [
+								{
+									"class": "A",
+									"classified": false,
+									"firstIndex": 0,
+									"indexCount": 120,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00003"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Face",
+							"ib": "fa000001",
+							"texcoord": "fa000014",
+							"parts": [
+								{
+									"class": "A",
+									"classified": true,
+									"firstIndex": 0,
+									"indexCount": 90,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00004"
+										}
+									]
+								},
+								{
+									"class": "B",
+									"classified": true,
+									"firstIndex": 90,
+									"indexCount": 30,
+									"textures": []
+								},
+								{
+									"class": "C",
+									"classified": true,
+									"firstIndex": 120,
+									"textures": []
+								}
+							]
+						}
+					]
+				}
+			],
+			"transitions": [
+				{
+					"from": 0,
+					"to": 1,
+					"components": [
+						{
+							"from": "Hair",
+							"targets": [
+								{
+									"component": "Hair",
+									"bones": {
+										"0": {
+											"to": 0,
+											"share": 1
+										},
+										"1": {
+											"to": 3,
+											"share": 0.625
+										}
+									},
+									"parts": [
+										{
+											"from": "A",
+											"to": "A",
+											"vertices": 410
+										}
+									]
+								},
+								{
+									"component": "Sleeves",
+									"bones": {
+										"1": {
+											"to": 0,
+											"share": 0.375
+										}
+									},
+									"parts": [
+										{
+											"from": "A",
+											"to": "A",
+											"vertices": 12
+										},
+										{
+											"from": "B",
+											"to": "A",
+											"vertices": 90
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"lods": [
+				{
+					"level": 1,
+					"components": [
+						{
+							"name": "Hair",
+							"ib": "c1c10001",
+							"position": "c1c10002",
+							"blend": "c1c10003",
+							"texcoord": "c1c10004",
+							"draw": "c1c10005",
+							"parts": [
+								{
+									"class": "A",
+									"classified": true,
+									"firstIndex": 0,
+									"indexCount": 150,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00001"
+										}
+									]
+								}
+							],
+							"rotation": {
+								"x": -90
+							},
+							"offset": {
+								"y": 1.5,
+								"z": -0.25
+							},
+							"boneRemap": {
+								"3": [
+									{
+										"to": 0,
+										"share": 0.75
+									},
+									{
+										"to": 1,
+										"share": 0.25
+									}
+								],
+								"4": [
+									{
+										"to": 1,
+										"share": 1
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"level": 2,
+					"components": [
+						{
+							"name": "Hair",
+							"ib": "c2c20001",
+							"position": "c2c20002",
+							"blend": "c2c20003",
+							"texcoord": "c2c20004",
+							"draw": "c2c20005",
+							"parts": [
+								{
+									"class": "A",
+									"classified": true,
+									"firstIndex": 0,
+									"indexCount": 60,
+									"textures": []
+								}
+							]
+						}
+					]
+				}
+			],
+			"textures": {
+				"Face": {
+					"d0d00004": {
+						"format": "BC7_UNORM_SRGB"
+					}
+				},
+				"Hair": {
+					"d0d00001": {
+						"dhash": "aa79f0b24de8707d",
+						"format": "BC7_UNORM_SRGB"
+					},
+					"d0d00005": {
+						"dhash": "000000000000001f"
+					}
+				}
+			}
+		},
+		{
+			"name": "Orion",
+			"versions": [
+				{
+					"index": 0,
+					"date": "2024-02-29",
+					"components": [
+						{
+							"name": "Body",
+							"ib": "0e0e0001",
+							"position": "0e0e0002",
+							"blend": "0e0e0003",
+							"parts": [
+								{
+									"class": "A",
+									"classified": true,
+									"firstIndex": 0,
+									"indexCount": 600,
+									"textures": [
+										{
+											"slot": "Diffuse",
+											"extension": ".dds",
+											"hash": "d0d00004"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"transitions": [],
+			"lods": [],
+			"textures": {}
+		}
+	],
+	"sharedHashes": [
+		"d0d00004"
+	]
+}
