@@ -1,0 +1,336 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  handover:
+    name: Create hand-over draft
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    outputs:
+      tag: ${{ steps.create.outputs.tag }}
+    steps:
+      - name: Checkout
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/checkout@v7
+
+      - name: Check the tag matches the project version
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          source scripts/common.sh
+          project="$(read_version)"
+          if [ "$TAG" != "v$project" ]; then
+            echo "::error::Tag $TAG, Directory.Build.props $project: make them match"
+            exit 1
+          fi
+
+      - name: Check the keys that updates are signed with
+        if: startsWith(github.ref, 'refs/tags/')
+        run: bash .github/scripts/check_update_keys.sh
+
+      - name: Create draft
+        id: create
+        run: |
+          tag="handover-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh release create "$tag" --draft --title "$tag" --notes "Hand-over between the jobs of run $GITHUB_RUN_ID."
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Test and build ${{ matrix.name }}
+    needs: handover
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.handover.result == 'success') }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HANDOVER: ${{ needs.handover.outputs.tag }}
+    # One for each leg, because outputs of the same name would overwrite each other.
+    outputs:
+      files-win-x64: ${{ steps.checksums.outputs.files-win-x64 }}
+      files-linux-x64: ${{ steps.checksums.outputs.files-linux-x64 }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-latest
+            rid: win-x64
+            library: zzmi_hub.dll
+            python: python
+            binary: ZZMI-Hub.exe
+            asset: ZZMI-Hub-win-x64.exe
+
+          - name: Linux x64
+            runner: ubuntu-26.04
+            rid: linux-x64
+            library: zzmi_hub.so
+            python: python3
+            binary: ZZMI-Hub
+            asset: ZZMI-Hub-linux-x64
+            coverage: true
+
+          # macOS legs disabled to save runner minutes; re-enable for final releases
+          # - name: macOS Intel
+          #   runner: macos-26-intel
+          #   rid: osx-x64
+          #   library: zzmi_hub.dylib
+          #   python: python3
+          #   binary: ZZMI-Hub
+          #   asset: ZZMI-Hub-macos-x64
+
+          # - name: macOS Apple Silicon
+          #   runner: macos-latest
+          #   rid: osx-arm64
+          #   library: zzmi_hub.dylib
+          #   python: python3
+          #   binary: ZZMI-Hub
+          #   asset: ZZMI-Hub-macos-arm64
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('global.json', '**/Directory.Build.props', '**/Directory.Packages.props', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build
+        shell: bash
+        run: make build
+
+      - name: Test
+        timeout-minutes: 20
+        shell: bash
+        run: make test COVERAGE=${{ matrix.coverage && 'yes' || '' }}
+
+      - name: Check line coverage
+        if: matrix.coverage
+        shell: bash
+        run: |
+          python3 .github/scripts/coverage.py build/coverage/coverage.cobertura.*.xml --floor 85 \
+            --override ZZMI-Hub-GUI=0 \
+            --override zzmi_hub=77 \
+            --override ZZMI_Hub.Core.Processes=68
+
+      - name: Publish Native AOT
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: make publish APP=cli RID="${{ matrix.rid }}"
+
+      - name: Start the command-line app
+        if: github.event_name != 'pull_request'
+        timeout-minutes: 5
+        shell: bash
+        env:
+          ZZMI_HUB_HOME: ${{ runner.temp }}/hub-cli
+        run: bash .github/scripts/check_cli.sh "build/publish/${{ matrix.binary }}"
+
+      - name: Hand over the command-line app
+        if: github.event_name != 'pull_request' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp "build/publish/${{ matrix.binary }}" "dist/${{ matrix.asset }}"
+          chmod +x "dist/${{ matrix.asset }}"
+
+      # Native library disabled for now; re-enable for final releases
+      # - name: Publish native library
+      #   if: github.event_name != 'pull_request'
+      #   shell: bash
+      #   run: |
+      #     set -euo pipefail
+      #     make publish APP=native RID="${{ matrix.rid }}"
+      #     extension="${{ matrix.library }}"
+      #     cp "build/native/${{ matrix.library }}" "dist/zzmi_hub-${{ matrix.rid }}.${extension##*.}"
+
+      - name: Publish desktop app
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: make dist-app RID="${{ matrix.rid }}"
+
+      - name: Start the desktop app
+        if: github.event_name != 'pull_request' && runner.os == 'Windows'
+        timeout-minutes: 5
+        shell: pwsh
+        env:
+          ZZMI_HUB_HOME: ${{ runner.temp }}/hub-gui
+        run: .github/scripts/check_gui.ps1 build/gui/ZZMI-Hub-GUI.exe
+
+      # Native library disabled for now; re-enable for final releases
+      # - name: Smoke-test native library
+      #   if: github.event_name != 'pull_request'
+      #   shell: bash
+      #   run: ${{ matrix.python }} .github/scripts/native_smoke.py "build/native/${{ matrix.library }}"
+
+      - name: Hand over the checksums
+        id: checksums
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: bash .github/scripts/write_checksums.sh "files-${{ matrix.rid }}" dist/*
+
+      - name: Upload binaries
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: gh release upload "$HANDOVER" dist/* --clobber
+
+  fixer-data:
+    name: Generate fixer data
+    needs: [handover, build]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HANDOVER: ${{ needs.handover.outputs.tag }}
+    outputs:
+      branch: ${{ steps.generate.outputs.branch }}
+      assets: ${{ steps.generate.outputs.assets }}
+      lods: ${{ steps.generate.outputs.lods }}
+      files: ${{ steps.checksums.outputs.files }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download Linux binary
+        run: gh release download "$HANDOVER" --pattern ZZMI-Hub-linux-x64 --dir bin
+
+      - name: Check the Linux binary
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.files-linux-x64 }}
+        run: bash .github/scripts/check_checksums.sh bin
+
+      - name: Generate
+        id: generate
+        run: |
+          chmod +x bin/ZZMI-Hub-linux-x64
+          make dist-data CLI=bin/ZZMI-Hub-linux-x64
+          {
+            echo "branch=$(git -C build/assets branch --show-current)"
+            echo "assets=$(git -C build/assets rev-parse --short HEAD)"
+            echo "lods=$(git -C build/lods rev-parse --short HEAD)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Hand over the checksum
+        id: checksums
+        run: bash .github/scripts/write_checksums.sh files dist/ZZMI-FixerData.bin
+
+      - name: Upload fixer data
+        run: gh release upload "$HANDOVER" dist/ZZMI-FixerData.bin --clobber
+
+  release:
+    name: Draft GitHub Release
+    needs: [handover, build, fixer-data]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      HANDOVER: ${{ needs.handover.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Package the default theme
+        id: theme
+        run: |
+          make dist-theme
+          bash .github/scripts/write_checksums.sh files dist/*
+
+      - name: Download binaries and data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$HANDOVER" --pattern 'ZZMI-*' --dir dist
+
+      # CLI builds not shipped for now; re-enable for final releases
+      - name: Drop CLI builds
+        run: rm -f dist/ZZMI-Hub-win-x64.exe dist/ZZMI-Hub-linux-x64
+
+      # Native library disabled for now; re-enable for final releases
+      # cp Native/include/zzmi_hub.h dist/
+
+      - name: List the release files
+        env:
+          CHECKSUMS: |
+            ${{ needs.build.outputs.files-win-x64 }}
+            ${{ needs.build.outputs.files-linux-x64 }}
+            ${{ needs.fixer-data.outputs.files }}
+            ${{ steps.theme.outputs.files }}
+        run: bash .github/scripts/list_release_files.sh dist
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSETS_BRANCH: ${{ needs.fixer-data.outputs.branch }}
+          ASSETS: ${{ needs.fixer-data.outputs.assets }}
+          LODS: ${{ needs.fixer-data.outputs.lods }}
+        run: |
+          notes="$RUNNER_TEMP/notes.md"
+          # The list tells a missing release from a failed request, which gh release view does not.
+          release=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == env.TAG) | .id')
+          body=""
+          [ -z "$release" ] || body=$(gh release view "$TAG" --json body --jq .body)
+
+          changes=$(awk '/^## / { on = /^## Changes/; next } on && NF { started = 1 } on && started' <<< "$body")
+          sed "s/{assets}/$ASSETS/g; s/{lods}/$LODS/g" .github/release-notes.md \
+            | CHANGES="$changes" awk '/^## Downloads/ && ENVIRON["CHANGES"] != "" { print ENVIRON["CHANGES"]; print "" } { print }' > "$notes"
+          {
+            awk '/^## Checksums/ { exit } /^$/ { blanks++; next } { for (; blanks > 0; blanks--) print ""; print }' "$notes" \
+              | sed -E "s|(generated from \[ZZ-Model-Importer-Assets\]\(https://github\.com/Satan1c/ZZ-Model-Importer-Assets\)) at \`[0-9a-f]+(\`, with LoD meshes from \[LoDs\]\(https://github\.com/xardas228/LoDs\) at \`)[0-9a-f]+|\1 on branch \`$ASSETS_BRANCH\` at \`$ASSETS\2$LODS|"
+            echo
+            bash .github/scripts/release_checksums.sh dist $(ls dist)
+          } > "$notes.new"
+          mv "$notes.new" "$notes"
+          if [ -n "$release" ]; then
+            gh release edit "$TAG" --notes-file "$notes" --draft
+            bash .github/scripts/remove_stale_files.sh "$TAG"
+          else
+            gh release create "$TAG" --verify-tag --draft --notes-file "$notes"
+          fi
+          bash .github/scripts/release_upload.sh "$TAG" dist/*
+
+  cleanup:
+    name: Delete hand-over draft
+    needs: [handover, build, fixer-data, release]
+    if: always() && needs.handover.outputs.tag != ''
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HANDOVER: ${{ needs.handover.outputs.tag }}
+    steps:
+      - name: Delete draft
+        run: gh release delete "$HANDOVER" --yes

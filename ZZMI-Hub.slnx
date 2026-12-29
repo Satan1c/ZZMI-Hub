@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/scripts/">
+    <File Path="scripts/tester-build.sh" />
+  </Folder>
   <Project Path="Core/Buffers/ZZMI_Hub.Core.Buffers.csproj" />
   <Project Path="Core/Files/ZZMI_Hub.Core.Files.csproj" />
   <Project Path="Core/Git/ZZMI_Hub.Core.Git.csproj" />
