@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>What ZZMI-Hub reports, as codes and values rather than text; front ends put them into words.</Description>
+	</PropertyGroup>
+
+</Project>
