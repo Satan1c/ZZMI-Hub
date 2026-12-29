@@ -1,0 +1,29 @@
+{
+	"image": "street.png",
+	"regions": {
+		"stripes": {
+			"x": 0,
+			"y": 0,
+			"width": 22,
+			"height": 22
+		},
+		"dots": {
+			"x": 24,
+			"y": 0,
+			"width": 9,
+			"height": 9
+		},
+		"hazard": {
+			"x": 36,
+			"y": 0,
+			"width": 28,
+			"height": 28
+		},
+		"perforation": {
+			"x": 0,
+			"y": 29,
+			"width": 18,
+			"height": 6
+		}
+	}
+}

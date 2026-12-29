@@ -1,0 +1,16 @@
+// Outlines, corners, the panel notch, tag slant and the hard shadow under buttons.
+{
+	// Shape
+	// Outline width in px. Takes 0 to 8.
+	"outline": 1,
+	// Corner radius of panels and cards in px. Takes 0 to 40.
+	"radius": 8,
+	// Buttons, tabs and tools as fully rounded pills. Takes true or false.
+	"pills": false,
+	// The cut-off top-right corner of the tools panel in px. Takes 0 to 48.
+	"notch": 0,
+	// Skew of section tags in degrees. Takes -30 to 30.
+	"slant": 0,
+	// Drop of the hard shadow under buttons in px; 0 for flat. Takes 0 to 12.
+	"shadow": 0
+}

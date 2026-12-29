@@ -1,0 +1,26 @@
+{
+	"format": 1,
+	"id": "street",
+	"name": "Street",
+	"version": "1.0.0",
+	"author": "ZZMI-Hub",
+	"description": "Ink outlines, chunky pills and hard shadows; lime acts, yellow selects, red warns.",
+	"fonts": [
+		"fonts/Rubik-Medium.ttf",
+		"fonts/Rubik-Bold.ttf",
+		"fonts/Rubik-ExtraBold.ttf",
+		"fonts/BarlowCondensed-ExtraBoldItalic.ttf",
+		"fonts/JetBrainsMono-Medium.ttf",
+		"fonts/JetBrainsMono-Bold.ttf"
+	],
+	"atlases": {
+		"street": "textures/street.atlas.json"
+	},
+	"modules": {
+		"colors": "colors.json",
+		"fonts": "fonts.json",
+		"shape": "shape.json",
+		"textures": "textures.json",
+		"motion": "motion.json"
+	}
+}

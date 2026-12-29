@@ -1,0 +1,43 @@
+// The built-in look, written out in full. Copy this folder under a new id to start a theme, then change
+// what you like and delete what you do not change. ZZMI-Hub rewrites this one when it updates.
+{
+	// The theme format; ZZMI-Hub lists themes in other formats but cannot use them.
+	"format": 1,
+
+	// Lower-case letters, digits, '-' and '_', matching the folder's name; "plain" is kept for this one.
+	"id": "plain",
+	"name": "Plain",
+	"version": "1.0.0",
+	"author": "ZZMI-Hub",
+	"description": "The built-in look: every value a theme can set, at its default.",
+
+	// "theme" is chosen as the look; an "overlay" is stacked over it and brings only its own values,
+	// so "extends" is ignored.
+	"kind": "theme",
+
+	// A theme to start from, so this one only writes what it changes; null for this built-in look.
+	"extends": null,
+
+	// Font files the theme brings, such as "fonts/Rubik-Bold.ttf"; roles and elements name their families.
+	"fonts": [],
+
+	// Texture atlases by name, such as "mine": "textures/mine.atlas.json", each naming its image and regions:
+	// { "image": "mine.png", "regions": { "stripes": { "x": 0, "y": 0, "width": 22, "height": 22 } } }
+	// Textures then pick a region as "mine:stripes".
+	"atlases": {},
+
+	// Module files; a theme lists only the ones it has.
+	"modules": {
+		"colors": "colors.json",
+		"fonts": "fonts.json",
+		"shape": "shape.json",
+		"textures": "textures.json",
+		"motion": "motion.json",
+		"metrics": "metrics.json"
+	},
+
+	// Switches a person can turn on; each one's modules apply right after this theme's own, in this order:
+	// { "id": "high-contrast", "name": "High contrast", "description": "Stronger text", "default": false,
+	//   "modules": { "colors": "high-contrast.colors.json" } }
+	"options": []
+}

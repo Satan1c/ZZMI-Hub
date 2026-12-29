@@ -1,0 +1,338 @@
+// Fonts: seven roles, then every place text appears, each following its role unless it says otherwise.
+{
+	// Fonts: The wordmark
+	// Family; the app's own font when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"role.display.family": null,
+	// Weight; 400 is regular, 700 bold. Takes 100 to 950.
+	"role.display.weight": 700,
+	// Italic. Takes true or false.
+	"role.display.italic": false,
+	// Capitals. Takes true or false.
+	"role.display.upper": false,
+	// Shift of text in small boxes in px; positive moves it down. Takes -4 to 4.
+	"role.display.shift": 2,
+
+	// Fonts: Page and section titles
+	// Family; the app's own font when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"role.title.family": null,
+	// Weight; 400 is regular, 700 bold. Takes 100 to 950.
+	"role.title.weight": 700,
+	// Italic. Takes true or false.
+	"role.title.italic": false,
+	// Capitals. Takes true or false.
+	"role.title.upper": false,
+	// Shift of text in small boxes in px; positive moves it down. Takes -4 to 4.
+	"role.title.shift": 2,
+
+	// Fonts: Headings in panels
+	// Family; the app's own font when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"role.heading.family": null,
+	// Weight; 400 is regular, 700 bold. Takes 100 to 950.
+	"role.heading.weight": 700,
+	// Italic. Takes true or false.
+	"role.heading.italic": false,
+	// Capitals. Takes true or false.
+	"role.heading.upper": false,
+	// Shift of text in small boxes in px; positive moves it down. Takes -4 to 4.
+	"role.heading.shift": 1,
+
+	// Fonts: Everything you read
+	// Family; the app's own font when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"role.body.family": null,
+	// Weight; 400 is regular, 700 bold. Takes 100 to 950.
+	"role.body.weight": 400,
+	// Italic. Takes true or false.
+	"role.body.italic": false,
+	// Capitals. Takes true or false.
+	"role.body.upper": false,
+	// Shift of text in small boxes in px; positive moves it down. Takes -4 to 4.
+	"role.body.shift": 1,
+
+	// Fonts: Small labels above fields
+	// Family; the app's own font when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"role.label.family": null,
+	// Weight; 400 is regular, 700 bold. Takes 100 to 950.
+	"role.label.weight": 700,
+	// Italic. Takes true or false.
+	"role.label.italic": false,
+	// Capitals. Takes true or false.
+	"role.label.upper": false,
+	// Shift of text in small boxes in px; positive moves it down. Takes -4 to 4.
+	"role.label.shift": 1,
+
+	// Fonts: Buttons, tabs and tools
+	// Family; the app's own font when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"role.button.family": null,
+	// Weight; 400 is regular, 700 bold. Takes 100 to 950.
+	"role.button.weight": 700,
+	// Italic. Takes true or false.
+	"role.button.italic": false,
+	// Capitals. Takes true or false.
+	"role.button.upper": false,
+	// Shift of text in small boxes in px; positive moves it down. Takes -4 to 4.
+	"role.button.shift": 1,
+
+	// Fonts: Hashes, paths and counters
+	// Family; the app's own font when empty. Takes a family name, or several separated by commas.
+	"role.mono.family": "Cascadia Mono, Consolas, DejaVu Sans Mono, Menlo",
+	// Weight; 400 is regular, 700 bold. Takes 100 to 950.
+	"role.mono.weight": 400,
+	// Italic. Takes true or false.
+	"role.mono.italic": false,
+	// Capitals. Takes true or false.
+	"role.mono.upper": false,
+	// Shift of text in small boxes in px; positive moves it down. Takes -4 to 4.
+	"role.mono.shift": 1,
+
+	// Text: The ZZMI·HUB wordmark
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.wordmark.role": "display",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.wordmark.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.wordmark.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.wordmark.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.wordmark.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.wordmark.size": 26,
+
+	// Text: Page titles: Run report, Analysis, Settings
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.pageTitle.role": "title",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.pageTitle.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.pageTitle.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.pageTitle.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.pageTitle.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.pageTitle.size": 44,
+
+	// Text: Section titles: Presets, Tools, Themes
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.sectionTitle.role": "title",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.sectionTitle.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.sectionTitle.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.sectionTitle.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.sectionTitle.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.sectionTitle.size": 26,
+
+	// Text: The numbers on section tags
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.sectionNumber.role": "title",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.sectionNumber.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.sectionNumber.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.sectionNumber.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.sectionNumber.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.sectionNumber.size": 16,
+
+	// Text: Headings inside panels and cards
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.heading.role": "heading",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.heading.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.heading.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.heading.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.heading.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.heading.size": 16,
+
+	// Text: Everything else you read
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.body.role": "body",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.body.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.body.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.body.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.body.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.body.size": 14,
+
+	// Text: Small hints under controls
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.hint.role": "body",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.hint.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.hint.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.hint.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.hint.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.hint.size": 13,
+
+	// Text: Labels next to fields and chips
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.label.role": "label",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.label.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.label.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.label.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.label.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.label.size": 12,
+
+	// Text: Buttons
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.button.role": "button",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.button.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.button.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.button.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.button.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.button.size": 14,
+
+	// Text: Tool pills
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.tool.role": "button",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.tool.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.tool.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.tool.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.tool.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.tool.size": 14,
+
+	// Text: Page and view pills
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.tab.role": "button",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.tab.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.tab.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.tab.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.tab.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.tab.size": 14,
+
+	// Text: Badges: levels and counts
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.badge.role": "label",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.badge.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.badge.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.badge.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.badge.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.badge.size": 11,
+
+	// Text: Stuck-on notes, such as an empty page's
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.sticker.role": "button",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.sticker.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.sticker.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.sticker.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.sticker.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.sticker.size": 15,
+
+	// Text: Tooltips
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.tooltip.role": "body",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.tooltip.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.tooltip.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.tooltip.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.tooltip.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.tooltip.size": 13,
+
+	// Text: Text boxes and dropdowns
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.field.role": "body",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.field.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.field.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.field.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.field.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.field.size": 14,
+
+	// Text: The path box
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.path.role": "mono",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.path.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.path.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.path.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.path.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.path.size": 14,
+
+	// Text: File names, steps, versions and counters
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.code.role": "mono",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.code.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.code.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.code.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.code.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.code.size": 13,
+
+	// Text: The status line
+	// The role it takes its font from. Takes one of display, title, heading, body, label, button, mono.
+	"element.status.role": "body",
+	// Family; the role's when empty. Takes a family name, or several separated by commas; null or empty for the default.
+	"element.status.family": null,
+	// Weight; the role's when empty. Takes 100 to 950, or null.
+	"element.status.weight": null,
+	// Italic; the role's when empty. Takes true, false or null.
+	"element.status.italic": null,
+	// Capitals; the role's when empty. Takes true, false or null.
+	"element.status.upper": null,
+	// Size in px. Takes 6 to 96.
+	"element.status.size": 14
+}

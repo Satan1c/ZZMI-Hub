@@ -1,0 +1,20 @@
+// Spacing, control heights and the tool grid.
+{
+	// Spacing
+	// Space around and between the main panels, in px. Takes 0 to 64.
+	"gap": 20,
+	// Space inside panels and cards, in px. Takes 0 to 64.
+	"panelPadding": 18,
+
+	// Sizes
+	// Height of buttons and fields, in px. Takes 24 to 80.
+	"controlHeight": 40,
+	// Height of the Run, Analyze and Restore buttons, in px. Takes 24 to 96.
+	"bigControlHeight": 52,
+	// Height of small buttons, in px. Takes 20 to 64.
+	"smallControlHeight": 32,
+	// Height of tool pills, in px. Takes 24 to 96.
+	"toolHeight": 44,
+	// Columns of tool pills. Takes 1 to 4.
+	"toolColumns": 2
+}

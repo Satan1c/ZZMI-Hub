@@ -1,0 +1,12 @@
+// Images tiled over a colour; the manifest's atlases hold them.
+{
+	// Textures
+	// Tiled over the ground colour, behind everything. Takes none, an image file in the theme, or atlas:region.
+	"ground": "none",
+	// Tiled over the surface colour of the report panel. Takes none, an image file in the theme, or atlas:region.
+	"panel": "none",
+	// The edge above and below the presets, which then sit on a dark strip; a plain row of buttons when none. Takes none, an image file in the theme, or atlas:region.
+	"presets": "none",
+	// Tiled over the select colour, crawling while the app works; a plain progress bar when none. Takes none, an image file in the theme, or atlas:region.
+	"busy": "none"
+}

@@ -1,0 +1,16 @@
+// How buttons lift and sink, how the busy bar crawls, tooltip delay and tilts.
+{
+	// Motion
+	// How far buttons rise on hover, in px. Takes 0 to 12.
+	"lift": 3,
+	// How far buttons sink when pressed, in px. Takes 0 to 12.
+	"press": 3,
+	// Time the busy texture takes to crawl one tile, in ms; 0 to keep it still. Takes 0 to 10000.
+	"busyCrawl": 600,
+	// Wait before a tooltip shows, in ms. Takes 0 to 3000.
+	"tooltipDelay": 1000,
+	// Tilt of the wordmark in degrees. Takes -15 to 15.
+	"wordmarkTilt": 0,
+	// Tilt of stuck-on notes in degrees. Takes -15 to 15.
+	"stickerTilt": 0
+}

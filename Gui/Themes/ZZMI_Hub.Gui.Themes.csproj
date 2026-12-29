@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Themes as files: their format, installing them from a .zip, and getting the default one on first run. Free of any UI framework.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Packs\ZZMI_Hub.Core.Packs.csproj" />
+		<ProjectReference Include="..\..\Core\Settings\ZZMI_Hub.Core.Settings.csproj" />
+	</ItemGroup>
+
+</Project>

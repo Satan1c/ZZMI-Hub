@@ -1,0 +1,50 @@
+// Colours of surfaces, text and accents.
+{
+	// Colours
+	// Behind everything. Takes #RRGGBB or #AARRGGBB.
+	"ground": "#1E1F22",
+	// Panels and bars. Takes #RRGGBB or #AARRGGBB.
+	"surface": "#2B2D31",
+	// Cards, inputs and list rows. Takes #RRGGBB or #AARRGGBB.
+	"raised": "#383A40",
+	// Outlines and hard shadows. Takes #RRGGBB or #AARRGGBB.
+	"ink": "#111214",
+	// Light notes and tooltips. Takes #RRGGBB or #AARRGGBB.
+	"paper": "#E3E5E8",
+	// Text. Takes #RRGGBB or #AARRGGBB.
+	"text": "#F2F3F5",
+	// Secondary text. Takes #RRGGBB or #AARRGGBB.
+	"textDim": "#B5BAC1",
+	// Hints and placeholders. Takes #RRGGBB or #AARRGGBB.
+	"textFaint": "#949BA4",
+	// Primary actions and changes. Takes #RRGGBB or #AARRGGBB.
+	"act": "#7CB7FF",
+	// The chosen tab, tool or preset; warnings. Takes #RRGGBB or #AARRGGBB.
+	"select": "#F0C674",
+	// Errors and destructive actions. Takes #RRGGBB or #AARRGGBB.
+	"alert": "#F28B82",
+	// Focus rings. Takes #RRGGBB or #AARRGGBB.
+	"focus": "#8AB4F8",
+	// Rare highlights. Takes #RRGGBB or #AARRGGBB.
+	"pop": "#C58AF9",
+	// Disabled fills. Takes #RRGGBB or #AARRGGBB.
+	"off": "#4E5058",
+	// Text on accent and paper fills. Takes #RRGGBB or #AARRGGBB.
+	"onAccent": "#111214",
+	// Section headers in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codeSection": "#E5C07B",
+	// Kind prefixes of section names in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codePrefix": "#D19A66",
+	// Keys in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codeKey": "#7CB7FF",
+	// Plain values in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codeValue": "#E3E5E8",
+	// Resource names in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codeReference": "#C58AF9",
+	// Variables in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codeVariable": "#56B6C2",
+	// Numbers and hashes in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codeNumber": "#98C379",
+	// Comments in shown .ini code. Takes #RRGGBB or #AARRGGBB.
+	"codeComment": "#8B919C"
+}

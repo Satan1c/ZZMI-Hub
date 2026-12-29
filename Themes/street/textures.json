@@ -1,0 +1,6 @@
+{
+	"ground": "street:stripes",
+	"panel": "street:dots",
+	"busy": "street:hazard",
+	"presets": "street:perforation"
+}
