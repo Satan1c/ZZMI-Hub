@@ -12,4 +12,5 @@
   <Project Path="Core/Textures/ZZMI_Hub.Core.Textures.csproj" />
   <Project Path="Core/Updates/ZZMI_Hub.Core.Updates.csproj" />
   <Project Path="Tests/SampleProgram/ZZMI_Hub.Tests.SampleProgram.csproj" />
+  <Project Path="Text/ZZMI_Hub.Text.csproj" />
 </Solution>

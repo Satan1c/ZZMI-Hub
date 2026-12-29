@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Words ZZMI-Hub's message codes: English built in, other languages read from folders of CSV files.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Core\Messages\ZZMI_Hub.Core.Messages.csproj" />
+		<ProjectReference Include="..\Core\Packs\ZZMI_Hub.Core.Packs.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="en\messages.csv" LogicalName="en/messages.csv" />
+	</ItemGroup>
+
+</Project>
