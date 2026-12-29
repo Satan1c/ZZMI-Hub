@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Loads a mod folder once and runs fix steps over it as a pipeline.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Ini\ZZMI_Hub.Core.Ini.csproj" />
+		<ProjectReference Include="..\Buffers\ZZMI_Hub.Core.Buffers.csproj" />
+		<ProjectReference Include="..\Files\ZZMI_Hub.Core.Files.csproj" />
+	</ItemGroup>
+
+</Project>
