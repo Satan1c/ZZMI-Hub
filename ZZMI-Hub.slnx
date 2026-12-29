@@ -7,4 +7,6 @@
   <Project Path="Core/Processes/ZZMI_Hub.Core.Processes.csproj" />
   <Project Path="Core/Settings/ZZMI_Hub.Core.Settings.csproj" />
   <Project Path="Core/Textures/ZZMI_Hub.Core.Textures.csproj" />
+  <Project Path="Core/Updates/ZZMI_Hub.Core.Updates.csproj" />
+  <Project Path="Tests/SampleProgram/ZZMI_Hub.Tests.SampleProgram.csproj" />
 </Solution>

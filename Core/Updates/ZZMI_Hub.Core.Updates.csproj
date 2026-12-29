@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Finds a newer released version of the desktop app, downloads it and puts it in the place of the running program.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Files\ZZMI_Hub.Core.Files.csproj" />
+		<ProjectReference Include="..\Messages\ZZMI_Hub.Core.Messages.csproj" />
+		<ProjectReference Include="..\Settings\ZZMI_Hub.Core.Settings.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Keys\*.pem" LogicalName="Keys/%(Filename)%(Extension)" />
+	</ItemGroup>
+
+</Project>
