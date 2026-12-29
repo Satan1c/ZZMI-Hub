@@ -1,0 +1,14 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+TestResults/
+.idea/
+*.DotSettings.user
+dist/
+/build/
+scripts/build/
+scripts/*.7z
+scripts/*.zip
+.DS_Store

@@ -1,0 +1,6 @@
+# Raw string literals contain the line endings of their file, so text files keep LF on every system.
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+Tests/Mods/** -text
+Tests/Data/Files/** -text
