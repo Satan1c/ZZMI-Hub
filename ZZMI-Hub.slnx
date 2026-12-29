@@ -18,6 +18,7 @@
   <Project Path="Text/ZZMI_Hub.Text.csproj" />
   <Project Path="Tools/BlendRemapper/ZZMI_Hub.Tools.BlendRemapper.csproj" />
   <Project Path="Tools/ComponentSplitter/ZZMI_Hub.Tools.ComponentSplitter.csproj" />
+  <Project Path="Tools/DhashFilter/ZZMI_Hub.Tools.DhashFilter.csproj" />
   <Project Path="Tools/HashUpdater/ZZMI_Hub.Tools.HashUpdater.csproj" />
   <Project Path="Tools/IniRewriter/ZZMI_Hub.Tools.IniRewriter.csproj" />
   <Project Path="Tools/Inspector/ZZMI_Hub.Tools.Inspector.csproj" />

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Turns the texture lines of a mod into XXMI texture filters, which find the original texture by its dhash</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Shared\ZZMI_Hub.Tools.Shared.csproj" />
+	</ItemGroup>
+
+</Project>
