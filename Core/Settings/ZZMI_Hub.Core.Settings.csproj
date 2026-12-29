@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>The settings ZZMI-Hub remembers between runs, and its checked downloads from GitHub releases.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Files\ZZMI_Hub.Core.Files.csproj" />
+		<ProjectReference Include="..\Messages\ZZMI_Hub.Core.Messages.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="ZZMI_Hub.Core.Lsp" />
+	</ItemGroup>
+
+</Project>
