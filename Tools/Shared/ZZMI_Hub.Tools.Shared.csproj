@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>What every fixer needs to know about a mod: which character, component and game version it targets.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Mods\ZZMI_Hub.Core.Mods.csproj" />
+		<ProjectReference Include="..\..\Data\FixerData\ZZMI_Hub.Data.FixerData.csproj" />
+	</ItemGroup>
+
+</Project>
