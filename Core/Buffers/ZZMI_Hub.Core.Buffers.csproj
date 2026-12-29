@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Vertex and index buffer formats, layouts and conversion between them.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Messages\ZZMI_Hub.Core.Messages.csproj" />
+	</ItemGroup>
+
+</Project>
