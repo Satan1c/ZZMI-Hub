@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Ends the programs ZZMI-Hub starts, with everything they started, even when it exits first.</Description>
+	</PropertyGroup>
+
+</Project>

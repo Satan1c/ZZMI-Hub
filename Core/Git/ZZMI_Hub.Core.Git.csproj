@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Runs git without ever prompting, and checks the addresses it is given.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Messages\ZZMI_Hub.Core.Messages.csproj" />
+		<ProjectReference Include="..\Processes\ZZMI_Hub.Core.Processes.csproj" />
+	</ItemGroup>
+
+</Project>

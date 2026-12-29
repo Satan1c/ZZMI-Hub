@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="Core/Files/ZZMI_Hub.Core.Files.csproj" />
+  <Project Path="Core/Git/ZZMI_Hub.Core.Git.csproj" />
   <Project Path="Core/Messages/ZZMI_Hub.Core.Messages.csproj" />
+  <Project Path="Core/Processes/ZZMI_Hub.Core.Processes.csproj" />
 </Solution>

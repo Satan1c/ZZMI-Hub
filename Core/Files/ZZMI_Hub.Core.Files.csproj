@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Where ZZMI-Hub keeps its own files, and ways to change files that untrusted content cannot turn against the user's other ones.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Messages\ZZMI_Hub.Core.Messages.csproj" />
+	</ItemGroup>
+
+</Project>
