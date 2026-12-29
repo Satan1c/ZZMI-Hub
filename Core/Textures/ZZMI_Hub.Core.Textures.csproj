@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Tells texture slots apart from the texture itself: DDS reading, decoding, measurements and the rules that use them.</Description>
+	</PropertyGroup>
+
+</Project>
