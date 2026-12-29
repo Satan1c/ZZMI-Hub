@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Lints a mod .ini, repairs what is safe to repair and writes it back otherwise untouched.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Shared\ZZMI_Hub.Tools.Shared.csproj" />
+	</ItemGroup>
+
+</Project>
