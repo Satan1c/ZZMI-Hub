@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>Installs the xxmi-lang language server and sets editors up to use it.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Processes\ZZMI_Hub.Core.Processes.csproj" />
+		<ProjectReference Include="..\Settings\ZZMI_Hub.Core.Settings.csproj" />
+	</ItemGroup>
+
+</Project>
