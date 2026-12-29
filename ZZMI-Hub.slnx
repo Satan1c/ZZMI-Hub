@@ -23,5 +23,6 @@
   <Project Path="Tools/Inspector/ZZMI_Hub.Tools.Inspector.csproj" />
   <Project Path="Tools/LayoutConverter/ZZMI_Hub.Tools.LayoutConverter.csproj" />
   <Project Path="Tools/Shared/ZZMI_Hub.Tools.Shared.csproj" />
+  <Project Path="Tools/SlotFix/ZZMI_Hub.Tools.SlotFix.csproj" />
   <Project Path="Tools/TexcoordRemapper/ZZMI_Hub.Tools.TexcoordRemapper.csproj" />
 </Solution>
