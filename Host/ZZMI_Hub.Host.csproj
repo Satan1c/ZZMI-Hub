@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<Description>What a front end needs: the catalog of tools and a runner for any chain of them.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Core\Updates\ZZMI_Hub.Core.Updates.csproj" />
+		<ProjectReference Include="..\Tools\ComponentSplitter\ZZMI_Hub.Tools.ComponentSplitter.csproj" />
+		<ProjectReference Include="..\Tools\DhashFilter\ZZMI_Hub.Tools.DhashFilter.csproj" />
+		<ProjectReference Include="..\Tools\HashUpdater\ZZMI_Hub.Tools.HashUpdater.csproj" />
+		<ProjectReference Include="..\Tools\TexcoordRemapper\ZZMI_Hub.Tools.TexcoordRemapper.csproj" />
+		<ProjectReference Include="..\Tools\BlendRemapper\ZZMI_Hub.Tools.BlendRemapper.csproj" />
+		<ProjectReference Include="..\Tools\IniRewriter\ZZMI_Hub.Tools.IniRewriter.csproj" />
+		<ProjectReference Include="..\Tools\Inspector\ZZMI_Hub.Tools.Inspector.csproj" />
+		<ProjectReference Include="..\Tools\LayoutConverter\ZZMI_Hub.Tools.LayoutConverter.csproj" />
+		<ProjectReference Include="..\Tools\LodOverrides\ZZMI_Hub.Tools.LodOverrides.csproj" />
+		<ProjectReference Include="..\Tools\SlotFix\ZZMI_Hub.Tools.SlotFix.csproj" />
+		<ProjectReference Include="..\Tools\Ttl\ZZMI_Hub.Tools.Ttl.csproj" />
+	</ItemGroup>
+
+</Project>

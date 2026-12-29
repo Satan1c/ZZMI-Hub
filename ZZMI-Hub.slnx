@@ -14,6 +14,7 @@
   <Project Path="Data/FixerData/ZZMI_Hub.Data.FixerData.csproj" />
   <Project Path="Data/Generator/ZZMI_Hub.Data.Generator.csproj" />
   <Project Path="Data/Glow/ZZMI_Hub.Data.Glow.csproj" />
+  <Project Path="Host/ZZMI_Hub.Host.csproj" />
   <Project Path="Tests/SampleProgram/ZZMI_Hub.Tests.SampleProgram.csproj" />
   <Project Path="Text/ZZMI_Hub.Text.csproj" />
   <Project Path="Tools/BlendRemapper/ZZMI_Hub.Tools.BlendRemapper.csproj" />
