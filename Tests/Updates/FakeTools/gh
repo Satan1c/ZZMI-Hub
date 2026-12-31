@@ -18,10 +18,11 @@ case "$*" in
   "api --paginate repos/{owner}/{repo}/releases?per_page=100 --jq "*) cat published ;;
   "api repos/{owner}/{repo}/actions/workflows/release.yml/runs?event=push&branch=v1.0.1&per_page=100 --jq "*) cat runs ;;
   "api repos/{owner}/{repo}/actions/runs/7/jobs?per_page=100 --jq "*) cat jobs ;;
-  "api repos/{owner}/{repo}/actions/jobs/70/logs") cat log ;;
+  "api --allow-escape-sequences repos/{owner}/{repo}/actions/jobs/70/logs") cat log ;;
   "release download v1.0.1 --dir "*) cp -R assets "$5" ;;
   "release upload v1.0.1 "*" --clobber") shift 3; upload "$@" ;;
   "release delete-asset v1.0.1 "*" --yes") rm "assets/$4" ;;
+  "release edit v1.0.1 --notes-file "*) [ ! -e notes-locked ] && cp "$5" notes ;;
   "release edit v1.0.1 --draft=false --latest="*) echo false > draft; echo "${5#--latest=}" > latest ;;
   *) echo "Unexpected: gh $*" >&2; exit 1 ;;
 esac

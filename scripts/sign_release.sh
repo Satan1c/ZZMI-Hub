@@ -100,7 +100,8 @@ read_log() {
     | sed -nE "s/^([0-9]+) success $PUBLISH_JOB\$/\1/p")"
   [[ "$job" =~ ^[0-9]+$ ]] || die "The run $RUN has no successful job \"$PUBLISH_JOB\""
 
-  gh api "repos/{owner}/{repo}/actions/jobs/$job/logs" > "$WORK/log" || die "The log of the run $RUN cannot be read: start the workflow again"
+  # Job logs contain terminal colour codes, which gh refuses to print unless allowed.
+  gh api --allow-escape-sequences "repos/{owner}/{repo}/actions/jobs/$job/logs" > "$WORK/log" || die "The log of the run $RUN cannot be read: start the workflow again"
 }
 
 without_signature() {
@@ -118,8 +119,12 @@ list_downloaded() {
   done | without_signature | sort -k 2
 }
 
+read_notes() {
+  gh release view "$TAG" --json body --jq .body | tr -d '\r'
+}
+
 list_in_notes() {
-  gh release view "$TAG" --json body --jq .body | tr -d '\r' | sed -nE 's/^\| `([^`]+)` \| `([0-9a-f]{64})` \|$/\2  \1/p' | sort -k 2
+  read_notes | sed -nE 's/^\| `([^`]+)` \| `([0-9a-f]{64})` \|$/\2  \1/p' | sort -k 2
 }
 
 list_in_log() {
@@ -197,11 +202,26 @@ check_signature_for() {
   die "No key of $version fits the signature, so $version would refuse this release"
 }
 
+without_signature_section() {
+  awk '/^## / { skip = /^## Signature *$/ } skip { next } /^$/ { blanks++; next } { for (; blanks > 0; blanks--) print ""; print }'
+}
+
+show_signature() {
+  local signature
+  signature="$(openssl base64 -A -in "$WORK/$SIGNATURE")"
+
+  read_notes | without_signature_section > "$WORK/notes.md" || die "The release notes of $TAG cannot be read"
+  printf '\n## Signature\n\n```\n%s\n```\n' "$signature" >> "$WORK/notes.md"
+
+  gh release edit "$TAG" --notes-file "$WORK/notes.md" || die "The signature cannot be added to the release notes of $TAG"
+}
+
 publish() {
   local latest=true
   [ "$(tail -n 1 "$WORK/versions")" = "$TAG" ] || latest=false
 
   gh release upload "$TAG" "$WORK/$MANIFEST" "$WORK/$SIGNATURE" --clobber
+  show_signature
   gh release edit "$TAG" --draft=false --latest="$latest"
 }
 

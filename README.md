@@ -682,7 +682,7 @@ It does not prove that the build itself is sound: that rests on the tagged commi
 1. Once: `make keys` creates the main and the spare key (in `~/ZZMI-Hub-keys`, or in `KEYS=<folder>`) and asks for their passwords. Commit the two public files it writes to `Core/Updates/Keys`, and keep the folder backed up outside the repository.
 2. `make release` pushes the tag of the version in `Directory.Build.props` after you confirm, or moves it to the current commit. It works only on a clean `main` that is in step with GitHub, and refuses to move a tag that was built with other public keys.
 3. Wait for the workflow on GitHub. It stops if the public keys are missing or the built files are not those of `.github/release-files.txt`, and otherwise leaves the release as a draft. Leave "immutable releases" off in the repository, because a new run for the same tag turns the published release into a draft again.
-4. `make sign` checks the draft, shows its files, signs them after you confirm, and publishes the release if every published version that has keys would accept the signature. `KEY=spare` signs with the spare key, `KEYS=<folder>` uses another key folder.
+4. `make sign` checks the draft, shows its files, signs them after you confirm, and, if every published version that has keys would accept the signature, adds it to the release notes and publishes the release. `KEY=spare` signs with the spare key, `KEYS=<folder>` uses another key folder.
 
 The app never installs an update or fixer data from a release that is not signed.
 

@@ -121,6 +121,39 @@ public sealed class SignReleaseTests : IClassFixture<OwnerKeys>, IDisposable
 		Assert.Equal(Program, await Update());
 	}
 
+	[Fact]
+	public void The_release_notes_end_with_the_signature()
+	{
+		var notes = _desk.Answer("notes");
+
+		Assert.Equal(0, Sign("y\n").ExitCode);
+
+		Assert.Equal($"{notes}\n\n{SignatureSection()}", _desk.Answer("notes"));
+	}
+
+	[Fact]
+	public void An_old_signature_in_the_release_notes_is_replaced()
+	{
+		var files = _desk.Answer("notes");
+		_desk.SetAnswer("notes", $"## Changes\n\n- One\n\n## Signature\n\n```\nold\n```\n\n## Checksums\n\n{files}\n\n## Signature\n\nolder\n");
+
+		Assert.Equal(0, Sign("y\n").ExitCode);
+
+		Assert.Equal($"## Changes\n\n- One\n\n## Checksums\n\n{files}\n\n{SignatureSection()}", _desk.Answer("notes"));
+	}
+
+	[Fact]
+	public void A_release_whose_notes_cannot_be_changed_is_not_published()
+	{
+		_desk.SetAnswer("notes-locked", "");
+
+		var outcome = Sign("y\n");
+
+		Assert.NotEqual(0, outcome.ExitCode);
+		Assert.Contains("cannot be added to the release notes", outcome.Errors);
+		Assert.True(_desk.IsDraft);
+	}
+
 	[Theory]
 	[InlineData("n\n")]
 	[InlineData("")]
@@ -227,6 +260,13 @@ public sealed class SignReleaseTests : IClassFixture<OwnerKeys>, IDisposable
 		Assert.Equal(0, Sign("y\n").ExitCode);
 
 		Assert.Equal(latest, _desk.Answer("latest"));
+	}
+
+	private string SignatureSection()
+	{
+		var signature = _desk.Attached.Single(file => file.Name == UpdateManifest.SignatureName).Content;
+
+		return $"## Signature\n\n```\n{Convert.ToBase64String(signature)}\n```";
 	}
 
 	private void AddEarlierRun(string commit) =>

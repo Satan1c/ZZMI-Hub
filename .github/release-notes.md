@@ -43,7 +43,7 @@
 | `ZZMI-Hub-Theme-Street.zip`                  | The default look; the app downloads it on first run     |
 
 `ZZMI-Hub-update.txt` and its signature `ZZMI-Hub-update.txt.sig` are what the desktop app checks before it updates itself or the fixer data.
-Every other file has its SHA-256 listed under Checksums at the end of these notes; the desktop app checks the theme against it, and downloads it again only when it differs.
+Every other file has its SHA-256 listed under Checksums in these notes; the desktop app checks the theme against it, and downloads it again only when it differs.
 
 Put `ZZMI-FixerData.bin` next to the executable: the fixers that follow character history (`split`, `hash`, `texcoord`, `blend`) need it.
 The desktop app can also generate it: **Generate from GitHub** under Fixer data in Settings (needs git).
