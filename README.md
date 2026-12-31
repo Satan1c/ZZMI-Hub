@@ -2,7 +2,7 @@
 
 Toolbox for ZZMI (Zenless Zone Zero) mods run through XXMI: brings old mods up to the current game version and keeps their `.ini` files clean.
 It has a desktop app and a command line, both native.
-Releases contain the desktop app for Windows and Linux (x64), the fixer data and the default theme; the command line, the native library and macOS builds can be [built from source](#building).
+Releases contain the desktop app, the command line and the native library for Windows (x64), Linux (x64) and Apple silicon Macs, plus the fixer data and the default theme. Intel Macs can [build from source](#building).
 
 ![ZZMI-Hub run report after a fix, listing the changes made to each .ini file](docs/screenshots/fix-results.png)
 
@@ -75,6 +75,20 @@ Settings, presets, themes, fixer data and backups stay as they are.
 
 Where the app cannot replace itself (its folder is not writable, or the release has no file for the system), the bar leads to the download page instead.
 The check at the start can be turned off under Settings > Updates, where **Check for updates** looks at once.
+
+### Mac app
+
+The Mac download is for Apple silicon Macs only; Intel Macs build the app from source (see [Building](#building)).
+Unzip `ZZMI-Hub-GUI-macos-arm64.zip` and move `ZZMI-Hub.app` to Applications.
+
+The app is not notarized, so macOS blocks its first launch:
+
+1. Open `ZZMI-Hub.app` once. macOS says it cannot be opened; dismiss the warning.
+2. Open System Settings > Privacy & Security and press **Open Anyway** next to the message about ZZMI-Hub.
+
+The Mac command line (`ZZMI-Hub-CLI-macos-arm64`) is a bare file: after a browser download, run `chmod +x ZZMI-Hub-CLI-macos-arm64` on it. If macOS blocks it, run `xattr -d com.apple.quarantine ZZMI-Hub-CLI-macos-arm64`. The same xattr command applies to `zzmi_hub.dylib` from the native library, after you unzip `ZZMI-Hub-Native-macos-arm64.zip`.
+
+The Mac app does not update itself, so download each new version by hand.
 
 ## Command line
 
@@ -670,7 +684,7 @@ Tests cover the logic assemblies (CI holds each to a line-coverage floor, set in
 
 `scripts/check-idempotence.sh <mods folder>` runs each tool and `fix` twice over a copy of a mods folder and fails when the second run changes a file.
 
-NativeAOT has to publish on the target OS; `.github/workflows/release.yml` uses the same targets, tests and builds Windows and Linux in one run (macOS builds are temporarily disabled), holds every assembly to a line-coverage floor, and drafts a release on `v*` tags with templated notes and the binary fixer data attached. The native library and the CLI builds are left out of the release for now.
+NativeAOT has to publish on the target OS; `.github/workflows/release.yml` uses the same targets, tests and builds Windows, Linux and Apple silicon macOS in one run, holds every assembly to a line-coverage floor, and drafts a release on `v*` tags with templated notes and the binary fixer data attached.
 
 ### Releasing
 

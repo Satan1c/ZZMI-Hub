@@ -1,3 +1,8 @@
+## Changes
+
+- The Windows `.exe` files (desktop app and command line) and the app window on Windows and Linux now show the app icon.
+- Users who already have 1.0.0 must download the app again to get the icon, because the app does not offer an update to the same version.
+
 ## Features
 
 ### Desktop app
@@ -7,7 +12,7 @@
 - **Analyze** reports problems, missing files, overrides and the game version each part was made for.
 - **Dry run** shows what would change without writing files; changed files can keep `.back` originals, which **Restore** puts back.
 - Settings can install the xxmi-lang language server and set up code editors to use it.
-- Updates itself to new versions, with one click.
+- Updates itself to new versions, with one click; the Mac app is downloaded by hand instead.
 
 ### Fixing mods
 
@@ -36,11 +41,19 @@
 
 ## Downloads
 
-| File                                         | For                                                     |
-|----------------------------------------------|---------------------------------------------------------|
-| `ZZMI-Hub-GUI-<platform>`                    | Desktop app, one file; `chmod +x` it on Linux           |
-| `ZZMI-FixerData.bin`                         | Fixer data for every player character, from the asset history |
-| `ZZMI-Hub-Theme-Street.zip`                  | The default look; the app downloads it on first run     |
+| File | For |
+|---|---|
+| `ZZMI-Hub-GUI-win-x64.exe` | Desktop app on Windows (x64) |
+| `ZZMI-Hub-GUI-linux-x64` | Desktop app on Linux (x64); `chmod +x` it |
+| `ZZMI-Hub-GUI-macos-arm64.zip` | Desktop app on Apple silicon Macs: `ZZMI-Hub.app` |
+| `ZZMI-Hub-CLI-win-x64.exe` | Command line on Windows (x64) |
+| `ZZMI-Hub-CLI-linux-x64` | Command line on Linux (x64); `chmod +x` it |
+| `ZZMI-Hub-CLI-macos-arm64` | Command line on Apple silicon Macs; `chmod +x` it, and `xattr -d com.apple.quarantine` on it if macOS blocks it |
+| `ZZMI-Hub-Native-win-x64.zip` | Native library for Windows (x64): `zzmi_hub.dll`, `zzmi_hub.lib`, `zzmi_hub.h`, `LICENSE` |
+| `ZZMI-Hub-Native-linux-x64.zip` | Native library for Linux (x64): `zzmi_hub.so`, `zzmi_hub.h`, `LICENSE` |
+| `ZZMI-Hub-Native-macos-arm64.zip` | Native library for Apple silicon Macs: `zzmi_hub.dylib`, `zzmi_hub.h`, `LICENSE` |
+| `ZZMI-FixerData.bin` | Fixer data for every player character, from the asset history |
+| `ZZMI-Hub-Theme-Street.zip` | The default look; the app downloads it on first run |
 
 `ZZMI-Hub-update.txt` and its signature `ZZMI-Hub-update.txt.sig` are what the desktop app checks before it updates itself or the fixer data.
 Every other file has its SHA-256 listed under Checksums in these notes; the desktop app checks the theme against it, and downloads it again only when it differs.
@@ -48,9 +61,13 @@ Every other file has its SHA-256 listed under Checksums in these notes; the desk
 Put `ZZMI-FixerData.bin` next to the executable: the fixers that follow character history (`split`, `hash`, `texcoord`, `blend`) need it.
 The desktop app can also generate it: **Generate from GitHub** under Fixer data in Settings (needs git).
 
+On a Mac, unzip `ZZMI-Hub-GUI-macos-arm64.zip` and move `ZZMI-Hub.app` to Applications. The app is not notarized, so macOS blocks it the first time: open it once and dismiss the warning, then press **Open Anyway** under System Settings > Privacy & Security. The Mac app does not update itself; download new versions by hand.
+
+The Mac build has only been tested on a GitHub runner (Apple silicon, macOS 26), not on a personal Mac. If you run it, report problems on this repository's issues page on GitHub.
+
 ## Usage
 
-Open `ZZMI-Hub-GUI`, choose or drop a mods folder, and press **Run** with the **fix** preset.
+Open `ZZMI-Hub-GUI` (`ZZMI-Hub.app` on a Mac), choose or drop a mods folder, and press **Run** with the **fix** preset.
 A mod folder or an `.ini` works the same way.
 Every changed file keeps its original beside it as `<name>.back`.
 Later fixes leave that `.back` as it is; tick **Refresh the .back files on the next run** to replace the backups of every mod that run changes with its files as they are now.
