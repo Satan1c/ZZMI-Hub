@@ -4,8 +4,11 @@ Toolbox for ZZMI (Zenless Zone Zero) mods run through XXMI: brings old mods up t
 It has a desktop app and a command line, both native.
 Releases contain the desktop app for Windows and Linux (x64), the fixer data and the default theme; the command line, the native library and macOS builds can be [built from source](#building).
 
+![ZZMI-Hub run report after a fix, listing the changes made to each .ini file](docs/screenshots/fix-results.png)
+
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Desktop app](#desktop-app)
   - [Updating](#updating)
 - [Command line](#command-line)
@@ -25,6 +28,22 @@ Releases contain the desktop app for Windows and Linux (x64), the fixer data and
   - [Building](#building)
   - [Releasing](#releasing)
 - [Licence](#licence)
+
+## Screenshots
+
+<table>
+<tr>
+<td><img src="docs/screenshots/mods.png" alt="Desktop app with all seven mods ticked and the format and split tools on, before a run" width="100%"><br>Mods and tools chosen before a run</td>
+<td><img src="docs/screenshots/analysis.png" alt="Analysis report listing the problems and suggestions found in the mods" width="100%"><br>Problems and suggestions found by analysis</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/analysis-details.png" alt="Analysis report showing a mod's overrides and the game version each part was made for" width="100%"><br>Overrides and the game version each part was made for</td>
+<td><img src="docs/screenshots/options.png" alt="Tool options and run settings beside the run report of the seven mods" width="100%"><br>Tool options, run settings and the report</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/plain-theme.png" alt="Dry run with the plain theme, reporting the files that would change without writing them" width="100%"><br>Dry run with the plain theme</td>
+</tr>
+</table>
 
 ## Desktop app
 
