@@ -38,7 +38,7 @@ public sealed partial class Language
 
 	public string Format(Message message)
 	{
-		var text = string.Format(LocalTimeFormat.Instance, Template(message.Code), [.. message.Args]);
+		var text = string.Format(PluralFormat.Instance, Template(message.Code), [.. message.Args]);
 		return message.Cause is { } cause ? $"{text}: {Format(cause)}" : text;
 	}
 
@@ -52,6 +52,12 @@ public sealed partial class Language
 	public static int Values(string template) =>
 		PlaceholderRegex().Matches(template).Select(m => int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) + 1).DefaultIfEmpty(0).Max();
 
+	public static bool IsCount(string template, int value) =>
+		PluralRegex().Matches(template).Any(m => int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) == value);
+
 	[GeneratedRegex(@"\{(\d+)")]
 	private static partial Regex PlaceholderRegex();
+
+	[GeneratedRegex(@"\{(\d+):[^{}|]*\|")]
+	private static partial Regex PluralRegex();
 }

@@ -1,4 +1,3 @@
-using System.Globalization;
 using ZZMI_Hub.Core.Messages;
 
 namespace ZZMI_Hub.Text;
@@ -62,7 +61,7 @@ public static class LanguageReader
 	{
 		try
 		{
-			_ = string.Format(CultureInfo.InvariantCulture, text, [.. Enumerable.Repeat<object?>("", Language.Values(english))]);
+			_ = string.Format(PluralFormat.Instance, text, [.. Samples(english)]);
 			return true;
 		}
 		catch (FormatException)
@@ -70,4 +69,7 @@ public static class LanguageReader
 			return false;
 		}
 	}
+
+	private static IEnumerable<object?> Samples(string english) =>
+		Enumerable.Range(0, Language.Values(english)).Select(value => Language.IsCount(english, value) ? "1" : "");
 }

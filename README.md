@@ -540,6 +540,7 @@ languages/uk/
 The app writes English out as `languages/en` to copy from; it rewrites that folder on updates and never reads it.
 A language may translate any number of lines: lines left out or empty stay in English.
 `{0}`, `{1}`, ... stand for values such as names and paths, and may move or be left out.
+`{0:file|files}` prints the first word when the value is 1 and the second otherwise; it works only for values that the English line uses this way.
 A language made for another version still loads: lines whose key is gone or whose values no longer fit show in English, and Settings (or the command line) says which.
 
 ### Updating themes and languages

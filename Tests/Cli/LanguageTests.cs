@@ -43,6 +43,8 @@ public sealed class LanguageTests : IDisposable
 	[Theory]
 	[InlineData("PathMissing,немає {5}")]
 	[InlineData("PathMissing,немає {0")]
+	[InlineData("PathMissing,немає {0:файлу|файлів}")]
+	[InlineData("RunWritten,{0:файл|файли|файлів}")]
 	[InlineData("PathMisssing,немає {0}")]
 	[InlineData("PathMissing")]
 	[InlineData("PathMissing,\"немає {0}")]

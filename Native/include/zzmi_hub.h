@@ -12,6 +12,7 @@
  *   { "code": 40401, "args": [ "..." ], "cause"?: a message that led to it },
  * numbered like HTTP statuses (status × 100 + n: 200xx done, 404xx not found, 422xx does not fit, …).
  * "ZZMI-Hub messages" prints every code with its English template, "{0}", "{1}", … standing for its values.
+ * "{0:file|files}" stands for the first word when that value is 1, and for the second otherwise.
  *
  * Calls are independent and may run on any thread, including concurrently.
  * They do real file work, so call them off a render or game thread.
