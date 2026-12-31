@@ -146,20 +146,22 @@
 										<ItemsControl.ItemTemplate>
 											<DataTemplate x:DataType="analysis:OverrideViewModel">
 												<Border Classes="code" Margin="0,0,0,6">
-													<ItemsControl ItemsSource="{Binding Blocks}">
-														<ItemsControl.ItemTemplate>
-															<DataTemplate x:DataType="code:Block">
-																<Grid ColumnDefinitions="48,*">
-																	<Border Grid.ColumnSpan="2" Classes="tint" Classes.warning="{Binding IsWarning}" Classes.error="{Binding IsError}" />
-																	<TextBlock Classes="mono dim" Text="{Binding Gutter}" TextAlignment="Right" Margin="8,0,10,0" />
-																	<c:CodeText Grid.Column="1" Classes="mono code"
-																				Spans="{Binding Spans}"
-																				LineTip="{Binding Tip}"
-																				Margin="0,0,8,0" />
-																</Grid>
-															</DataTemplate>
-														</ItemsControl.ItemTemplate>
-													</ItemsControl>
+													<ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+														<ItemsControl ItemsSource="{Binding Blocks}">
+															<ItemsControl.ItemTemplate>
+																<DataTemplate x:DataType="code:Block">
+																	<Grid ColumnDefinitions="48,*">
+																		<Border Grid.ColumnSpan="2" Classes="tint" Classes.warning="{Binding IsWarning}" Classes.error="{Binding IsError}" />
+																		<TextBlock Classes="mono dim" Text="{Binding Gutter}" TextAlignment="Right" Margin="8,0,10,0" />
+																		<c:CodeText Grid.Column="1" Classes="mono code"
+																					Spans="{Binding Spans}"
+																					LineTip="{Binding Tip}"
+																					Margin="0,0,8,0" />
+																	</Grid>
+																</DataTemplate>
+															</ItemsControl.ItemTemplate>
+														</ItemsControl>
+													</ScrollViewer>
 												</Border>
 											</DataTemplate>
 										</ItemsControl.ItemTemplate>
