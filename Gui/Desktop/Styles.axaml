@@ -32,6 +32,7 @@
 	</Style>
 
 	<Style Selector="Window">
+		<Setter Property="Icon" Value="avares://ZZMI-Hub-GUI/Packaging/icon.ico" />
 		<Setter Property="TextElement.FontFamily" Value="{DynamicResource Hub.Font.Body}" />
 		<Setter Property="TextElement.FontWeight" Value="{DynamicResource Hub.Weight.Body}" />
 		<Setter Property="TextElement.FontStyle" Value="{DynamicResource Hub.Style.Body}" />

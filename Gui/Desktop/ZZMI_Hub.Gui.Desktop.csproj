@@ -6,6 +6,7 @@
 		<PublishAot>true</PublishAot>
 		<StripSymbols>true</StripSymbols>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<ApplicationIcon>Packaging\icon.ico</ApplicationIcon>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -16,6 +17,10 @@
 
 	<ItemGroup>
 		<Compile Remove="Packaging\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Include="Packaging\icon.ico" />
 	</ItemGroup>
 
 	<ItemGroup>

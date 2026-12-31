@@ -6,6 +6,7 @@
 		<AssemblyName>ZZMI-Hub</AssemblyName>
 		<PublishAot>true</PublishAot>
 		<StripSymbols>true</StripSymbols>
+		<ApplicationIcon>..\Gui\Desktop\Packaging\icon.ico</ApplicationIcon>
 	</PropertyGroup>
 
 	<ItemGroup>
