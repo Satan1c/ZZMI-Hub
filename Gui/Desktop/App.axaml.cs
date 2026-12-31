@@ -70,6 +70,10 @@ public sealed partial class App : Application
 		var (settings, unreadable) = Load(store);
 		var canSave = unreadable is null;
 
+		// Setting the path of the model later would let its scan replace the messages of the start.
+		if (args.Count > 0)
+			settings.LastPath = args[0];
+
 		var window = new MainWindow();
 		var picker = new StoragePathPicker(window);
 		var model = new MainViewModel(picker, HubApi.Tools(), settings)
@@ -84,9 +88,6 @@ public sealed partial class App : Application
 			model.Tell(unreadable);
 			model.Pin(unreadable);
 		}
-
-		if (args.Count > 0)
-			model.Path = args[0];
 
 		window.DataContext = model;
 		window.Restore(settings.Window);

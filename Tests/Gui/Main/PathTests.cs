@@ -74,6 +74,22 @@ public sealed class PathTests : IDisposable
 	}
 
 	[Fact]
+	public async Task The_status_tells_what_was_found_at_the_path()
+	{
+		_hub.AddMod("Vega");
+		_hub.AddMod("Nova");
+
+		await _hub.Choose(_hub.Mods);
+		Assert.Equal(Wording.Of(MessageCode.IniFilesFound, "2", _hub.Mods), _hub.Model.Status);
+
+		await _hub.Choose(_hub.PathOf("missing"));
+		Assert.Equal(Wording.Of(MessageCode.PathMissing, _hub.PathOf("missing")), _hub.Model.Status);
+
+		await _hub.Choose("");
+		Assert.Equal(Wording.Of(MessageCode.ChoosePath), _hub.Model.Status);
+	}
+
+	[Fact]
 	public async Task A_late_scan_does_not_replace_the_status_of_an_analysis()
 	{
 		var ini = _hub.AddMod("Vega");
@@ -103,12 +119,15 @@ public sealed class PathTests : IDisposable
 	}
 
 	[Fact]
-	public void Presets_that_could_not_load_are_named_at_the_start()
+	public async Task Presets_that_could_not_load_are_named_at_the_start()
 	{
+		_hub.AddMod("Vega");
 		var catalog = HubApi.Tools() with { Problems = ApiMessage.From([Message.Of(MessageCode.NotValid, "a.json")]) };
 
-		var model = new MainViewModel(_hub.Picker, catalog);
+		var model = new MainViewModel(_hub.Picker, catalog, new HubSettings { LastPath = _hub.Mods });
+		await model.ResourcesRefresh;
 
+		Assert.True(model.Mods.HasMods);
 		Assert.Equal(Wording.Of(MessageCode.NotValid, "a.json"), model.Status);
 	}
 }

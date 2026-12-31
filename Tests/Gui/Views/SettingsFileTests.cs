@@ -85,6 +85,21 @@ public sealed class SettingsFileTests : IDisposable
 	}
 
 	[Fact]
+	public async Task A_folder_given_at_the_start_does_not_replace_the_status_about_the_settings()
+	{
+		var store = new SettingsStore(SettingsFile);
+		store.Save(new HubSettings());
+
+		using (new LockedFile(SettingsFile))
+			await AppWindow.Open(store, async window =>
+			{
+				await window.Model.ResourcesRefresh;
+
+				Assert.Equal(window.Model.Notice, window.Model.Status);
+			}, _folder.Path);
+	}
+
+	[Fact]
 	public async Task Damaged_settings_are_set_aside_and_the_window_opens()
 	{
 		await File.WriteAllTextAsync(SettingsFile, Unfinished, TestContext.Current.CancellationToken);

@@ -27,13 +27,18 @@ internal sealed class AppWindow : IDisposable
 
 	public MainViewModel Model { get; }
 
-	public static Task Open(SettingsStore store, Action<AppWindow> test, params string[] arguments) => HeadlessApp.Run(() =>
+	public static Task Open(SettingsStore store, Func<AppWindow, Task> test, params string[] arguments) => HeadlessApp.Run(async () =>
 	{
 		using var window = new AppWindow(store, arguments);
+		await test(window);
+	});
+
+	public static Task Open(SettingsStore store, Action<AppWindow> test, params string[] arguments) => Open(store, window =>
+	{
 		test(window);
 
 		return Task.CompletedTask;
-	});
+	}, arguments);
 
 	public static Task Open(HubSettings settings, Func<AppWindow, Task> test) => HeadlessApp.Run(async () =>
 	{
