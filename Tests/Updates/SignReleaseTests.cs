@@ -63,13 +63,11 @@ public sealed class SignReleaseTests : IClassFixture<OwnerKeys>, IDisposable
 			File.Copy(Path.Combine(desk.PrivateKeys, "spare-private.pem"), Path.Combine(desk.PrivateKeys, "main-private.pem"), overwrite: true)),
 	};
 
-	private (string Name, string Text) Main => PublicKey("main.pem");
+	private (string Name, string Text) Main => _desk.PublicKey("main.pem");
 
-	private (string Name, string Text) Spare => PublicKey("spare.pem");
+	private (string Name, string Text) Spare => _desk.PublicKey("spare.pem");
 
 	public void Dispose() => _desk.Dispose();
-
-	private (string Name, string Text) PublicKey(string name) => (name, File.ReadAllText(Path.Combine(_desk.PublicKeys, name)));
 
 	private RunOutcome Sign(string answer, params string[] options) => _desk.Run(OwnerDesk.SignRelease, answer, [OwnerDesk.Tag, .. options]);
 
@@ -128,7 +126,7 @@ public sealed class SignReleaseTests : IClassFixture<OwnerKeys>, IDisposable
 
 		Assert.Equal(0, Sign("y\n").ExitCode);
 
-		Assert.Equal($"{notes}\n\n{SignatureSection()}", _desk.Answer("notes"));
+		Assert.Equal($"{notes}\n\n{_desk.SignatureSection}", _desk.Answer("notes"));
 	}
 
 	[Fact]
@@ -139,7 +137,7 @@ public sealed class SignReleaseTests : IClassFixture<OwnerKeys>, IDisposable
 
 		Assert.Equal(0, Sign("y\n").ExitCode);
 
-		Assert.Equal($"## Changes\n\n- One\n\n## Checksums\n\n{files}\n\n{SignatureSection()}", _desk.Answer("notes"));
+		Assert.Equal($"## Changes\n\n- One\n\n## Checksums\n\n{files}\n\n{_desk.SignatureSection}", _desk.Answer("notes"));
 	}
 
 	[Fact]
@@ -260,13 +258,6 @@ public sealed class SignReleaseTests : IClassFixture<OwnerKeys>, IDisposable
 		Assert.Equal(0, Sign("y\n").ExitCode);
 
 		Assert.Equal(latest, _desk.Answer("latest"));
-	}
-
-	private string SignatureSection()
-	{
-		var signature = _desk.Attached.Single(file => file.Name == UpdateManifest.SignatureName).Content;
-
-		return $"## Signature\n\n```\n{Convert.ToBase64String(signature)}\n```";
 	}
 
 	private void AddEarlierRun(string commit) =>

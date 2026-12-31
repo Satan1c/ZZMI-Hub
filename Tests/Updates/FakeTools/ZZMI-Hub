@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tests tag this script as the project of the command line. Its data is the file data.json of the assets repository.
+case "$1" in
+  gen-data)
+    git -C "$5" rev-parse --verify --quiet HEAD > /dev/null
+    git -C "$3" show HEAD:data.json > "${!#}"
+    ;;
+  convert-data) cp "$2" "$3" ;;
+  *) echo "Unexpected: ZZMI-Hub $*" >&2; exit 1 ;;
+esac

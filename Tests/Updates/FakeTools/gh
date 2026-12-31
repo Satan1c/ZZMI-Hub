@@ -4,9 +4,31 @@ cd "$FAKE_RELEASE"
 
 upload() {
   while [ "$1" != --clobber ]; do
-    cp "$1" assets/
+    attach "$1" "${1##*/}"
     shift
   done
+}
+
+# Like gh, an upload that fails has already deleted the file that it was to replace.
+attach() {
+  local path="$1" name="$2"
+  remove_file "$name"
+  ! is_broken "$name" || exit 1
+
+  cp "$path" assets/
+  echo "sha256:$(openssl dgst -sha256 -r "$path" | cut -d ' ' -f 1)  $name" >> digests
+}
+
+remove_file() {
+  rm -f "assets/$1"
+  awk -v name="$1" '$2 != name' digests > digests.new
+  mv digests.new digests
+}
+
+# A file "broken-<name>" makes the next upload of that name fail, or every one when it holds "always".
+is_broken() {
+  [ -e "broken-$1" ] || return 1
+  [ "$(cat "broken-$1")" = always ] || rm "broken-$1"
 }
 
 case "$*" in
@@ -22,7 +44,7 @@ case "$*" in
   "release download v1.0.1 --dir "*) cp -R assets "$5" ;;
   "release upload v1.0.1 "*" --clobber") shift 3; upload "$@" ;;
   "release delete-asset v1.0.1 "*" --yes") rm "assets/$4" ;;
-  "release edit v1.0.1 --notes-file "*) [ ! -e notes-locked ] && cp "$5" notes ;;
+  "release edit v1.0.1 --notes-file "*) [ ! -e notes-locked ] && ! is_broken notes && cp "$5" notes ;;
   "release edit v1.0.1 --draft=false --latest="*) echo false > draft; echo "${5#--latest=}" > latest ;;
   *) echo "Unexpected: gh $*" >&2; exit 1 ;;
 esac

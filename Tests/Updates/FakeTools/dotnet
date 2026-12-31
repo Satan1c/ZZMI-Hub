@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tests tag a script as the project of the command line, so that what is built comes from the tag.
+[ "$1" = publish ] || { echo "Unexpected: dotnet $*" >&2; exit 1; }
+mkdir -p "${!#}"
+cp "$2" "${!#}/ZZMI-Hub"
+chmod +x "${!#}/ZZMI-Hub"

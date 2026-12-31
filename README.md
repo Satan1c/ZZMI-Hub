@@ -684,6 +684,16 @@ It does not prove that the build itself is sound: that rests on the tagged commi
 3. Wait for the workflow on GitHub. It stops if the public keys are missing or the built files are not those of `.github/release-files.txt`, and otherwise leaves the release as a draft. Leave "immutable releases" off in the repository, because a new run for the same tag turns the published release into a draft again.
 4. `make sign` checks the draft, shows its files, signs them after you confirm, and, if every published version that has keys would accept the signature, adds it to the release notes and publishes the release. `KEY=spare` signs with the spare key, `KEYS=<folder>` uses another key folder.
 
+To publish newer fixer data without a new build of the app, for example after the assets repository got a new character, run `make sign-data`.
+It works on the published release of the version in `Directory.Build.props`:
+
+- It generates the data from the latest assets with the generator of the release's tag, so that the released apps can read it, and stops if nothing changed. The first run downloads about 3 GB.
+- It lists what was added and removed, and asks before it signs with the key that signed the release (`KEYS=<folder>` uses another key folder).
+- It replaces the data, `ZZMI-Hub-update.txt` and its signature, and updates the checksum of the data and the signature in the release notes. The app, the theme, the tag and the version stay as they are, and so does the sentence in the notes that names the assets commit.
+- It keeps the replaced files in `build/release-backup`, and puts them back if an upload fails.
+
+Any other change needs `make release` and then `make sign`: to the app, the theme or the generator, to the version, or to the key that signs.
+
 The app never installs an update or fixer data from a release that is not signed.
 
 ### Tester builds

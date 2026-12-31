@@ -2,9 +2,7 @@
 set -euo pipefail
 export LC_ALL=C
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
-
-MANIFEST="ZZMI-Hub-update.txt"
-SIGNATURE="$MANIFEST.sig"
+source "$(dirname "${BASH_SOURCE[0]}")/signing.sh"
 
 PUBLISH_JOB="Draft GitHub Release"
 LOG_PREFIX="ZZMI-Hub release file: "
@@ -40,23 +38,10 @@ read_arguments() {
   [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { usage >&2; exit 2; }
 }
 
-read_keys() {
-  PRIVATE_KEY="$FOLDER/$KEY-private.pem"
-  [ -f "$PRIVATE_KEY" ] || die "$PRIVATE_KEY does not exist"
-  git show "refs/tags/$TAG:$PUBLIC_KEYS/$KEY.pem" > "$WORK/public.pem" || die "$TAG was built without the $KEY public key"
-}
-
 check_draft() {
   local draft
-  draft="$(gh release view "$TAG" --json isDraft --jq .isDraft)" || die "There is no release $TAG"
+  draft="$(read_draft_state)"
   [ "$draft" = true ] || die "The release $TAG is already published"
-}
-
-check_tag() {
-  local tag="$1" own remote
-  own="$(git rev-parse --verify --quiet "refs/tags/$tag")" || die "There is no local tag $tag (to get it: git fetch origin tag $tag)"
-  remote="$(gh api "repos/{owner}/{repo}/git/ref/tags/$tag" --jq .object.sha)" || die "GitHub has no tag $tag"
-  [ "$own" = "$remote" ] || die "The tag $tag is $remote on GitHub, but $own here"
 }
 
 list_versions() {
@@ -104,42 +89,8 @@ read_log() {
   gh api --allow-escape-sequences "repos/{owner}/{repo}/actions/jobs/$job/logs" > "$WORK/log" || die "The log of the run $RUN cannot be read: start the workflow again"
 }
 
-without_signature() {
-  awk -v manifest="$MANIFEST" -v signature="$SIGNATURE" '$2 != manifest && $2 != signature'
-}
-
-list_attached() {
-  gh release view "$TAG" --json assets --jq '.assets[] | "\(.digest)  \(.name)"' | sed 's/^sha256://' | without_signature | sort -k 2
-}
-
-list_downloaded() {
-  local path
-  for path in "$WORK"/files/*; do
-    checksum_line "$path"
-  done | without_signature | sort -k 2
-}
-
-read_notes() {
-  gh release view "$TAG" --json body --jq .body | tr -d '\r'
-}
-
-list_in_notes() {
-  read_notes | sed -nE 's/^\| `([^`]+)` \| `([0-9a-f]{64})` \|$/\2  \1/p' | sort -k 2
-}
-
 list_in_log() {
   tr -d '\r' < "$WORK/log" | sed -nE "s/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z $LOG_PREFIX//p" | sort -k 2
-}
-
-require_same() {
-  cmp -s "$WORK/$1" "$WORK/$2" || die "$3:"$'\n'"$(diff "$WORK/$1" "$WORK/$2")"
-}
-
-check_names() {
-  git show "refs/tags/$TAG:.github/release-files.txt" | sort > "$WORK/expected" || die "$TAG has no list of release files"
-  sed 's/^[^ ]*  //' "$WORK/attached" > "$WORK/names"
-
-  require_same expected names "The files of the draft are not exactly the release files"
 }
 
 check_files() {
@@ -149,17 +100,11 @@ check_files() {
   list_in_log > "$WORK/built"
   require_same built attached "The files of the draft are not those that the run $RUN built"
 
-  list_in_notes > "$WORK/notes"
-  require_same notes attached "The release notes do not list the files of the draft"
-
-  gh release download "$TAG" --dir "$WORK/files"
-  list_downloaded > "$WORK/downloaded"
-  require_same attached downloaded "The downloaded files differ from what GitHub lists"
+  check_notes
+  download_files
 }
 
 confirm() {
-  local answer=""
-
   echo "Version: ${TAG#v}"
   echo "Commit:  $(git log -1 --format='%H %s' "refs/tags/$TAG")"
   echo "Run:     $RUN"
@@ -167,18 +112,12 @@ confirm() {
   echo "Files:"
   sed 's/^/  /' "$WORK/downloaded"
 
-  read -r -p "Sign and publish these files? [y/N] " answer || true
-  [[ "$answer" == [yY] ]] || die "Nothing was signed or published"
-}
-
-is_signed_with() {
-  openssl dgst -sha256 -verify "$1" -signature "$WORK/$SIGNATURE" "$WORK/$MANIFEST" > /dev/null
+  require_yes "Sign and publish these files?"
 }
 
 sign() {
-  { echo "ZZMI-Hub $TAG"; cat "$WORK/downloaded"; } > "$WORK/$MANIFEST"
-  openssl dgst -sha256 -sign "$PRIVATE_KEY" -out "$WORK/$SIGNATURE" "$WORK/$MANIFEST"
-  is_signed_with "$WORK/public.pem" || die "The private key does not belong to the $KEY public key of $TAG"
+  write_manifest > "$WORK/$MANIFEST"
+  sign_manifest "$WORK"
 }
 
 check_released_keys() {
@@ -197,22 +136,13 @@ check_signature_for() {
 
   for path in $keys; do
     git show "refs/tags/$version:$path" > "$WORK/released.pem"
-    ! is_signed_with "$WORK/released.pem" || return 0
+    ! is_signed_with "$WORK/released.pem" "$WORK" || return 0
   done
   die "No key of $version fits the signature, so $version would refuse this release"
 }
 
-without_signature_section() {
-  awk '/^## / { skip = /^## Signature *$/ } skip { next } /^$/ { blanks++; next } { for (; blanks > 0; blanks--) print ""; print }'
-}
-
 show_signature() {
-  local signature
-  signature="$(openssl base64 -A -in "$WORK/$SIGNATURE")"
-
-  read_notes | without_signature_section > "$WORK/notes.md" || die "The release notes of $TAG cannot be read"
-  printf '\n## Signature\n\n```\n%s\n```\n' "$signature" >> "$WORK/notes.md"
-
+  read_notes | with_signature "$WORK" > "$WORK/notes.md" || die "The release notes of $TAG cannot be read"
   gh release edit "$TAG" --notes-file "$WORK/notes.md" || die "The signature cannot be added to the release notes of $TAG"
 }
 
@@ -234,7 +164,8 @@ trap 'exit 1' INT TERM HUP
 
 check_draft
 check_tag "$TAG"
-read_keys
+read_private_key
+read_public_key
 list_versions
 find_run
 check_earlier_keys

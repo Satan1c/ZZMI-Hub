@@ -14,7 +14,11 @@ internal sealed class OwnerDesk : IDisposable
 	public const string Helpers = "scripts/common.sh";
 	public const string CreateKeys = "scripts/create_update_keys.sh";
 	public const string CheckKeys = ".github/scripts/check_update_keys.sh";
+	public const string SigningHelpers = "scripts/signing.sh";
 	public const string SignRelease = "scripts/sign_release.sh";
+	public const string DataChanges = "scripts/data_changes.sh";
+	public const string SignData = "scripts/sign_data.sh";
+	public const string PublishApp = "scripts/publish.sh";
 	public const string ListFiles = ".github/scripts/list_release_files.sh";
 	public const string WriteChecksums = ".github/scripts/write_checksums.sh";
 	public const string CheckChecksums = ".github/scripts/check_checksums.sh";
@@ -23,12 +27,18 @@ internal sealed class OwnerDesk : IDisposable
 	public const string FileList = ".github/release-files.txt";
 	private static readonly string FakeTools = SourceTree.PathOf("Tests/Updates/FakeTools");
 
+	private static readonly string[] Copied =
+	[
+		Helpers, CreateKeys, CheckKeys, SigningHelpers, SignRelease, DataChanges, SignData, PublishApp,
+		ListFiles, WriteChecksums, CheckChecksums, RemoveStaleFiles, FileList,
+	];
+
 	private readonly TempFolder _folder = new();
 	private string _checksums = "";
 
 	public OwnerDesk()
 	{
-		foreach (var script in (string[])[Helpers, CreateKeys, CheckKeys, SignRelease, ListFiles, WriteChecksums, CheckChecksums, RemoveStaleFiles, FileList])
+		foreach (var script in Copied)
 			Copy(SourceTree.PathOf(script), Path.Combine(Repository, script));
 
 		Directory.CreateDirectory(Path.Combine(Release, "assets"));
@@ -51,12 +61,20 @@ internal sealed class OwnerDesk : IDisposable
 
 	public string Commit => GitProcess.Output(["rev-parse", Tag], Repository).Trim();
 
+	public string SignatureSection =>
+		$"## Signature\n\n```\n{Convert.ToBase64String(Attached.Single(file => file.Name == UpdateManifest.SignatureName).Content)}\n```";
+
 	public bool IsDraft => Answer("draft") == "true";
 
 	public (string Name, byte[] Content)[] Attached =>
 		[.. Directory.EnumerateFiles(Path.Combine(Release, "assets")).Select(path => (Path.GetFileName(path), File.ReadAllBytes(path)))];
 
 	public void Dispose() => _folder.Dispose();
+
+	public (string Name, string Text) PublicKey(string name) => (name, File.ReadAllText(Path.Combine(PublicKeys, name)));
+
+	public void Redirect(string url, LocalRepository repository) =>
+		File.AppendAllText(Path.Combine(_folder.Path, ".gitconfig"), $"[url \"{repository.Url}\"]\n\tinsteadOf = {url}\n");
 
 	public RunOutcome Run(string script, params string[] arguments) => Run(script, "", arguments);
 
@@ -77,7 +95,10 @@ internal sealed class OwnerDesk : IDisposable
 	{
 		var branch = "release-" + tag;
 		using var repository = new LocalRepository(Repository, branch);
-		repository.Write(FileList, File.ReadAllBytes(Path.Combine(Repository, FileList)));
+		foreach (var path in (string[])[FileList, Helpers, PublishApp])
+			repository.Write(path, File.ReadAllBytes(Path.Combine(Repository, path)));
+
+		repository.Write("ZZMI-Hub/ZZMI-Hub.csproj", File.ReadAllBytes(Path.Combine(FakeTools, "ZZMI-Hub")));
 		foreach (var (name, text) in keys)
 			repository.Write("Core/Updates/Keys/" + name, text);
 
@@ -129,6 +150,8 @@ internal sealed class OwnerDesk : IDisposable
 		Path.Combine(Repository, "Directory.Build.props"), $"<Project><PropertyGroup><Version>{version}</Version></PropertyGroup></Project>\n");
 
 	public void Attach(string name, byte[] content) => File.WriteAllBytes(Path.Combine(Release, "assets", name), content);
+
+	public void Detach(string name) => File.Delete(Path.Combine(Release, "assets", name));
 
 	public string Answer(string name) => File.ReadAllText(Path.Combine(Release, name)).Trim();
 

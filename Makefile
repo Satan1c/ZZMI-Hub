@@ -11,6 +11,7 @@
 ##   dist-theme  only the default theme of dist
 ##   release     push the tag of the current version, after a question: GitHub then drafts the release
 ##   sign        sign and publish that draft, after a question
+##   sign-data   replace only the fixer data of the published release, after a question
 ##   keys        create the two keys that sign updates
 ##   clean       remove what build, test, publish and dist made
 ##
@@ -21,7 +22,7 @@
 ##   APP=cli             for publish: gui, cli or native (default: gui)
 ##   CLI=path            for dist and dist-data: a finished ZZMI-Hub, so that none is built
 ##   KEY=spare           for sign: main or spare (default: main)
-##   KEYS=folder         for sign and keys: folder of the private keys (default: ~/ZZMI-Hub-keys)
+##   KEYS=folder         for sign, sign-data and keys: folder of the private keys (default: ~/ZZMI-Hub-keys)
 
 CONFIG := Release
 COVERAGE :=
@@ -41,7 +42,7 @@ KEY_FOLDER = $(if $(filter ~/%,$(KEYS)),$(subst ~/,$(HOME)/,$(KEYS)),$(KEYS))
 
 BUILD_OPTIONS = -p:TreatWarningsAsErrors=true --configuration $(call quote,$(CONFIG))
 
-.PHONY: help build test publish dist dist-app dist-data dist-theme release sign keys clean
+.PHONY: help build test publish dist dist-app dist-data dist-theme release sign sign-data keys clean
 
 .NOTPARALLEL:
 
@@ -74,6 +75,9 @@ release:
 sign:
 	$(if $(filter "main" "spare","$(KEY)"),,$(error KEY is main or spare, not $(KEY)))
 	bash scripts/sign_release.sh $(if $(filter spare,$(KEY)),--spare) $(if $(KEYS),--keys $(call quote,$(KEY_FOLDER)))
+
+sign-data:
+	bash scripts/sign_data.sh $(if $(KEYS),--keys $(call quote,$(KEY_FOLDER)))
 
 keys:
 	bash scripts/create_update_keys.sh $(if $(KEYS),$(call quote,$(KEY_FOLDER)))
