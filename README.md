@@ -703,7 +703,7 @@ It works on the published release of the version in `Directory.Build.props`:
 
 - It generates the data from the latest assets with the generator of the release's tag, so that the released apps can read it, and stops if nothing changed. The first run downloads about 3 GB.
 - It lists what was added and removed, and asks before it signs with the key that signed the release (`KEYS=<folder>` uses another key folder).
-- It replaces the data, `ZZMI-Hub-update.txt` and its signature, and updates the checksum of the data and the signature in the release notes. The app, the theme, the tag and the version stay as they are, and so does the sentence in the notes that names the assets commit.
+- It replaces the data, `ZZMI-Hub-update.txt` and its signature, and updates the release notes: the checksum of the data, the signature and the sentence that names the commits of the assets and LoDs. The app, the theme, the tag and the version stay as they are.
 - It keeps the replaced files in `build/release-backup`, and puts them back if an upload fails.
 
 Any other change needs `make release` and then `make sign`: to the app, the theme or the generator, to the version, or to the key that signs.
