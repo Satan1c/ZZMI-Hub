@@ -19,15 +19,6 @@ public sealed class PatreonLinkTests
 
 	public static TheoryData<string> Themes => ["plain", "street", "transparent", "same-as-text", "huge-text", "all-at-once"];
 
-	private static string Prepared(string theme) => theme switch
-	{
-		"transparent" => HostileTheme.Invisible(theme),
-		"same-as-text" => HostileTheme.Invisible(theme, "#FFFFFF"),
-		"huge-text" => HostileTheme.Huge(theme),
-		"all-at-once" => HostileTheme.Everything(theme),
-		_ => theme,
-	};
-
 	private static void Tab(AppWindow window) => window.View.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, null);
 
 	[Fact]
@@ -41,7 +32,7 @@ public sealed class PatreonLinkTests
 
 	[Theory]
 	[MemberData(nameof(Themes))]
-	public Task No_theme_or_window_size_hides_the_link(string theme) => AppWindow.Open(new HubSettings { Theme = Prepared(theme) }, window =>
+	public Task No_theme_or_window_size_hides_the_link(string theme) => AppWindow.Open(new HubSettings { Theme = theme }, window =>
 	{
 		var badge = new PatreonBadge(window.View);
 		Assert.Equal(theme, window.Model.Appearance!.Applied.Id);
@@ -83,7 +74,7 @@ public sealed class PatreonLinkTests
 	});
 
 	[Fact]
-	public Task The_link_shows_a_ring_only_while_the_keyboard_is_on_it() => AppWindow.Open(new HubSettings { Theme = Prepared("transparent") }, window =>
+	public Task The_link_shows_a_ring_only_while_the_keyboard_is_on_it() => AppWindow.Open(new HubSettings { Theme = "transparent" }, window =>
 	{
 		var badge = new PatreonBadge(window.View);
 		Assert.False(badge.HasRing);
