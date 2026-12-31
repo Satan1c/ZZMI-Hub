@@ -7,6 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/data_changes.sh"
 
 FOLDER="$DEFAULT_KEY_FOLDER"
 IS_CHANGING=""
+COMMITS_IN_NOTES='(/ZZ-Model-Importer-Assets\)( on branch `[^`]+`)? at `)[0-9a-f]+(`, with LoD meshes from \[LoDs\]\([^)]+\) at `)[0-9a-f]+'
 
 usage() {
   cat <<USAGE
@@ -53,10 +54,16 @@ check_manifest() {
   require_same "files/$MANIFEST" expected-manifest "The published $MANIFEST does not list the published files"
 }
 
+check_commits_in_notes() {
+  read_notes > "$WORK/notes.md"
+  grep -qE -e "$COMMITS_IN_NOTES" "$WORK/notes.md" || die "The release notes of $TAG do not name the commits of the assets and LoDs"
+}
+
 check_files() {
   list_attached > "$WORK/attached"
   check_names
   check_notes
+  check_commits_in_notes
 
   download_files
   check_manifest
@@ -110,6 +117,10 @@ notes_row() {
   printf '| `%s` | `%s` |\n' "${line#*  }" "${line%% *}"
 }
 
+with_commits() {
+  sed -E "s|$COMMITS_IN_NOTES|\1$(commit_of "$1")\3$(commit_of "$1" lods)|"
+}
+
 sign() {
   local old="$BACKUP" new="$WORK/new"
 
@@ -117,7 +128,9 @@ sign() {
     || die "The published $MANIFEST does not list $DATA"
   sign_manifest "$new"
 
-  with_signature "$new" < "$old/notes.md" | replace_line "$(notes_row "$old/$DATA")" "$(notes_row "$new/$DATA")" > "$new/notes.md" \
+  with_signature "$new" < "$old/notes.md" \
+    | with_commits "$new" \
+    | replace_line "$(notes_row "$old/$DATA")" "$(notes_row "$new/$DATA")" > "$new/notes.md" \
     || die "The release notes do not list $DATA"
 }
 

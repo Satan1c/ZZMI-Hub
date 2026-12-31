@@ -14,9 +14,12 @@ public sealed class SignDataTests : IClassFixture<OwnerKeys>, IDisposable
 	private const string Data = FixerDataStore.DefaultFileName;
 	private const string Theme = "ZZMI-Hub-Theme-Street.zip";
 	private const string Restored = "is as it was before";
-	private const string Introduction = "## Changes\n\n- One\n\n## Checksums\n\n";
+	private const string Sources =
+		"Fixer data in this release was generated from [ZZ-Model-Importer-Assets](https://github.com/Satan1c/ZZ-Model-Importer-Assets) on branch `rewrite`"
+		+ " at `0123456`, with LoD meshes from [LoDs](https://github.com/xardas228/LoDs) at `89abcde`.";
+	private const string Introduction = $"## Changes\n\n- One\n\n{Sources}\n\n## Checksums\n\n";
 	private static readonly byte[] Published = Encoding.UTF8.GetBytes(StoredData.Full);
-	private static readonly string Newer = StoredData.Full.Replace("Orion", "Nova").Replace("@0123456", "@7654321");
+	private static readonly string Newer = WithNewCommits(StoredData.Full.Replace("Orion", "Nova"));
 	private static readonly (string Name, byte[] Content)[] Files = OwnerDesk.ReleaseFiles(Data, Published);
 
 	private readonly OwnerDesk _desk = new();
@@ -49,6 +52,8 @@ public sealed class SignDataTests : IClassFixture<OwnerKeys>, IDisposable
 		["without a file"] = ("not exactly the release files", desk =>
 			desk.SetAnswer("digests", desk.Answer("digests").Replace(Theme, UpdateManifest.FileName) + "\n")),
 		["without a signature"] = ("no signature", desk => desk.Detach(UpdateManifest.SignatureName)),
+		["whose notes do not name the commits"] = ("do not name the commits", desk =>
+			desk.SetAnswer("notes", desk.Answer("notes").Replace("0123456", "unknown") + "\n")),
 		["with a changed manifest"] = ("not signed with a key", desk =>
 			desk.Attach(UpdateManifest.FileName, SigningKey.Manifest(OwnerDesk.Tag, [(Data, [9]), .. Files[1..]]))),
 		["with a file that is not what GitHub lists"] = ("downloaded files differ", desk => desk.Attach(Theme, [9])),
@@ -61,6 +66,8 @@ public sealed class SignDataTests : IClassFixture<OwnerKeys>, IDisposable
 	};
 
 	private static byte[] PublishedTheme => Files.Single(file => file.Name == Theme).Content;
+
+	private static string WithNewCommits(string text) => text.Replace("0123456", "7654321").Replace("89abcde", "fedcba9");
 
 	public void Dispose()
 	{
@@ -82,7 +89,9 @@ public sealed class SignDataTests : IClassFixture<OwnerKeys>, IDisposable
 		Assert.True(outcome.ExitCode == 0, outcome.Errors);
 		AssertReleaseHas(Encoding.UTF8.GetBytes(Newer), options.Length == 0 ? "main.pem" : "spare.pem");
 		Assert.Equal(
-			notes.Replace(ReleaseChecksum.Of(Published), ReleaseChecksum.Of(Encoding.UTF8.GetBytes(Newer))).Replace(signature, _desk.SignatureSection),
+			WithNewCommits(notes)
+				.Replace(ReleaseChecksum.Of(Published), ReleaseChecksum.Of(Encoding.UTF8.GetBytes(Newer)))
+				.Replace(signature, _desk.SignatureSection),
 			_desk.Answer("notes"));
 		AssertNothingIsLeft();
 	}
