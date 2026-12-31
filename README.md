@@ -2,7 +2,7 @@
 
 Toolbox for ZZMI (Zenless Zone Zero) mods run through XXMI: brings old mods up to the current game version and keeps their `.ini` files clean.
 It has a desktop app and a command line, both native.
-Releases contain the desktop app, the command line and the native library for Windows (x64), Linux (x64) and Apple silicon Macs, plus the fixer data and the default theme. Intel Macs can [build from source](#building).
+Releases contain the desktop app, the command line and the native library for Windows (x64), Linux (x64) and Apple silicon Macs (macOS 14 or later), plus the fixer data and the default theme. Intel Macs can [build from source](#building).
 
 ![ZZMI-Hub run report after a fix, listing the changes made to each .ini file](docs/screenshots/fix-results.png)
 
@@ -78,7 +78,7 @@ The check at the start can be turned off under Settings > Updates, where **Check
 
 ### Mac app
 
-The Mac download is for Apple silicon Macs only; Intel Macs build the app from source (see [Building](#building)).
+The Mac download is for Apple silicon Macs only and needs macOS 14 or later; Intel Macs build the app from source (see [Building](#building)).
 Unzip `ZZMI-Hub-GUI-macos-arm64.zip` and move `ZZMI-Hub.app` to Applications.
 
 The app is not notarized, so macOS blocks its first launch:

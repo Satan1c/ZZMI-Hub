@@ -45,13 +45,13 @@
 |---|---|
 | `ZZMI-Hub-GUI-win-x64.exe` | Desktop app on Windows (x64) |
 | `ZZMI-Hub-GUI-linux-x64` | Desktop app on Linux (x64); `chmod +x` it |
-| `ZZMI-Hub-GUI-macos-arm64.zip` | Desktop app on Apple silicon Macs: `ZZMI-Hub.app` |
+| `ZZMI-Hub-GUI-macos-arm64.zip` | Desktop app on Apple silicon Macs (macOS 14 or later): `ZZMI-Hub.app` |
 | `ZZMI-Hub-CLI-win-x64.exe` | Command line on Windows (x64) |
 | `ZZMI-Hub-CLI-linux-x64` | Command line on Linux (x64); `chmod +x` it |
-| `ZZMI-Hub-CLI-macos-arm64` | Command line on Apple silicon Macs; `chmod +x` it, and `xattr -d com.apple.quarantine` on it if macOS blocks it |
+| `ZZMI-Hub-CLI-macos-arm64` | Command line on Apple silicon Macs (macOS 14 or later); `chmod +x` it, and `xattr -d com.apple.quarantine` on it if macOS blocks it |
 | `ZZMI-Hub-Native-win-x64.zip` | Native library for Windows (x64): `zzmi_hub.dll`, `zzmi_hub.lib`, `zzmi_hub.h`, `LICENSE` |
 | `ZZMI-Hub-Native-linux-x64.zip` | Native library for Linux (x64): `zzmi_hub.so`, `zzmi_hub.h`, `LICENSE` |
-| `ZZMI-Hub-Native-macos-arm64.zip` | Native library for Apple silicon Macs: `zzmi_hub.dylib`, `zzmi_hub.h`, `LICENSE` |
+| `ZZMI-Hub-Native-macos-arm64.zip` | Native library for Apple silicon Macs (macOS 14 or later): `zzmi_hub.dylib`, `zzmi_hub.h`, `LICENSE` |
 | `ZZMI-FixerData.bin` | Fixer data for every player character, from the asset history |
 | `ZZMI-Hub-Theme-Street.zip` | The default look; the app downloads it on first run |
 
