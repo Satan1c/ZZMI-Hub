@@ -80,7 +80,7 @@
 					</StackPanel>
 				</Border>
 				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-					<TextBox Text="{Binding NewPresetName}" PlaceholderText="Name for the ticked tools and options" />
+					<TextBox Text="{Binding NewPresetName}" PlaceholderText="Preset name" />
 					<Button Grid.Column="1" Content="Save as preset" Command="{Binding SavePresetCommand}"
 					        ToolTip.Tip="Save the ticked tools and their options as a preset of your own" />
 				</Grid>

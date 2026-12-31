@@ -400,7 +400,7 @@
 		<Setter Property="VerticalContentAlignment" Value="Center" />
 	</Style>
 
-	<Style Selector="Button:not(.buffer):not(.cog) /template/ ContentPresenter#PART_ContentPresenter, ToggleButton:not(#ExpanderHeader):not(.segment) /template/ ContentPresenter#PART_ContentPresenter">
+	<Style Selector="Button:not(.buffer):not(.cog) /template/ ContentPresenter#PART_ContentPresenter, ToggleButton:not(#ExpanderHeader):not(#toggle):not(.segment) /template/ ContentPresenter#PART_ContentPresenter">
 		<Setter Property="BoxShadow" Value="{DynamicResource Hub.Shadow}" />
 	</Style>
 
@@ -611,6 +611,10 @@
 		<Setter Property="MinHeight" Value="{DynamicResource Hub.Metrics.ControlHeight}" />
 	</Style>
 
+	<Style Selector="TextBox">
+		<Setter Property="VerticalContentAlignment" Value="Center" />
+	</Style>
+
 	<Style Selector="ScrollBar /template/ RepeatButton">
 		<Setter Property="IsVisible" Value="False" />
 	</Style>
@@ -764,19 +768,19 @@
 		</Setter>
 	</Style>
 
-	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pointerover, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pointerover">
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pointerover, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(#toggle):not(.segment):pointerover">
 		<Setter Property="RenderTransform" Value="{DynamicResource Hub.Motion.Lift}" />
 	</Style>
 
-	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pointerover /template/ ContentPresenter#PART_ContentPresenter, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pointerover /template/ ContentPresenter#PART_ContentPresenter, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(#toggle):not(.segment):pointerover /template/ ContentPresenter#PART_ContentPresenter">
 		<Setter Property="BoxShadow" Value="{DynamicResource Hub.ShadowLift}" />
 	</Style>
 
-	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pressed, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pressed">
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pressed, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(#toggle):not(.segment):pressed">
 		<Setter Property="RenderTransform" Value="{DynamicResource Hub.Motion.Press}" />
 	</Style>
 
-	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pressed /template/ ContentPresenter#PART_ContentPresenter, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(.segment):pressed /template/ ContentPresenter#PART_ContentPresenter">
+	<Style Selector="Window.lift:not(.still) Button:not(.buffer):not(.cog):pressed /template/ ContentPresenter#PART_ContentPresenter, Window.lift:not(.still) ToggleButton:not(#ExpanderHeader):not(#toggle):not(.segment):pressed /template/ ContentPresenter#PART_ContentPresenter">
 		<Setter Property="BoxShadow" Value="{DynamicResource Hub.ShadowPressed}" />
 	</Style>
 

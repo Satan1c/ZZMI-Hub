@@ -12,6 +12,8 @@ public sealed partial class MainWindow : Window
 {
 	public const double NarrowWidth = 900;
 
+	private const double HeaderRowSpacing = 12;
+
 	private double _panelWidth = WindowSettings.DefaultPanelWidth;
 
 	public MainWindow()
@@ -78,6 +80,9 @@ public sealed partial class MainWindow : Window
 		Grid.SetRow(PathRow, IsNarrow ? 1 : 0);
 		Grid.SetColumn(PathRow, IsNarrow ? 0 : 1);
 		Grid.SetColumnSpan(PathRow, IsNarrow ? 4 : 1);
+
+		// A Grid puts its row spacing below an empty row too.
+		Header.RowSpacing = IsNarrow ? HeaderRowSpacing : 0;
 	}
 
 	private void Watch(MainViewModel? old, MainViewModel? model)

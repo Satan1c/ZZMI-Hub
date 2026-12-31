@@ -50,7 +50,7 @@
 		</Border>
 
 		<Border DockPanel.Dock="Top" Classes="bar" BorderThickness="{DynamicResource Hub.OutlineBottom}" KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="0">
-			<Grid Name="Header" ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+			<Grid Name="Header" ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="16">
 				<Border Classes="wordmark">
 					<TextBlock Classes="display" Text="ZZMI·HUB" />
 				</Border>
