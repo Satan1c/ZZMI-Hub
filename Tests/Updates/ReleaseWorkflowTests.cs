@@ -61,6 +61,13 @@ public sealed partial class ReleaseWorkflowTests
 		Assert.All(commands, command => Assert.Matches(@" --draft( |$)", command.TrimEnd()));
 	}
 
+	[Fact]
+	public void The_release_keeps_its_changes_section_and_the_template_has_none()
+	{
+		Assert.Contains("awk '/^## / { on = /^## Changes/ } on'", Workflow);
+		Assert.StartsWith("## Features", File.ReadAllText(SourceTree.PathOf(".github/release-notes.md")));
+	}
+
 	private static void SkipWithoutBash() =>
 		Assert.SkipWhen(OperatingSystem.IsWindows(), "Windows can find another bash than that of Git.");
 

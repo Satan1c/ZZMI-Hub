@@ -271,9 +271,9 @@ jobs:
           body=""
           [ -z "$release" ] || body=$(gh release view "$TAG" --json body --jq .body)
 
-          changes=$(awk '/^## / { on = /^## Changes/; next } on && NF { started = 1 } on && started' <<< "$body")
+          changes=$(tr -d '\r' <<< "$body" | awk '/^## / { on = /^## Changes/ } on')
           sed "s/{assets}/$ASSETS/g; s/{lods}/$LODS/g" .github/release-notes.md \
-            | CHANGES="$changes" awk '/^## Downloads/ && ENVIRON["CHANGES"] != "" { print ENVIRON["CHANGES"]; print "" } { print }' > "$notes"
+            | CHANGES="$changes" awk 'NR == 1 && ENVIRON["CHANGES"] != "" { print ENVIRON["CHANGES"]; print "" } { print }' > "$notes"
           {
             awk '/^## Checksums/ { exit } /^$/ { blanks++; next } { for (; blanks > 0; blanks--) print ""; print }' "$notes" \
               | sed -E "s|(generated from \[ZZ-Model-Importer-Assets\]\(https://github\.com/Satan1c/ZZ-Model-Importer-Assets\)) at \`[0-9a-f]+(\`, with LoD meshes from \[LoDs\]\(https://github\.com/xardas228/LoDs\) at \`)[0-9a-f]+|\1 on branch \`$ASSETS_BRANCH\` at \`$ASSETS\2$LODS|"

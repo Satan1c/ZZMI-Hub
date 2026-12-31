@@ -1,8 +1,3 @@
-## Changes
-
-- The Windows `.exe` files (desktop app and command line) and the app window on Windows and Linux now show the app icon.
-- Users who already have 1.0.0 must download the app again to get the icon, because the app does not offer an update to the same version.
-
 ## Features
 
 ### Desktop app
