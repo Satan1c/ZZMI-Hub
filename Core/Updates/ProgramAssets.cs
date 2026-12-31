@@ -8,8 +8,7 @@ public static class ProgramAssets
 	{
 		["win-x64"] = "ZZMI-Hub-GUI-win-x64.exe",
 		["linux-x64"] = "ZZMI-Hub-GUI-linux-x64",
-		["osx-x64"] = "ZZMI-Hub-GUI-macos-x64",
-		["osx-arm64"] = "ZZMI-Hub-GUI-macos-arm64",
+		["osx-arm64"] = "ZZMI-Hub-GUI-macos-arm64.zip",
 	}.ToFrozenDictionary(EqualityComparer<string>.Default);
 
 	public static string? For(string runtime) => Names.GetValueOrDefault(runtime);

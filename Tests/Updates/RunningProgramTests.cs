@@ -40,9 +40,15 @@ public sealed class RunningProgramTests : IDisposable
 		Assert.Equal(MessageCode.LspFolderNotWritable, Obstacle(Program, Offer));
 	}
 
-	[Fact]
-	public void A_macos_app_is_not_replaced()
+	[Theory]
+	[InlineData("osx-arm64", "ZZMI-Hub.app/Contents/MacOS/ZZMI-Hub-GUI")]
+	[InlineData("osx-arm64", "ZZMI-Hub-GUI")]
+	[InlineData("osx-x64", "ZZMI-Hub.app/Contents/MacOS/ZZMI-Hub-GUI")]
+	[InlineData("osx-x64", "ZZMI-Hub-GUI")]
+	public void A_program_on_macOS_is_not_replaced(string runtime, string path)
 	{
-		Assert.Equal(MessageCode.UpdateAppBundle, Obstacle(Program with { Path = "/Applications/ZZMI-Hub.app/Contents/MacOS/ZZMI-Hub-GUI" }, Offer));
+		var program = Program with { Path = Path.Combine(_folder.Path, path), Runtime = runtime };
+
+		Assert.Equal(MessageCode.UpdateAppBundle, Obstacle(program, Offer with { Asset = ProgramAssets.For(runtime) }));
 	}
 }

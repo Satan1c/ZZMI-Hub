@@ -10,7 +10,6 @@ namespace ZZMI_Hub.Tests.Updates;
 [Trait("Area", "Updates")]
 public sealed partial class ReleaseWorkflowTests
 {
-	private const string MacRuntime = "osx-arm64";
 	private static readonly string[] Apps = ["gui", "cli", "native"];
 	private static readonly string Workflow = File.ReadAllText(SourceTree.PathOf(".github/workflows/release.yml"));
 	private static readonly string[] Runtimes = [.. LegRegex().Matches(Workflow).Select(leg => leg.Groups[1].Value)];
@@ -18,22 +17,13 @@ public sealed partial class ReleaseWorkflowTests
 	[Theory]
 	[InlineData("win-x64")]
 	[InlineData("linux-x64")]
+	[InlineData("osx-arm64")]
 	public void The_app_looks_for_every_program_under_the_name_it_is_released_with(string runtime)
 	{
 		SkipWithoutBash();
 
 		Assert.Contains(runtime, Runtimes);
 		Assert.Equal(ProgramAssets.For(runtime), NameInScripts("gui", runtime));
-	}
-
-	// Outside a bundle, the program would otherwise replace itself with the archive.
-	[Fact]
-	public void The_program_on_macOS_does_not_look_for_the_archive_of_the_app()
-	{
-		SkipWithoutBash();
-
-		Assert.Contains(MacRuntime, Runtimes);
-		Assert.NotEqual(ProgramAssets.For(MacRuntime), NameInScripts("gui", MacRuntime));
 	}
 
 	[Fact]

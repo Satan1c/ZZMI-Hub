@@ -8,7 +8,7 @@ public readonly record struct RunningProgram(string? Path, string Runtime, bool 
 {
 	public const string UpdateVariable = "ZZMI_HUB_UPDATE";
 
-	private static readonly string BundleFolder = System.IO.Path.Join(".app", "Contents", "MacOS");
+	private const string MacRuntimes = "osx";
 
 	private const string HostedAssemblies = "TRUSTED_PLATFORM_ASSEMBLIES";
 
@@ -22,7 +22,9 @@ public readonly record struct RunningProgram(string? Path, string Runtime, bool 
 	{
 		if (Files is not { } files)
 			return Message.Of(MessageCode.UpdateDevelopmentBuild);
-		if (files.Folder.EndsWith(BundleFolder, StringComparison.OrdinalIgnoreCase))
+
+		// The release has only an archive for macOS, and a program must never be replaced with it.
+		if (Runtime.StartsWith(MacRuntimes, StringComparison.Ordinal))
 			return Message.Of(MessageCode.UpdateAppBundle);
 		if (offer.Asset is null)
 			return Message.Of(MessageCode.UpdateAssetMissing, Runtime);
