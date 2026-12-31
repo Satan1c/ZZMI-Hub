@@ -26,6 +26,6 @@ remove_if_empty() {
 
 remove_project_output
 remove_release_files
-rm -rf build/gui build/publish build/native build/theme build/assets build/lods build/coverage
+rm -rf build/gui build/publish build/native build/bundle build/library build/theme build/assets build/lods build/coverage
 remove_if_empty dist
 remove_if_empty build

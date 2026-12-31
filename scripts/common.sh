@@ -72,7 +72,15 @@ library_name() {
 }
 
 app_asset() {
-  exe_name "ZZMI-Hub-GUI-${1/#osx-/macos-}" "$1"
+  local app="$1" rid="$2" platform="${2/#osx-/macos-}"
+
+  case "$app:$rid" in
+    gui:osx-*) echo "ZZMI-Hub-GUI-$platform.zip" ;;
+    gui:*) exe_name "ZZMI-Hub-GUI-$platform" "$rid" ;;
+    cli:*) exe_name "ZZMI-Hub-CLI-$platform" "$rid" ;;
+    native:*) echo "ZZMI-Hub-Native-$platform.zip" ;;
+    *) die "unknown app: $app (expected gui, cli or native)" ;;
+  esac
 }
 
 release_name() {
@@ -87,6 +95,21 @@ published_file() {
     *) die "unknown app: $1 (expected gui, cli or native)" ;;
   esac
 }
+
+zip_contents() (
+  folder="$1"
+  archive="$ROOT/$2"
+
+  # zip adds to an existing archive and does not replace it.
+  rm -f "$archive"
+  cd "$folder"
+
+  # Git for Windows has no zip, but the tar of Windows itself writes zip files.
+  case "$(uname -s)" in
+    MINGW* | MSYS*) "$(cygpath -S)/tar.exe" --format zip -cf "$(cygpath -w "$archive")" * ;;
+    *) zip -qXr "$archive" * ;;
+  esac
+)
 
 choose_rid() {
   local host rid

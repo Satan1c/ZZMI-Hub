@@ -7,6 +7,8 @@
 ##   publish     build the finished app for this system into build/
 ##   dist        make every release file that this system can build in dist/
 ##   dist-app    only the desktop app of dist
+##   dist-cli    only the command line of dist
+##   dist-native only the native library of dist
 ##   dist-data   only the fixer data of dist (downloads about 3 GB the first time)
 ##   dist-theme  only the default theme of dist
 ##   release     push the tag of the current version, after a question: GitHub then drafts the release
@@ -18,7 +20,7 @@
 ## Options:
 ##   CONFIG=Debug        for build and test (default: Release)
 ##   COVERAGE=yes        for test: write a coverage report into build/coverage
-##   RID=osx-x64         for publish, dist and dist-app (default: this computer)
+##   RID=osx-x64         for publish, dist, dist-app, dist-cli and dist-native (default: this computer)
 ##   APP=cli             for publish: gui, cli or native (default: gui)
 ##   CLI=path            for dist and dist-data: a finished ZZMI-Hub, so that none is built
 ##   KEY=spare           for sign: main or spare (default: main)
@@ -42,7 +44,7 @@ KEY_FOLDER = $(if $(filter ~/%,$(KEYS)),$(subst ~/,$(HOME)/,$(KEYS)),$(KEYS))
 
 BUILD_OPTIONS = -p:TreatWarningsAsErrors=true --configuration $(call quote,$(CONFIG))
 
-.PHONY: help build test publish dist dist-app dist-data dist-theme release sign sign-data keys clean
+.PHONY: help build test publish dist dist-app dist-cli dist-native dist-data dist-theme release sign sign-data keys clean
 
 .NOTPARALLEL:
 
@@ -58,10 +60,16 @@ test:
 publish:
 	bash scripts/publish.sh $(call quote,$(APP)) $(call quote,$(RID))
 
-dist: dist-app dist-data dist-theme
+dist: dist-app dist-cli dist-native dist-data dist-theme
 
 dist-app:
-	bash scripts/dist_app.sh $(call quote,$(RID))
+	bash scripts/dist_app.sh gui $(call quote,$(RID))
+
+dist-cli:
+	bash scripts/dist_app.sh cli $(call quote,$(RID))
+
+dist-native:
+	bash scripts/dist_app.sh native $(call quote,$(RID))
 
 dist-data:
 	bash scripts/dist_data.sh $(call quote,$(CLI))

@@ -1,4 +1,11 @@
 ZZMI-FixerData.bin
+ZZMI-Hub-CLI-linux-x64
+ZZMI-Hub-CLI-macos-arm64
+ZZMI-Hub-CLI-win-x64.exe
 ZZMI-Hub-GUI-linux-x64
+ZZMI-Hub-GUI-macos-arm64.zip
 ZZMI-Hub-GUI-win-x64.exe
+ZZMI-Hub-Native-linux-x64.zip
+ZZMI-Hub-Native-macos-arm64.zip
+ZZMI-Hub-Native-win-x64.zip
 ZZMI-Hub-Theme-Street.zip
