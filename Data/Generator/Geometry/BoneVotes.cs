@@ -6,8 +6,10 @@ internal sealed class BoneVotes
 {
 	private const double WeightTolerance = 1e-3;
 	internal const double NoWeight = 1e-6;
+	internal const int ShareDecimals = 4;
 
 	private readonly Dictionary<string, Dictionary<int, Dictionary<int, double>>> _votes = [];
+	private readonly BoneOverlaps _overlaps = new();
 
 	public void Add(string target, SkinTable beforeTable, int before, SkinTable afterTable, int after)
 	{
@@ -15,6 +17,8 @@ internal sealed class BoneVotes
 		var oldWeights = beforeTable.WeightsOf(before);
 		var newBones = afterTable.BonesOf(after);
 		var newWeights = afterTable.WeightsOf(after);
+
+		_overlaps.Add(target, beforeTable, before, afterTable, after);
 
 		for (var i = 0; i < oldBones.Length; i++)
 		{
@@ -27,7 +31,12 @@ internal sealed class BoneVotes
 		}
 	}
 
-	public Dictionary<int, BoneLink> Links(string target)
+	public Dictionary<int, BoneLink> Links(string target) =>
+		Voted(target).Concat(_overlaps.Links(target, HasVotes)).OrderBy(pair => pair.Key).ToDictionary();
+
+	private bool HasVotes(int oldBone) => _votes.Values.Any(byOld => byOld.ContainsKey(oldBone));
+
+	private Dictionary<int, BoneLink> Voted(string target)
 	{
 		if (!_votes.TryGetValue(target, out var byOld))
 			return [];
@@ -37,7 +46,7 @@ internal sealed class BoneVotes
 			pair => new BoneLink
 			{
 				To = pair.Value.MaxBy(v => v.Value).Key,
-				Share = Math.Round(pair.Value.Values.Sum() / TotalWeight(pair.Key), 4),
+				Share = Math.Round(pair.Value.Values.Sum() / TotalWeight(pair.Key), ShareDecimals),
 			});
 	}
 
