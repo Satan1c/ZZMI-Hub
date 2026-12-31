@@ -69,6 +69,12 @@ internal sealed class OwnerDesk : IDisposable
 	public (string Name, byte[] Content)[] Attached =>
 		[.. Directory.EnumerateFiles(Path.Combine(Release, "assets")).Select(path => (Path.GetFileName(path), File.ReadAllBytes(path)))];
 
+	public static (string Name, byte[] Content)[] ReleaseFiles(string first, byte[] content) =>
+	[
+		(first, content),
+		.. File.ReadAllLines(SourceTree.PathOf(FileList)).Where(name => name != first).Select((name, i) => (name, new[] { (byte)(10 + i) })),
+	];
+
 	public void Dispose() => _folder.Dispose();
 
 	public (string Name, string Text) PublicKey(string name) => (name, File.ReadAllText(Path.Combine(PublicKeys, name)));

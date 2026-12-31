@@ -14,13 +14,7 @@ public sealed class SignReleaseTests : IClassFixture<OwnerKeys>, IDisposable
 	private static readonly byte[] Program = [1, 2, 3];
 	private static readonly string Unknown = new('a', 40);
 
-	private static readonly (string Name, byte[] Content)[] Files =
-	[
-		(Asset, Program),
-		("ZZMI-Hub-GUI-win-x64.exe", [4]),
-		("ZZMI-FixerData.bin", [5]),
-		("ZZMI-Hub-Theme-Street.zip", [6]),
-	];
+	private static readonly (string Name, byte[] Content)[] Files = OwnerDesk.ReleaseFiles(Asset, Program);
 
 	private readonly OwnerDesk _desk = new();
 

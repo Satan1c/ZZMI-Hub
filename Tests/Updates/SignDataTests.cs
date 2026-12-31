@@ -17,14 +17,7 @@ public sealed class SignDataTests : IClassFixture<OwnerKeys>, IDisposable
 	private const string Introduction = "## Changes\n\n- One\n\n## Checksums\n\n";
 	private static readonly byte[] Published = Encoding.UTF8.GetBytes(StoredData.Full);
 	private static readonly string Newer = StoredData.Full.Replace("Orion", "Nova").Replace("@0123456", "@7654321");
-
-	private static readonly (string Name, byte[] Content)[] Files =
-	[
-		(Data, Published),
-		("ZZMI-Hub-GUI-linux-x64", [1, 2, 3]),
-		("ZZMI-Hub-GUI-win-x64.exe", [4]),
-		(Theme, [6]),
-	];
+	private static readonly (string Name, byte[] Content)[] Files = OwnerDesk.ReleaseFiles(Data, Published);
 
 	private readonly OwnerDesk _desk = new();
 	private readonly LocalRepository _assets = new(branch: "rewrite");
@@ -63,9 +56,11 @@ public sealed class SignDataTests : IClassFixture<OwnerKeys>, IDisposable
 		{
 			desk.Attach(Theme, [9]);
 			foreach (var answer in (string[])["digests", "notes"])
-				desk.SetAnswer(answer, desk.Answer(answer).Replace(ReleaseChecksum.Of([6]), ReleaseChecksum.Of([9])) + "\n");
+				desk.SetAnswer(answer, desk.Answer(answer).Replace(ReleaseChecksum.Of(PublishedTheme), ReleaseChecksum.Of([9])) + "\n");
 		}),
 	};
+
+	private static byte[] PublishedTheme => Files.Single(file => file.Name == Theme).Content;
 
 	public void Dispose()
 	{
