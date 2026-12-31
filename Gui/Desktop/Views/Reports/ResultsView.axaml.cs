@@ -8,7 +8,9 @@ namespace ZZMI_Hub.Gui.Desktop.Views.Reports;
 
 public sealed partial class ResultsView : UserControl
 {
-	private const double SpaceForResults = 152;
+	// The summary and two whole mods, for system fonts with lines of up to 21 px:
+	// Noto Sans needs 158 here, and Noto Sans CJK 160.
+	private const double SpaceForResults = 160;
 
 	public ResultsView()
 	{
