@@ -1,4 +1,5 @@
 using ZZMI_Hub.Core.Buffers.Dumps;
+using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Data.FixerData.Model;
 using ZZMI_Hub.Data.Generator.Git;
 using ZZMI_Hub.Data.Generator.Snapshots;
@@ -65,14 +66,14 @@ internal sealed class VertexParts(GitRepository git, string commit, DumpFile dum
 		if (total == draw.IndexCount)
 			return ..;
 
-		throw new InvalidDataException($"{file}: {total} indices fit neither the whole buffer nor the draw of {draw.IndexCount} from {draw.FirstIndex}");
+		throw new InvalidDataException($"{file}: {Plural.Count(total, "index fits", "indices fit")} neither the whole buffer nor the draw of {draw.IndexCount} from {draw.FirstIndex}");
 	}
 
 	private uint[] IndicesWithin(int vertexCount, string file)
 	{
 		var indices = reader.ReadIndices(file);
 		if (indices.Length > 0 && indices.Max() is var highest && highest >= vertexCount)
-			throw new InvalidDataException($"{file}: index {highest} is past the {vertexCount} vertices");
+			throw new InvalidDataException($"{file}: index {highest} is past the {Plural.Count(vertexCount, "vertex", "vertices")}");
 
 		return indices;
 	}

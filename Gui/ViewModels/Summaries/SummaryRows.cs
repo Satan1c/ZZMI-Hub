@@ -1,5 +1,7 @@
+using System.Globalization;
 using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Data.FixerData.Model;
+using ZZMI_Hub.Gui.ViewModels.Wording;
 using ZZMI_Hub.Host.Api.Contracts;
 
 namespace ZZMI_Hub.Gui.ViewModels.Summaries;
@@ -39,7 +41,8 @@ public static class SummaryRows
 		_ => null,
 	};
 
-	private static SummaryRow Mods(string count) => new("Mods", $"{count} .ini file(s)");
+	private static SummaryRow Mods(string count) =>
+		new("Mods", Words.IniFiles(long.Parse(count, CultureInfo.InvariantCulture)));
 
 	private static IReadOnlyList<SummaryRow> FixerData(string path, string characters, string source, string built) =>
 	[

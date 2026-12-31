@@ -1,7 +1,7 @@
 {
 	"tools": ["format"],
 	"options": ["--reorder-draws", "off"],
-	"messages": ["Simplified"],
+	"messages": ["SimplifiedConditions"],
 	"files": {
 		"NovaBodyPosition.buf": "bytes 160",
 		"NovaBodyBlend.buf": "bytes 128",

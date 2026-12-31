@@ -1,10 +1,11 @@
+using System.Text.RegularExpressions;
 using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Text;
 
 namespace ZZMI_Hub.Tests.Project;
 
 [Trait("Area", "Project")]
-public sealed class MessageTextTests
+public sealed partial class MessageTextTests
 {
 	public static TheoryData<string> Languages =>
 		[.. Directory.EnumerateFiles(SourceTree.PathOf("Text"), LanguageReader.MessagesFile, SearchOption.AllDirectories)
@@ -22,6 +23,14 @@ public sealed class MessageTextTests
 	}
 
 	[Fact]
+	public void No_english_text_has_a_plural_in_brackets()
+	{
+		var lazy = Enum.GetValues<MessageCode>().Where(code => LazyPluralRegex().IsMatch(Language.English.Template(code)));
+
+		Assert.Empty(lazy);
+	}
+
+	[Fact]
 	public void A_released_message_keeps_its_number()
 	{
 		var released = File.ReadLines(SourceTree.PathOf("Tests/Project/ReleasedCodes.csv"))
@@ -35,4 +44,7 @@ public sealed class MessageTextTests
 		Assert.Empty(moved);
 		Assert.Empty(reused);
 	}
+
+	[GeneratedRegex(@"\((s|es)\)")]
+	private static partial Regex LazyPluralRegex();
 }

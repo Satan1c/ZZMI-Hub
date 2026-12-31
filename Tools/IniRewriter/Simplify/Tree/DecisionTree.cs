@@ -1,4 +1,5 @@
 using ZZMI_Hub.Core.Ini.Syntax;
+using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Tools.IniRewriter.Simplify.Expressions;
 using ZZMI_Hub.Tools.IniRewriter.Simplify.Runs;
 
@@ -43,6 +44,6 @@ internal static class DecisionTree
 		var emitter = new Emitter(model.Space, model.Items, conditions);
 		run.Replace(nodes, run.Blocks.Count, emitter.Emit(built.Nodes));
 
-		return new Change(run.Blocks[0].Line, $"{run.Blocks.Count} `if` block(s) into a tree of fewer lines");
+		return new Change(run.Blocks[0].Line, $"{Plural.Count(run.Blocks.Count, "`if` block", "`if` blocks")} into a tree of fewer lines");
 	}
 }

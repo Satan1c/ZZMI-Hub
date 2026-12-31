@@ -27,6 +27,12 @@ public sealed class LayoutEditorTests
 		Assert.Equal((8, 12), (layout.Elements[1].Offset, layout.Stride));
 	}
 
+	[Theory]
+	[InlineData("BLENDINDICES0:R8_UINT", "Stride 1 byte")]
+	[InlineData("BLENDINDICES0:R8G8_UINT", "Stride 2 bytes")]
+	public void The_stride_is_counted_in_bytes(string layout, string expected) =>
+		Assert.Equal(expected, Editor(layout).StrideLabel);
+
 	[Fact]
 	public void Repeated_semantics_are_numbered_in_order()
 	{

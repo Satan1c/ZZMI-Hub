@@ -22,6 +22,7 @@ public sealed class AnalysisListTests
 
 		Assert.Equal([SampleReports.NameOf("Broken"), SampleReports.NameOf("Fine"), SampleReports.NameOf("Advised")], analysis.Shown.Select(m => m.Name));
 		Assert.Equal(2, analysis.QuietCount);
+		Assert.Equal("Show the 2 .ini files with no problems", analysis.ShowQuietLabel);
 	}
 
 	[Fact]

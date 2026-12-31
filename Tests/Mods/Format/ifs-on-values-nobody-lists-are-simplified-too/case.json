@@ -1,6 +1,6 @@
 {
 	"tools": ["format"],
-	"messages": ["Simplified"],
+	"messages": ["SimplifiedOther"],
 	"files": {
 		"A.dds": "diffuse",
 		"B.dds": "glow",

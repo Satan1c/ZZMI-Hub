@@ -1,3 +1,4 @@
+using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Data.FixerData.Model;
 
 namespace ZZMI_Hub.Data.Generator;
@@ -15,12 +16,12 @@ internal static class DumpCoverage
 		{
 			var (layouts, components) = Count(category);
 			if (components > 0 && layouts == 0)
-				progress?.Report($"warning: {category.Key}: none of {components} components has a readable dump");
+				progress?.Report($"warning: {category.Key}: {Plural.Count(components, "component", "components")} without a readable dump");
 		}
 
 		var total = Count(built);
 		var geometry = built.Any(b => b.GeometryDumps is not null) ? $", geometry dumps: {built.Sum(b => b.GeometryDumps)}" : "";
-		progress?.Report($"Layouts: {total.Layouts} of {total.Components} components{geometry}");
+		progress?.Report($"Layouts: {total.Layouts} of {Plural.Count(total.Components, "component", "components")}{geometry}");
 	}
 
 	private static (int Layouts, int Components) Count(IEnumerable<BuiltHistory> built)

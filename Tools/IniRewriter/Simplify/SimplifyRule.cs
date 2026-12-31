@@ -24,8 +24,15 @@ public sealed class SimplifyRule(bool reorderDraws = true) : IIniRule
 
 	private static void Report(ModContext mod, string step, List<Change> changes)
 	{
-		if (changes.Count > 0)
-			mod.IniEdited(step, null, MessageCode.Simplified, changes.Count(c => c.IsCondition), changes.Count(c => !c.IsCondition));
+		var conditions = changes.Count(c => c.IsCondition);
+		var others = changes.Count - conditions;
+
+		if (conditions > 0 && others > 0)
+			mod.IniEdited(step, null, MessageCode.Simplified, conditions, others);
+		else if (conditions > 0)
+			mod.IniEdited(step, null, MessageCode.SimplifiedConditions, conditions);
+		else if (others > 0)
+			mod.IniEdited(step, null, MessageCode.SimplifiedOther, others);
 	}
 
 	private static void Advise(ModContext mod, string step, List<(IniSection Section, Change Change)> found)

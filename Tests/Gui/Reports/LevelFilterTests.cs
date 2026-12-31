@@ -15,6 +15,7 @@ public sealed class LevelFilterTests
 		var report = SampleReports.Run(Entry("Broken", ReportLevel.Warning), Entry("Quiet", ReportLevel.Info));
 		Assert.Equal([SampleReports.NameOf("Broken")], Shown(report));
 		Assert.Equal(1, report.QuietCount);
+		Assert.Equal("Show the 1 .ini file with nothing to do", report.ShowQuietLabel);
 
 		report.ShowQuiet = true;
 

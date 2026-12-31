@@ -62,6 +62,8 @@ public sealed partial class AnalysisViewModel : ObservableObject
 
 	public int QuietCount => Mods.Count(m => !m.NeedsAttention);
 
+	public string ShowQuietLabel => $"Show the {Words.IniFiles(QuietCount)} with no problems";
+
 	partial void OnShowQuietChanged(bool value) => ShowMods();
 
 	partial void OnSearchChanged(string value)

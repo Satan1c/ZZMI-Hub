@@ -123,7 +123,7 @@ internal static class TextureLines
 	private static void ReportInPeer(SlotRun run, IniSection home, int count)
 	{
 		if (run.Mod.OwnerOf(home) != run.Mod)
-			run.Edited(home, MessageCode.Added, $"{count} texture line(s)");
+			run.Edited(home, MessageCode.Added, Plural.Count(count, "texture line", "texture lines"));
 	}
 
 	private static IniSection HomeOf(IniSection part, PartDrawSite? site, TextureFamily family) =>

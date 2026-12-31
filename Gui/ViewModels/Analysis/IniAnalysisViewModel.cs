@@ -181,8 +181,8 @@ public sealed class IniAnalysisViewModel(ApiIniAnalysis ini, string root, Action
 	}
 
 	public string Counts => Paths.Join(
-		HasProblems ? $"{Problems.Sum(p => p.Count)} problem(s)" : null,
-		HasSuggestions ? $"{Suggestions.Sum(p => p.Count)} suggestion(s)" : null,
-		HasMissingFiles ? $"{MissingFiles.Count} missing file(s)" : null,
-		$"{ini.Overrides.Count} override(s)");
+		HasProblems ? Plural.Count(Problems.Sum(p => p.Count), "problem", "problems") : null,
+		HasSuggestions ? Plural.Count(Suggestions.Sum(p => p.Count), "suggestion", "suggestions") : null,
+		HasMissingFiles ? Plural.Count(MissingFiles.Count, "missing file", "missing files") : null,
+		Plural.Count(ini.Overrides.Count, "override", "overrides"));
 }

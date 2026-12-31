@@ -43,7 +43,7 @@
 					</ItemsControl>
 
 					<CheckBox Margin="0,8,0,0" IsChecked="{Binding ShowQuiet}" IsVisible="{Binding QuietCount, FallbackValue=False}"
-					          Content="{Binding QuietCount, StringFormat='Show the {0} .ini file(s) with nothing to do', Mode=OneWay}" />
+					          Content="{Binding ShowQuietLabel, Mode=OneWay}" />
 
 					<views:RowList Name="RowsList" ItemsSource="{Binding ShownRows}">
 						<views:RowList.DataTemplates>

@@ -24,6 +24,8 @@ public static class Words
 
 	public static string Sentence(this Exception exception) => Message.From(exception).Sentence();
 
+	public static string IniFiles(long count) => Plural.Count(count, ".ini file", ".ini files");
+
 	private static Message InGui(Message message) => message.Code switch
 	{
 		MessageCode.OptionRequired or MessageCode.OptionNeedsValue => message with { Code = MessageCode.OptionNeedsValueInGui },

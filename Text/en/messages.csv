@@ -3,7 +3,7 @@ HashUpdated,{0} hash {1} → {2}
 FirstIndexUpdated,part {0} match_first_index {1} → {2}
 IndexCountUpdated,part {0} match_index_count {1} → {2}
 StrideChanged,stride {0} → {1}
-VerticesConverted,{0} vertices converted
+VerticesConverted,{0} {0:vertex|vertices} converted
 TrianglesRegrouped,triangles in {0} regrouped by piece
 SplitInto,split into {0}
 BlendCopyBones,blend for {0}: bones {1}
@@ -13,8 +13,8 @@ DeclarationReplaced,`{0}` removed: replaced by a new declaration
 CommandsMoved,"commands moved to {0}, which its LoD overrides run too"
 LodAdded,added for {0} at LoD{1}
 AddedMissing,added the missing {0}
-FlowRespelled,flow control rewritten in the form XXMI reads
-HeaderSuffixRemoved,ignored text `{0}` after the header removed
+FlowRespelled,rewrote the flow control line in the spelling XXMI reads
+HeaderSuffixRemoved,"removed `{0}`, as XXMI ignores text after the header"
 HeaderCommentMoved,comment after the header moved above it
 IgnoredLineDisabled,`{0}` commented out (XXMI ignores it)
 InlineCommentMoved,comment moved out of `{0}`'s value
@@ -22,9 +22,9 @@ Added,added {0}
 Dropped,dropped {0}
 BlendCopyUnchanged,blend for {0}: bones unchanged
 SlotFixRefAdded,`{0}` now passes its texture by reference
-MenuMovedDown,toggle menu moved below the rest: {0} section(s) and {1} line(s) of [Constants] and [Present]
-MenuRemoved,toggle menu removed: {0} section(s) and {1} line(s) of [Constants] and [Present]
-ToggleStatesNoted,the states of {0} toggle variable(s) written above them
+MenuMovedDown,toggle menu moved below the rest: {0} {0:section|sections} and {1} {1:line|lines} of [Constants] and [Present]
+MenuRemoved,toggle menu removed: {0} {0:section|sections} and {1} {1:line|lines} of [Constants] and [Present]
+ToggleStatesNoted,noted the states of {0} toggle {0:variable|variables} in {0:a comment|comments} above {0:it|them}
 Bones,bones: {0}
 BonesUnchanged,bones: unchanged
 NoKnownHashes,no known character hashes
@@ -34,32 +34,32 @@ WillSplit,to be split into {0}
 WillRename,to be renamed to {0}
 BonePaletteChanged,bone palette changed
 TexcoordLayoutChanged,texcoord layout changed
-HashesOnly,hashes only
-LeftToSplitFixer,{0} was split; left to the split fixer
+HashesOnly,only its hashes changed
+LeftToSplitFixer,"the game split {0} into pieces, so `hash` leaves it to `split`"
 NoLodMesh,no LoD{0} mesh; the game draws nothing for it at that distance
-IniFilesFound,{0} .ini file(s) under {1}
-IniFilesChosen,{0} of {1} .ini file(s) chosen under {2}
-FixerDataUsed,"fixer data: {0} ({1} characters, {2}, {3})"
+IniFilesFound,{0} .ini {0:file|files} under {1}
+IniFilesChosen,{0} of {1} .ini {1:file|files} chosen under {2}
+FixerDataUsed,"fixer data: {0} ({1} {1:character|characters}, {2}, {3})"
 NotIdentified,not identified
 LayoutsFromFixerData,from the fixer data for {0}
-LayoutsByStride,the layout most components with stride {0} use
+LayoutsByStride,with the layout most components with stride {0} use
 SettingInsideIf,`{0}` is a setting: XXMI reads it whatever the `if` around it says
-FixerDataDownloaded,downloaded fixer data for {0} characters from release {1}
-FixerDataDownloadedLatest,downloaded fixer data for {0} characters from the latest release
+FixerDataDownloaded,downloaded fixer data for {0} {0:character|characters} from release {1}
+FixerDataDownloadedLatest,downloaded fixer data for {0} {0:character|characters} from the latest release
 Installed,installed {0}
 UpdateUpToDate,already up to date: {0}
 Updated,updated {0} to {1}
 UpdateAvailable,update available for {0}: {1}
-FixerDataGenerated,generated {0} characters into {1}
+FixerDataGenerated,generated the fixer data of {0} {0:character|characters} into {1}
 Cancelled,cancelled
 NotChecked,not checked
-FilesRestored,{0} file(s) restored in {1}
-FilesRemoved,{0} file(s) removed in {1}
-RunChecked,"checked {0} .ini file(s): {1} warning(s), {2} error(s)"
-RunDryRun,dry run: {0} file(s) would change
-RunWritten,{0} file(s) written
-RunWrittenBacked,{0} file(s) written; {1} original(s) kept as .back
-AnalysisSummary,"read {0} .ini file(s): {1} problem(s), {2} missing file(s), {3} suggestion(s)"
+FilesRestored,{0} {0:file|files} restored in {1}
+FilesRemoved,{0} {0:file|files} removed in {1}
+RunChecked,"checked {0} .ini {0:file|files}: {1} {1:warning|warnings}, {2} {2:error|errors}"
+RunDryRun,dry run: {0} {0:file|files} would change
+RunWritten,{0} {0:file|files} written
+RunWrittenBacked,{0} {0:file|files} written; {1} {1:original|originals} kept as .back
+AnalysisSummary,"read {0} .ini {0:file|files}: {1} {1:problem|problems}, {2} missing {2:file|files}, {3} {3:suggestion|suggestions}"
 NeverUsed,never used
 VariableNeverUsed,{0} is declared but never used
 NothingToDo,nothing to do in {0}
@@ -75,7 +75,7 @@ MalformedLine,`{0}` has no `=`; XXMI ignores it
 EmptyValue,`{0} =` has no value; XXMI ignores the line
 InlineComment,`;` in `{0}` is not a comment to XXMI; it is read as part of the value
 FlowOutsideCommandList,`{0}` has no effect outside a command list section
-FlowSpelling,XXMI does not read `{0}` as flow control; it must be written exactly
+FlowSpelling,"XXMI misreads `{0}`: flow control must be spelled exactly, with no comment after it (`if`, `elif`, `else if`, `else` or `endif`)"
 StrayFlow,`{0}` has no matching `if`
 BranchAfterElse,`{0}` follows an `else` in the same block
 MissingEndif,`if` opened on line {0} is never closed; XXMI runs what follows unconditionally
@@ -103,8 +103,8 @@ Empty,{0} is empty
 RequestNotJson,the request is not valid JSON: {0}
 RequestEmpty,the request is empty
 LanguageKeyUnknown,{0} line {1}: `{2}` is not a text this version has
-LanguageTextMismatch,{0} line {1}: `{2}` uses values the English text does not have; shown in English
-LanguageLineMalformed,{0} line {1} is not a key and a text
+LanguageTextMismatch,{0} line {1}: the placeholders of `{2}` do not fit the English text; shown in English
+LanguageLineMalformed,{0} line {1} needs a key and a text
 LanguageKeyRepeated,{0} line {1}: `{2}` is given again; the first one counts
 PackSourceInvalid,"{0}: `{1}` is not a git repository address ending in .git, so it cannot be updated"
 NotValid,{0} is not valid
@@ -130,7 +130,7 @@ FirstIndexMatchesNoPart,match_first_index = {0} matches no part of {1}
 NotInIni,not in this .ini
 LayoutUnknown,stride {0} matches no known {1} layout of {2}
 PathMissing,{0} does not exist
-UnknownTools,unknown tool(s) or preset(s): {0}
+UnknownTools,not a known tool or preset: {0}
 NoFixerData,no fixer data at {0}
 NotAGitRepository,{0} is not a git repository
 NamespaceMissing,"uses {0}, but no .ini declares namespace {1}"
@@ -159,18 +159,18 @@ StrideMismatch,"stride {0}, but the layout has {1} bytes per vertex"
 NotWholeVertices,{0} bytes is not a whole number of {1}-byte vertices; left as is
 NothingToReadFrom,nothing to read {0} from; convert it instead
 NeverBound,"never bound to a vertex buffer slot, so there is nowhere to declare its layout"
-TrianglesUseMissingBones,{0} triangle(s) on {1} use bones it does not have; they may stretch in game
+TrianglesUseMissingBones,{0} {0:triangle|triangles} on {1} {0:uses|use} bones it does not have and may stretch in game
 SplitTextureOverrideLeft,texture override of a split component left as is; `slotfix` can convert it
 NoReadableBlend,no readable Blend buffer; every triangle stays on {0}
 PieceNotDrawn,not drawn by the latest version; its triangles are dropped
-LodNeedsUpdatedHashes,made for v{0}; update its hashes first (hash or fix) so LoD hashes can follow
+LodNeedsUpdatedHashes,made for v{0}; update its hashes first (`hash` or `fix`) so LoD hashes can follow
 DrawOutsideIndexBuffer,DrawIndexed = {0} lies outside the index buffer; kept on the main piece
 DrawOverlaps,DrawIndexed = {0} mixes pieces but overlaps another draw; drawn whole by piece {1}
-DrawSplitsDiffer,DrawIndexed = {0} mixes pieces another way with each Blend buffer it can run with; drawn whole by piece {1}
-LanguagePartlyUsed,{0} was made for v{2}: {1} line(s) show in English
+DrawSplitsDiffer,"DrawIndexed = {0} mixes pieces, and which ones depends on the Blend buffer it runs with; drawn whole by piece {1}"
+LanguagePartlyUsed,{0} was made for v{2}: {1} {1:line shows|lines show} in English
 SlotFixNotRun,"`{0}` is set, but nothing in this .ini runs CommandList\ZZMI\SetTextures, so SlotFix never places it"
 SlotFixAliasNotRun,"`{0}` is an alias only CommandList\ZZMI\SetTex reads, and nothing in this .ini runs it"
-SlotFixSetAfterRun,"`{0}` is set after the last SetTextures of this section, so the next draw that runs it picks the texture up"
+SlotFixSetAfterRun,"`{0}` is set after the last SetTextures of this section, so it only takes effect in the next draw that runs SetTextures"
 SlotFixCopies,`{0}` copies its texture every time it runs; SlotFix expects `= ref`
 MenuNotSeparable,"toggle menu left as is: an `if` block it shares with the model tests {0}, which the model changes first"
 Unusable,{0} cannot be used
@@ -179,10 +179,10 @@ TooLarge,{0} is larger than {1} MB
 TooManyFiles,{0} has more than {1} files
 ByteStrideMismatch,override_byte_stride {0} does not match the Position stride {1}
 ByteStrideLooksSummed,override_byte_stride {0} looks like the sum of all buffer strides (an old exporter); the Position stride is {1}
-LayoutNotRecognised,{0} draws in a way format does not recognise; left as is
+LayoutNotRecognised,{0} draws in a way `format` does not recognise; left as is
 TextureConflict,two different textures for {1} in {0}; the textures are left as is
 TextureSlotDisagrees,{0} is set as {1} but its file looks like {2}; left as is
-TextureChecksBreak,"{0} `CheckTextureOverride = ps-t` line(s) put the mod's textures in the slots SetTextures reads the game's from, which breaks it; `slotfix` removes them"
+TextureChecksBreak,"{0} `CheckTextureOverride = ps-t` {0:line puts|lines put} the mod's textures in the slots where SetTextures looks for the game's, which breaks it; `slotfix` removes {0:it|them}"
 ThemeRegionNoSize,the region '{0}' has no size
 SystemError,{0}
 CouldNotRead,could not read {0}
@@ -209,10 +209,10 @@ LayoutConverted,rewrote the {1} override of {0} in the current exporter layout
 IbSectionRemoved,removed the index buffer override of {0}; its parts skip the original themselves
 SkipSectionAdded,added part {1} of {0} as an override that only skips the original
 RetexturedSectionAdded,"added part {1} of {0}, which a game update cut off, with the lines of the part it belonged to"
-TexturesConverted,set {1} texture(s) of {0} with Resource\ZZMI\ lines
-NormalMapFlattened,flattened the normal map of {0}; the mod's own is kept as a comment
-DrawCounted,wrote DrawIndexed = auto of {0} as its {1} indices
-OldLayout,old layout of {0}; format converts it
+TexturesConverted,set {1} {1:texture|textures} of {0} through `Resource\ZZMI\` lines
+NormalMapFlattened,replaced the normal map of {0} with a flat one; the line for the mod's own is kept as a comment
+DrawCounted,"replaced `DrawIndexed = auto` of {0} with its index count, {1}"
+OldLayout,{0} uses an old layout; `format` converts it
 TextureRegisterLeft,`{0}` is not one of the four main texture slots; left as is
 LayoutSkipped,old layouts are not converted without fixer data
 LayoutUnknownComponent,old-style override for a hash the fixer data does not know; left as is
@@ -222,84 +222,86 @@ ValueCorrected,corrected {0} from {1} to {2}
 MadeForSeveral,made for several characters: {0}
 DuplicateOverrideRemoved,removed {0}: it bound the buffers of {1} a second time
 TextureRegisterConditional,`{0}` is inside a condition; left as is
-OldTextures,swaps its textures the old way; slotfix converts them
+OldTextures,swaps its textures the old way; `slotfix` converts them
 TexturesPacked,"sets its textures through {0}, which every section with the same textures shares"
-GlowEmptied,{0} black glow texture(s) now read EmptyGlowMap
-TextureSlotByFile,{0} moved from {1} to {2}; its file says so
+GlowEmptied,{0} black glow {0:texture|textures} replaced with the shared EmptyGlowMap
+TextureSlotByFile,"{0} moved from {1} to {2}, going by what the texture files look like"
 FixerDataNearLimit,"the fixer data fills {3}% of what it can hold ({1} of {2}); please report this on the ZZMI-Hub page on GitHub, before new data no longer fits"
-KeysRespelled,{0} key(s) written the way XXMI documents them
+KeysRespelled,corrected the capitalisation of {0} {0:key|keys}
 UavStrideRemoved,`uav_byte_stride` removed: only Honkai: Star Rail reads it
 UavStrideUnused,`uav_byte_stride` does nothing in Zenless Zone Zero; only Honkai: Star Rail reads it
 Reindented,indented with tabs
 RabbitFxConverted,now sets its textures through ZZMI's SetTextures instead of RabbitFX's
 RabbitFxLeft,"stays on RabbitFX: `{0}` uses RabbitFX beyond the four base textures"
 RabbitFxLeftSlot,"stays on RabbitFX: `{0}` sets a slot that RabbitFX sets as well"
-FlatTextureReplaced,"{0} is flat or empty, so the normal map is the shared flat one; the mod's own is kept as a comment"
+FlatTextureReplaced,"{0} is a flat or empty normal map, so the shared flat one is used instead; the mod's own is kept as a comment"
 SetTexturesDropped,"dropped {0}: no texture is set before it in the draw, so it only costs time"
 TextureSwapLeft,"[{0}] stays: the condition around its `this` line reads more than global variables, or it does more than swap a texture"
 Renamed,renamed to {0}
-ReferencesRenamed,{0} reference(s) follow the renamed sections
-Simplified,"simplified {0} condition(s) and made {1} change(s) to if trees"
-EffectlessSectionRemoved,"removed: it does nothing (no commands, only hash and match lines or nothing at all)"
+ReferencesRenamed,updated {0} {0:reference|references} to the renamed sections
+Simplified,simplified {0} {0:condition|conditions} and made {1} other {1:change|changes}
+SimplifiedConditions,simplified {0} {0:condition|conditions}
+SimplifiedOther,made {0} {0:change|changes}
+EffectlessSectionRemoved,removed: the section does nothing
 UnusedResourceRemoved,removed: no line uses this resource
 ResourceCommentedOut,commented out: only comments use this resource
 SharedTextureCommentedOut,commented out: other characters use the same texture hash
-TextureChecksDropped,"dropped {0} `CheckTextureOverride = ps-t` line(s): they put the mod's textures in the slots SetTextures reads the game's from"
-TtlConverted,"now runs through CommandList\TTL\Draw with alpha {0}, in {1} place(s)"
-TtlConvertible,draws with a constant blend factor; ttl converts it to CommandList\TTL\Draw
-MisnamedPairRenamed,renamed to {0}: the names of this LightMap and MaterialMap were inverted
+TextureChecksDropped,"removed {0} `CheckTextureOverride = ps-t` {0:line|lines}, which put the mod's textures in the slots where SetTextures looks for the game's"
+TtlConverted,"now runs through CommandList\TTL\Draw with alpha {0}, in {1} {1:place|places}"
+TtlConvertible,draws with a constant blend factor; `ttl` converts it to CommandList\TTL\Draw
+MisnamedPairRenamed,renamed to {0}: the names of this LightMap and MaterialMap were swapped
 TtlUnsupportedKey,"is not converted: `{0}` has no counterpart in TTL"
 TtlNoSingleDraw,"is not converted: TTL needs exactly one `drawindexed = count, start, base` line"
 TtlNoAlpha,"is not converted: `blend_factor[0]` to `blend_factor[2]` do not all give a number"
-ExporterNotesRemoved,"removed {0} comment(s) of the exporter that say something untrue"
+ExporterNotesRemoved,"removed the exporter's ""Add slot check here"" advice, as the slot checks it asks for break SlotFix ({0} {0:comment|comments})"
 RenameAdvised,`format` would rename it to {0}
 NamespaceNamesKept,"declares a namespace, so other mods may use its names; none renamed"
 NoReadableName,no readable name to give it; left as is
-SimplifyAdvised,"`format` would simplify {0}"
+SimplifyAdvised,`format` would simplify {0}
 TextureChecksKept,"keeps its `CheckTextureOverride = ps-t` lines: a texture swap of its component is still in the .ini and only fires through them"
 TextureSwapUnchecked,"the texture overrides {0} fired through this section's `CheckTextureOverride = ps-t` lines, which are removed, so they no longer apply here"
-PartSectionsRekeyed,"{0}: the {1} part sections become one override of the Blend buffer"
+PartSectionsRekeyed,{0}: {1} part {1:section|sections} became one override of the Blend buffer
 NullBindReplaced,"{0} no longer unbinds the index buffer with `ib = null`"
-PartSectionsBranched,"{0}: the {1} part sections become one section with a branch per part"
-TextureRegistersMoved,"{0} `ps-t2` line(s) moved after SetTextures, so they cannot change what SlotFix detects"
+PartSectionsBranched,{0}: the {1} part sections became one section with a branch per part
+TextureRegistersMoved,"{0} `ps-t2` {0:line goes|lines go} after SetTextures, where {0:it|they} cannot change what SlotFix detects"
 SkinRunMoved,"{0} moved after SetTextures, which binds the textures it reads"
 TexturesLinkedByName,"{0}: textures linked to the part by their dump file names, as the fixer data does not know their hashes"
 Register7Undecided,"`ps-t7` is bound to {0}, whose file is neither clearly a glow map nor a MaterialMap; left as is"
 Register7WouldClash,"`ps-t7` is bound to {0}, which looks like a MaterialMap, but the part already has one; left as is"
 Register7TakenAsMaterialMap,"`ps-t7` is bound to {0}, which looks like a MaterialMap; taken as the part's MaterialMap"
-IbSectionSplit,"{0}: an index buffer override that named no part became {1} sections, one per part"
-TextureFilesNotChecked,"texture files not checked: the mod already uses SlotFix, RabbitFX or SetTextures; turn on force to check them"
+IbSectionSplit,"{0}: an index buffer override that named no part became {1} {1:section|sections}, one per part"
+TextureFilesNotChecked,"texture files not checked: the mod already uses SlotFix, RabbitFX or SetTextures; turn on `force` to check them"
 SlotFixAlreadySetUp,"skipped: the mod already sets its textures through SlotFix, RabbitFX or SetTextures"
 TextureListBranchLeft,"{1} swaps a texture of {0} under a condition that {2} has no case for; the textures of the component are left as is"
 TextureSlotLeft,"{1} swaps a texture of {0} that is not for one of the four main slots, which its skin list run needs; the textures of the component are left as is"
 TextureRegisterListLeft,"{1} writes a texture register that {0} has no slot for, or in a way the tool cannot move into it; the textures of the component are left as is"
-GlowPlaced,{0} glow texture(s) now read ZZMI's glow slots
+GlowPlaced,{0} glow {0:texture|textures} {0:goes|go} into ZZMI's glow slots
 BlendNeedsFix,"its hashes cannot be brought to the latest version here, so its bones are left as they are; run `fix`"
 PartConditionNotCanonical,"`if {0}` is not written in a form that the part tools know, so they do not follow it"
 PartConditionNotUpdated,"the game moved the parts of {0}, but `if {1}` cannot be updated safely, so {0} is left as it was; update its hashes and this condition by hand"
 TexcoordLayoutMissing,"the texcoord buffer of {0} changed in the latest version but its layout is not known, so it is left as it is"
 BlendLayoutMissing,"the layout of the blend buffer of {0} in the latest version is not known, so it is left as it is"
-TextureHashShared,"texture hash {0} is shared by {1} characters; kept {2} so the override does not apply to all of them; run slotfix to bind it per component"
-SharedTextureNotShown,"texture hash {0} is shared by {1} characters, and this override would change all of them, so it is off now and its texture does not show; run slotfix to bind it per component"
+TextureHashShared,texture hash {0} is shared by {1} characters; kept {2} so the override does not apply to all of them; run `slotfix` to bind it per component
+SharedTextureNotShown,"texture hash {0} is shared by {1} characters, and this override would change all of them, so it is off now and its texture does not show; run `slotfix` to bind it per component"
 GlowNameUnresolved,"`{0}` does not name characters and parts the fixer data has"
 GlowTargetAmbiguous,"{0} is given different glow slots by the branches at lines {1}"
 GlowBranchUnnamed,"`{0}` sets glow slots but has no name line above it"
 GlowBranchDead,"`elif {0}` repeats the condition at line {1}, so it never runs"
 GlowSectionMissing,"{0} has no glow section"
-KeysCorrected,{0} misspelled key(s) corrected to the one XXMI defines
-ListCommasDropped,dropped the trailing comma of {0} value list(s)
-SpacingNormalised,{0} line(s) written as `key = value`
+KeysCorrected,corrected {0} misspelled {0:key|keys}
+ListCommasDropped,removed the trailing comma from {0} value {0:list|lists}
+SpacingNormalised,rewrote {0} {0:line|lines} as `key = value`
 LodPositionsRotated,rotated copy of {0} for LoD{1}
 LodRebound,{0} LoD{1} now runs its own LoD buffers
 LodBlendRemapped,remapped copy of {0} for LoD{1}
 LodTexcoordConverted,copy of {0} in the texcoord layout of LoD{1}
 LodBoneRemapNotApplied,{0} LoD{1} drops bones from LoD0 but no blend buffer of the mod could be remapped to match
-LodRotationNotApplied,{0} LoD{1} is turned from LoD0 but no position buffer of the mod could be rotated to match
+LodRotationNotApplied,{0} LoD{1} is rotated relative to LoD0 but no position buffer of the mod could be rotated to match
 LodTexcoordNotApplied,{0} LoD{1} may lay out its texcoords differently from LoD0 but no texcoord buffer of the mod could be converted to match
 LayoutSharedCommandList,{0} draws in the command list {1}; other overrides run it too so it is left as is
 LayoutDrawNotFound,no `draw` found for {0} in its overrides or the command lists they run; left as is
 VertexStrideDisagrees,"no `override_vertex_count` or `override_byte_stride` added: the Position buffers of the mod's branches have different strides"
-LodAuthorSectionReplaced,"a plain copy of its base override; replaced by Hub's own LoD{0} section"
+LodAuthorSectionReplaced,"replaced by Hub's own LoD{0} section, as it was a plain copy of its base override"
 LodIniCreated,created for the LoD{0} overrides
 LodSectionMoved,moved to {0}
 NamespaceAdded,"declares namespace {0}, so the .ini files of the LoD overrides share its names"
@@ -307,28 +309,28 @@ LodSectionReceived,moved here from {0}
 MatchPriorityAdded,"given match_priority = 0: its hash is shared with other characters"
 LodSharedHashReplaced,"LoD{0} and LoD{1} share this hash; the LoD{1} section serves both, so this one is removed"
 LodAuthorSectionKept,"kept as the author wrote it, and no LoD{1} section made: {0}"
-LodIniNameTaken,"{0} is another file; no LoD{1} overrides made"
+LodIniNameTaken,"{0} already exists and is not an opened .ini file in the namespace of this mod, so no LoD{1} overrides were made"
 ByteStrideUnchecked,"override_byte_stride {0} could not be checked: no single Position stride is known for it"
 LodCommandsCopied,"copy of {0} for LoD{1}"
 LodCopyRenamed,"renamed to {0}: older versions named a copy of a LoD0 section after its whole name"
-LodCommandsNotFound,"{0} LoD{1} needs buffers of its own but no .ini of the namespace has the command list {2}, so its copy runs it as LoD0 does"
+LodCommandsNotFound,"{0} LoD{1} needs buffers of its own but no .ini of the namespace has the command list {2}, so its LoD{1} copy runs the same list as LoD0"
 LodCopyNameTaken,"keeps its older name: {0} is taken by another section of the namespace"
 LayoutListSharedAcrossInis,"{0} draws in the command list {1}; overrides in {2} run it too, so it is left as is"
-SkipMovedToBlend,hides the part in the Blend buffer with the `handling = skip` of [{0}]
+SkipMovedToBlend,"now hides the part in the Blend buffer, with the `handling = skip` that was in [{0}]"
 SkipLeftOnPart,"its `handling = skip` stays, as moving it to the Blend section could change what is drawn or hidden"
 IbSkipNotCovered,"the Blend override of {0} does not skip every draw of the mod, so its index buffer override is left as is"
-BufferConvertedDifferently,"{0} is needed another way by something else that uses it, so it is left as that needs it"
-BufferCopied,"{0} is needed another way by something else that uses it, so this one reads its own copy {1} now"
+BufferConvertedDifferently,"{0} is also used by something that needs different contents in it; it was left as that needs it, so it may not fit here"
+BufferCopied,"now reads its own copy {1}, as something else that uses {0} needs different contents in it"
 PresetSaved,preset '{0}' saved
 PresetSavedGuiHint,it runs {0}
 PresetSavedCliHint,run it as `ZZMI-Hub {0} <path>`
 PresetDeleted,preset '{0}' deleted
 FileRestored,restored {0}
 FileRemoved,removed {0}
-RunModsSummary,"{0} mod(s), {1} changed, {2} warning(s), {3} error(s)"
-FixerDataGeneratedCliDetail,"{0} split(s), made in {1} s"
+RunModsSummary,"{0} {0:mod|mods}, {1} changed, {2} {2:warning|warnings}, {3} {3:error|errors}"
+FixerDataGeneratedCliDetail,"{0} {0:split|splits}, made in {1} s"
 NoFindings,no findings
-FindingsFound,{0} finding(s): {1}
+FindingsFound,{0} {0:finding|findings}: {1}
 GlowCountUnresolved,{0} unresolved
 GlowCountAmbiguous,{0} ambiguous
 GlowCountUnnamed,{0} unnamed
@@ -352,7 +354,7 @@ NoFixerDataGuiHint,"download it, generate it or choose a file in Settings"
 NoFixerDataCliHint,"generate it with `gen-data`, or choose a file with --data"
 AppFolderCliHint,the desktop app makes it when it first starts
 ToolsCliHint,"`tools` lists them, e.g. `run split,hash,lint`"
-UnknownOptions,unknown option(s) for {0}: {1}
+UnknownOptions,`{0}` has no such option: {1}
 OptionsConflict,{0} and {1} cannot be used together
 UnknownCommand,unknown command '{0}'
 PresetSettingRepeated,--set gives '{0}' more than once
@@ -371,8 +373,8 @@ RestoreFileHeld,"{0} cannot be restored now, because the file is locked, its fol
 RestoreModLeft,"{0} was not restored either, because it belongs to the same mod"
 RestoreFileRenamed,"{0} was not restored, because it is gone and a file of the same name with DISABLED in front is beside its backup: rename that file back first, then restore again"
 RestoreListUnusable,"{0} is damaged or cannot be read, so its mod was not restored; you can put a backup back by hand by removing .back from its name"
-BackupsUnlisted,"{0} other .back file(s) in {1} were left alone, because ZZMI-Hub did not need them or has no record of them"
-NothingRestored,"nothing was changed in {1}: its {0} .back file(s) were not needed by ZZMI-Hub or have no record, so they were left alone; you can put one back by hand by removing .back from its name"
+BackupsUnlisted,"{0} other .back {0:file|files} in {1} {0:was|were} left alone, because ZZMI-Hub did not need {0:it|them} or has no record of {0:it|them}"
+NothingRestored,"nothing was changed in {1}: its {0} .back {0:file was|files were} not needed by ZZMI-Hub or {0:has|have} no record, so {0:it was|they were} left alone; you can put one back by hand by removing .back from its name"
 BackupListDamaged,"{0} was damaged, so only what could be read of it was kept; a restore may leave files that earlier fixes changed or added there"
 RestoreBackupMissing,"{0} was not restored and its mod was left as it is, because its backup {0}.back is missing: put {0}.back back to make a restore possible"
 ModNotListed,"left unchanged, because its changes cannot be listed for a restore"
@@ -385,8 +387,8 @@ ModEditedByFailedMod,"left unchanged, as {0} failed while it was being edited"
 ModBuiltOnDroppedChanges,"left unchanged, as it was built on the changes of {0}, which were dropped"
 FileOutsideOpenedFolder,"{0} lies outside the opened folder {1}; run on a parent folder that holds it"
 NoticeBadge,NOTICE
-TextureLinesFiltered,{0} texture line(s) turned into XXMI texture filters
-TextureLinesLeft,{0} texture line(s) left as they are
+TextureLinesFiltered,{0} texture {0:line|lines} turned into {0:an XXMI texture filter|XXMI texture filters}
+TextureLinesLeft,{0} texture {0:line|lines} left as {0:it is|they are}
 TextureLineLeft,{0} left as it is
 FilterSetTexturesDropped,"dropped {0}, as the textures it placed are filters now"
 FilterSnapshotAdded,"added run = SnapshotInitialTextures before {0}, so the filters after it still find the textures of the game"

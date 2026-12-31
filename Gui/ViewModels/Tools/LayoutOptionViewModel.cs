@@ -30,7 +30,10 @@ public sealed partial class LayoutOptionViewModel : OptionViewModel
 	public ObservableCollection<LayoutElementViewModel> Elements { get; } = [];
 
 	[ObservableProperty]
+	[NotifyPropertyChangedFor(nameof(StrideLabel))]
 	public partial int Stride { get; private set; }
+
+	public string StrideLabel => $"Stride {Plural.Count(Stride, "byte", "bytes")}";
 
 	public override bool IsSet => Elements.Count > 0 && Elements.All(e => e.IsValid);
 

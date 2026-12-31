@@ -1,6 +1,6 @@
 {
 	"tools": ["format"],
-	"messages": ["Simplified", "Reindented"],
+	"messages": ["SimplifiedConditions", "Reindented"],
 	"files": {
 		"Body.dds": "diffuse"
 	}

@@ -43,7 +43,7 @@ internal static class DrawSort
 			var at = nodes.IndexOf(run[0].Nodes[0]);
 			nodes.RemoveRange(at, run.Sum(g => g.Nodes.Count));
 			nodes.InsertRange(at, sorted.SelectMany(g => g.Nodes));
-			changes.Add(new Change(run[0].Nodes[^1].Line, $"{run.Count} `DrawIndexed` line(s) by first index"));
+			changes.Add(new Change(run[0].Nodes[^1].Line, $"{run.Count} `DrawIndexed` lines, sorted by first index"));
 		}
 
 		run.Clear();

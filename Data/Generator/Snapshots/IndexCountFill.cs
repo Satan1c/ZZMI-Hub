@@ -1,3 +1,4 @@
+using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Data.FixerData.Model;
 
 namespace ZZMI_Hub.Data.Generator.Snapshots;
@@ -22,6 +23,6 @@ internal static class IndexCountFill
 	private static void WarnOnOverlap(ComponentSnapshot component, PartSnapshot part, int count, int? end, Action<string>? warn)
 	{
 		if (end is { } stop && part.FirstIndex + count > stop)
-			warn?.Invoke($"{component.Name} part {part.Class}: {count} indices from {part.FirstIndex} run past {stop}");
+			warn?.Invoke($"{component.Name} part {part.Class}: {Plural.Count(count, "index", "indices")} from {part.FirstIndex} {Plural.Of(count, "runs", "run")} past {stop}");
 	}
 }

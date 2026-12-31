@@ -56,6 +56,8 @@ public sealed partial class RunReportViewModel : ObservableObject
 
 	public int QuietCount => Mods.Count(m => m.IsQuiet);
 
+	public string ShowQuietLabel => $"Show the {Words.IniFiles(QuietCount)} with nothing to do";
+
 	public string Summary => _report switch
 	{
 		{ Error: { } error } => error.SentenceWithHint(),

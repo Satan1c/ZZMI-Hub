@@ -192,6 +192,8 @@ public enum MessageCode
 	LspRowPieceOutdated = 20207,
 	BufferCopied = 20208,
 	SharedTextureCommentedOut = 20209,
+	SimplifiedConditions = 20210,
+	SimplifiedOther = 20211,
 
 	NeverUsed = 20401,
 	VariableNeverUsed = 20402,

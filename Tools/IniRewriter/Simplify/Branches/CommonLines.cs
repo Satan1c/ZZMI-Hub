@@ -1,4 +1,5 @@
 using ZZMI_Hub.Core.Ini.Syntax;
+using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Tools.IniRewriter.Simplify.Expressions;
 
 namespace ZZMI_Hub.Tools.IniRewriter.Simplify.Branches;
@@ -33,7 +34,7 @@ internal static class CommonLines
 		foreach (var branch in block.Branches)
 			branch.Body.RemoveRange(0, branch.Body.TakeWhile(n => n is IniBlank).Count());
 
-		return new Change(block.Line, $"{moved.Count} line(s) every branch starts with, moved above the `if` block");
+		return new Change(block.Line, $"{Plural.Count(moved.Count, "line", "lines")} every branch starts with, moved above the `if` block");
 	}
 
 	private static Change? Ending(List<IniNode> nodes, int at, IniConditional block)
@@ -44,7 +45,7 @@ internal static class CommonLines
 
 		nodes.InsertRange(at + 1, moved.AsEnumerable().Reverse());
 
-		return new Change(block.Line, $"{moved.Count} line(s) every branch ends with, moved below the `if` block");
+		return new Change(block.Line, $"{Plural.Count(moved.Count, "line", "lines")} every branch ends with, moved below the `if` block");
 	}
 
 	private static List<IniEntry> Run(IEnumerable<IniNode> from) => [.. from.TakeWhile(n => n is IniEntry).Cast<IniEntry>()];

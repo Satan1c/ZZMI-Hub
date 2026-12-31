@@ -39,7 +39,7 @@
 		<Grid ColumnDefinitions="Auto,*">
 			<Button Content="Add element" Command="{Binding AddElementCommand}" />
 			<TextBlock Grid.Column="1" Classes="dim" HorizontalAlignment="Right" VerticalAlignment="Center"
-			           Text="{Binding Stride, StringFormat='Stride {0} bytes', Mode=OneWay}" />
+			           Text="{Binding StrideLabel}" />
 		</Grid>
 	</StackPanel>
 

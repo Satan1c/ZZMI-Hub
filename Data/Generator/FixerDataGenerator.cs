@@ -1,3 +1,4 @@
+using ZZMI_Hub.Core.Messages;
 using ZZMI_Hub.Data.FixerData.Model;
 using ZZMI_Hub.Data.Generator.Git;
 using ZZMI_Hub.Data.Generator.Snapshots;
@@ -22,7 +23,7 @@ public static class FixerDataGenerator
 		var folders = CharacterFolder.Discover(repository, options.Categories)
 			.Where(f => options.Characters is null || options.Characters.Contains(f.Name, StringComparer.OrdinalIgnoreCase))
 			.ToList();
-		progress?.Report($"Found {folders.Count} characters in {string.Join(", ", options.Categories)}");
+		progress?.Report($"Found {Plural.Count(folders.Count, "character", "characters")} in {string.Join(", ", options.Categories)}");
 
 		var built = new BuiltHistory[folders.Count];
 		Parallel.For(
@@ -48,7 +49,10 @@ public static class FixerDataGenerator
 		var built = new HistoryBuilder(repository, options.MatchGeometry, progress).Build(folder);
 		var history = built.History;
 		var splits = history.Transitions.SelectMany(t => t.Components).Count(c => c.IsSplit);
-		progress?.Report($"{folder.Path}: {history.Versions.Count} versions, {history.Transitions.Count} transitions{(splits > 0 ? $", {splits} split(s)" : "")}");
+		var versions = Plural.Count(history.Versions.Count, "version", "versions");
+		var transitions = Plural.Count(history.Transitions.Count, "transition", "transitions");
+		progress?.Report($"{folder.Path}: {versions}, {transitions}{(splits > 0 ? $", {Plural.Count(splits, "split", "splits")}" : "")}");
+
 		return built;
 	}
 }
